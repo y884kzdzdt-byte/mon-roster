@@ -66,6 +66,18 @@ ol.rot ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
 .efx .efcls .efb{border-color:var(--h)!important;color:var(--h)!important;background:color-mix(in srgb,var(--h) 14%,#000)!important;font-weight:700}.efx .efcls .efb[aria-pressed=true]{background:var(--h)!important;color:#000!important;box-shadow:0 0 10px var(--h)}.efsep{border:0;height:2px;margin:14px 0;background:linear-gradient(90deg,transparent,#6fd13a,transparent);opacity:.7}
 .glp{margin-top:10px;padding:10px;border-radius:10px;border:1px solid var(--gamma);background:#0008}.glph{display:flex;align-items:center;justify-content:space-between;gap:8px}.glph button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:16px}.gla button[aria-expanded=true]{background:var(--gamma);color:#000}html[data-skin=clair] .glp{background:#fff}
 .glh{margin:16px 0 6px;font-size:22px;color:var(--gamma)}.glo{padding:10px 12px;margin:0 0 8px;border:1px solid var(--line);border-radius:10px;background:#0006}.glo p{margin:6px 0 0;font-size:15px;line-height:1.45}.glt{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}.glt b{font-size:16px}.glk{margin-left:auto;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--k);border:1px solid var(--k);border-radius:999px;padding:1px 8px}.gla{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.gla button{font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--gamma);background:none;color:var(--gamma)}html[data-skin=clair] .glo{background:#fff}
+html.land body{overflow:hidden}
+html.land #vmap{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:0 6px;padding:6px max(6px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left))}
+html.land #vmap[hidden]{display:none}
+html.land #vmap>.mcls{grid-column:1;grid-row:1;flex-wrap:wrap;overflow:visible;margin:0;padding:4px}
+html.land #vmap>.legend{grid-column:1;grid-row:2;align-content:flex-start;overflow:auto;padding:6px 4px}
+html.land #vmap>.mapbox{grid-column:2;grid-row:1/3;margin:0;min-height:0}
+html.land #vmap .wrap{height:calc(100vh - 16px)}
+html.land #vmap>p{display:none}
+html.land.sideoff #vmap{grid-template-columns:0 minmax(0,1fr);gap:0}
+html.land.sideoff #vmap>.mcls,html.land.sideoff #vmap>.legend{display:none}
+.sidet{display:none}html.land .sidet{display:grid;place-items:center;position:absolute;left:6px;top:50%;transform:translateY(-50%);z-index:6;width:30px;height:64px;border-radius:8px;border:2px solid var(--gamma);background:#000c;color:var(--gamma);font-size:16px}
+html.land #sheet{display:none}
 .efchk{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}#vimm,#vdeb{padding-top:4px}.efx>.efnote:first-child{margin-top:0}.eftool input[type=search]{min-width:0}
 .eftool{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;margin-bottom:10px}.eftool input[type=search]{flex:1 1 auto;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#00000066;color:var(--ink);font-size:16px}.eftool label{font-size:14px;display:flex;gap:6px;align-items:center}
 .efgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;margin-top:8px}.efc{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--ink);font-size:12px;line-height:1.2;text-align:center;padding:0}.efc .av{width:58px;height:58px;border-radius:50%;border:3px solid var(--cc);background:#222 center/cover;display:grid;place-items:center;font-weight:700;box-shadow:0 0 10px color-mix(in srgb,var(--cc) 55%,transparent)}.efc.pt .av{border-style:dashed}.efc.own .av{outline:2px solid #f1c84b;outline-offset:2px}
@@ -115,6 +127,7 @@ ol.rot ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
   <div class="chips hs mcls" id="mcls"></div>
   <div class="mapbox">
     <div class="wrap" id="wrap"><svg id="map" role="img" aria-label="Réseau des synergies entre champions"></svg></div>
+    <button class="sidet" id="sidet" aria-label="Masquer les filtres">◀</button>
     <div class="zoom">
       <button id="zin" aria-label="Zoomer">+</button>
       <button id="zout" aria-label="Dézoomer">−</button>
@@ -332,11 +345,11 @@ html,body{touch-action:pan-x pan-y}
 <label class="setrow"><span>Masquer les liens tant qu’aucun champion n’est sélectionné</span><input type="checkbox" id="sethide"></label>
 <p class="small" style="margin:4px 0 0">Carte plus lisible et plus légère : les liens apparaissent quand tu touches un champion.</p></div>
 <div class="setsec"><h3 class="sec">Compte</h3><p class="small" id="setacc" style="margin:0"></p></div>
-<div class="setsec"><h3 class="sec">À propos</h3><p class="small" id="setabout" style="margin:0 0 8px"></p><p class="small" style="margin:0">Le détail de chaque version se trouve tout en bas de la page, dans « Nouveautés ».</p></div>
+<div class="setsec"><h3 class="sec">À propos</h3><p class="small" id="setabout" style="margin:0 0 8px"></p><details class="vers" id="vers" style="margin:0"><summary class="small"></summary><ul id="vlog"></ul></details></div>
 </section>
 <section class="band sheet" id="sheet" aria-live="polite"></section>
 <p class="small band" style="padding-top:0">Données relevées sur mcoc.gg le 9 décembre 2026, effets traduits et résumés. Site de fans, non affilié à Kabam ni à Marvel.</p>
-<details class="band vers" id="vers"><summary class="small"></summary><ul id="vlog"></ul></details>
+
 
 <script>
 (function(){
@@ -8725,8 +8738,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='2.0.3'
+const APPV='2.1'
 const VLOG=[
+['2.1','28 déc. 2026','Téléphone à l’horizontale : la carte s’ouvre en plein écran avec un panneau de filtres repliable. « Nouveautés » rangé dans Réglages → À propos.'],
 ['2.0.3','28 déc. 2026','Glossaire : « Qui l’inflige ? » et « Qui y est immunisé ? » déroulent les champions sur place.'],
 ['2.0.2','28 déc. 2026','Glossaire déplacé : bouton livre en haut, à côté des réglages.'],
 ['2.0.1','28 déc. 2026','Thèmes : Bronze sans texture, vignette Néon avec sa couleur orange.'],
@@ -9250,6 +9264,17 @@ document.addEventListener('change',e=>{if(e.target.id==='psel')viewPlayer(e.targ
 function setSkin(k){if(k==='neon')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=k;store.set('skin',k);document.querySelectorAll('#thg [data-skin]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===k))}
 document.addEventListener('click',e=>{const b=e.target.closest('#thg [data-skin]');if(b)setSkin(b.dataset.skin)});
 setTimeout(()=>setSkin(store.get('skin','neon')),0);
+
+/* ---- mode paysage : carte plein écran + panneau latéral ---- */
+const LQ=matchMedia('(orientation:landscape) and (max-height:600px)');let preLand=null;
+document.documentElement.classList.toggle('sideoff',store.get('sideOff',false)===true);
+function landChk(){const on=LQ.matches,was=document.documentElement.classList.contains('land');document.documentElement.classList.toggle('land',on);
+  if(on&&!was){if(view!=='map'){preLand=view;setView('map')}}
+  else if(!on&&was&&preLand){const v=preLand;preLand=null;setView(v)}
+  const b=$('#sidet');if(b)b.textContent=document.documentElement.classList.contains('sideoff')?'▶':'◀';
+  setTimeout(()=>{try{draw();setZoom(zoom)}catch(e){}},250)}
+(LQ.addEventListener?LQ.addEventListener('change',landChk):LQ.addListener(landChk));setTimeout(landChk,300);
+document.addEventListener('click',e=>{if(e.target.closest('#sidet')){const off=document.documentElement.classList.toggle('sideoff');store.set('sideOff',off);e.target.closest('#sidet').textContent=off?'▶':'◀';setTimeout(()=>{try{draw();setZoom(zoom)}catch(e){}},200)}});
 
 /* ---- recherche : noms, effets, tags ---- */
 const NC=new Map(nodes.map(n=>[n.id,cmp(n.name)])),NCE=new Map(nodes.map(n=>[n.id,n.en?cmp(n.en):'']));
