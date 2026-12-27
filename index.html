@@ -8724,8 +8724,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='1.9.35'
+const APPV='2.0'
 const VLOG=[
+['2.0','28 déc. 2026','Mon Roster est en ligne ! Appli publiée sur GitHub, comptes par e-mail, roster et équipes partagés entre joueurs, icône d’écran d’accueil, thèmes et glossaire.'],
 ['1.9.35','28 déc. 2026','Effets : nouveau sous-onglet Glossaire (245 termes en français). Réglages : Thème en premier, liste des versions en double retirée.'],
 ['1.9.34','27 déc. 2026','Réglages : choix du thème (Néon, Arène, Bronze, Clair).'],
 ['1.9.33','27 déc. 2026','En-tête : réglages en haut à droite, choix du joueur en haut à gauche ; phrase sur les portraits déplacée dans Réglages.'],
@@ -9536,7 +9537,7 @@ function renderSet(){const np=[...PH.keys()].filter(id=>N.has(id)&&photo(id)).le
   $('#setph').textContent=`${np} portrait${np>1?'s':''} sur ${nodes.length} chargé${np>1?'s':''}.`;
   $('#settsort').value=tSort;$('#setbest').checked=bestAuto;$('#sethide').checked=hideLinks;
   if(FB.on){const a=$('#setacc');a.innerHTML=FB.uid?`Connecté en tant que <b>${esc(FB.name)}</b>. Ton roster, tes équipes, tes favoris et tes priorités sont enregistrés en ligne.<br><button class="pack" data-fbname style="margin-top:8px">Changer mon pseudo</button> <button class="pack" data-fbout style="margin-top:8px">Se déconnecter</button>`:'Non connecté.'}else $('#setacc').textContent=prefsCol?(prefsReady?'Tes équipes, ton roster, tes favoris et tes priorités sont enregistrés dans ton compte Claude et sur cet appareil.':'Chargement de ton compte…'):'Sauvegarde sur cet appareil seulement : compte indisponible ici.';
-  $('#setabout').textContent=`Version ${APPV}. ${nodes.length} champions, ${edges.length} liens. Données relevées sur mcoc.gg, effets traduits et résumés. Site de fans, non affilié à Kabam ni à Marvel. Le partage avec Papa arrivera en version 2.0.`;
+  $('#setabout').textContent=`Version ${APPV}. ${nodes.length} champions, ${edges.length} liens. Données relevées sur mcoc.gg, effets traduits et résumés. Site de fans, non affilié à Kabam ni à Marvel.`;
 }
 $('#vset').addEventListener('change',e=>{const t=e.target;
   if(t.id==='settsort'){tSort=t.value;store.set('tSort',tSort)}
