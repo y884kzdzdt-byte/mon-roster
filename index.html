@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#0b0912">
+<script>try{const k=JSON.parse(localStorage.getItem("syn:skin")||"\"neon\"");if(k&&k!=="neon")document.documentElement.dataset.skin=k}catch(e){}</script>
 <meta name="claude:search" content="Carte mentale interactive qui relie entre eux tous les champions de Marvel Contest of Champions par leurs synergies. Tous les portraits sont visibles sur un même réseau ; on touche un champion pour l'agrandir, voir ses liens et lire ses synergies, on zoome, on cherche un nom et on importe son propre pack de portraits. Fond nocturne, médaillons ronds reliés par des fils colorés selon le type d'effet.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:ital,wght@0,600;0,800;1,700;1,800&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
@@ -326,6 +327,7 @@ html,body{touch-action:pan-x pan-y}
 <div class="setsec"><h3 class="sec">Carte</h3>
 <label class="setrow"><span>Masquer les liens tant qu’aucun champion n’est sélectionné</span><input type="checkbox" id="sethide"></label>
 <p class="small" style="margin:4px 0 0">Carte plus lisible et plus légère : les liens apparaissent quand tu touches un champion.</p></div>
+<div class="setsec"><h3 class="sec">Thème</h3><div class="thg" id="thg"><button data-skin="neon"><i style="background:linear-gradient(135deg,#0c0b12 55%,#86f04a 55%)"></i>Néon</button><button data-skin="arene"><i style="background:linear-gradient(135deg,#141133 45%,#6a3be0 45% 72%,#f0c24b 72%)"></i>Arène</button><button data-skin="bronze"><i style="background:linear-gradient(135deg,#6a4a1c 45%,#4f9a22 45% 72%,#f08a2a 72%)"></i>Bronze</button><button data-skin="clair"><i style="background:linear-gradient(135deg,#efedf4 55%,#2f8f12 55%)"></i>Clair</button></div><p class="small" style="margin:6px 0 0">Enregistré sur cet appareil.</p></div>
 <div class="setsec"><h3 class="sec">Compte</h3><p class="small" id="setacc" style="margin:0"></p></div>
 <div class="setsec"><h3 class="sec">À propos</h3><p class="small" id="setabout" style="margin:0 0 8px"></p><ul id="setlog" style="margin:0;padding-left:18px;font-size:13px;color:var(--mute)"></ul></div>
 </section>
@@ -8720,8 +8722,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='1.9.33'
+const APPV='1.9.34'
 const VLOG=[
+['1.9.34','27 déc. 2026','Réglages : choix du thème (Néon, Arène, Bronze, Clair).'],
 ['1.9.33','27 déc. 2026','En-tête : réglages en haut à droite, choix du joueur en haut à gauche ; phrase sur les portraits déplacée dans Réglages.'],
 ['1.9.32','27 déc. 2026','Version en ligne : connexion par e-mail, roster et équipes enregistrés en ligne, choix du joueur pour voir le roster des autres. L’export de roster inclut maintenant les équipes et les priorités.'],
 ['1.9.31','27 déc. 2026','L’appli s’appelle désormais « Mon Roster ».'],
@@ -9236,6 +9239,10 @@ function viewPlayer(uid){const okId=i=>typeof i==='string'&&N.has(i);
 document.addEventListener('click',e=>{if(e.target.closest('[data-fbout]')&&FB.logout)FB.logout();if(e.target.closest('[data-fbname]')&&FB.rename){const n=prompt('Ton pseudo (visible par les autres joueurs) :',FB.name);if(n)FB.rename(n).then(()=>{drawBar();renderSet()})}});
 document.addEventListener('change',e=>{if(e.target.id==='psel')viewPlayer(e.target.value||null)});
 
+function setSkin(k){if(k==='neon')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=k;store.set('skin',k);document.querySelectorAll('#thg [data-skin]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===k))}
+document.addEventListener('click',e=>{const b=e.target.closest('#thg [data-skin]');if(b)setSkin(b.dataset.skin)});
+setTimeout(()=>setSkin(store.get('skin','neon')),0);
+
 /* ---- recherche : noms, effets, tags ---- */
 const NC=new Map(nodes.map(n=>[n.id,cmp(n.name)])),NCE=new Map(nodes.map(n=>[n.id,n.en?cmp(n.en):'']));
 function searchAll(q){const lq=q.trim().toLowerCase();if(!norm(lq))return{names:[],fx:[]};ensureIDX();
@@ -9685,6 +9692,35 @@ h3.sec{font-size:24px;display:inline-block;border-bottom:3px solid var(--gold);p
 /* fiche sur téléphone */
 @media (max-width:760px){#sheet{background:#0b0a10;border-top:2px solid var(--gamma);box-shadow:0 -10px 30px #000c,0 -1px 18px #86f04a33}.sbar{background:#0b0a10}}
 .small{color:var(--mute)}
+</style>
+<style>
+/* THÈMES : Arène, Bronze, Clair (Néon = thème de base) */
+html[data-skin=arene]{--bg:#141133;--panel:#1d1a45;--ink:#fff;--mute:#b7b1d8;--line:#3a3470;--gamma:#f0c24b;--gold:#f0c24b;--map:#0f0c2a;--box:#1d1a45;--bd:#4a4380;--act1:#6a3be0;--act2:#4a22b0;--actb:#f0c24b;--actc:#fff;--hi:#f0c24b;--btn1:#3c9a2c;--btn2:#226b17;--btnb:#b8f28a}
+html[data-skin=bronze]{--bg:#2a1d10;--panel:#1a1410;--ink:#fff;--mute:#cdbfa6;--line:#5a4526;--gamma:#a8e04a;--gold:#f2c24b;--map:#140f09;--box:#1d1712;--bd:#5a4a26;--act1:#4f9a22;--act2:#2c6a12;--actb:#c4f06a;--actc:#f3ffd8;--hi:#a8e04a;--btn1:#f08a2a;--btn2:#c4541a;--btnb:#ffcf5a}
+html[data-skin=clair]{color-scheme:light;--bg:#efedf4;--panel:#fff;--ink:#17131f;--mute:#5e5870;--line:#d4cee2;--gamma:#2f8f12;--gold:#a8730a;--map:#e7e3f0;--box:#fff;--bd:#cfc8dd;--act1:#3f9a1f;--act2:#2e7814;--actb:#2e7814;--actc:#fff;--hi:#2f8f12;--btn1:#3f9a1f;--btn2:#2e7814;--btnb:#2e7814}
+html[data-skin=arene] body{background:#141133;background-image:radial-gradient(ellipse 120% 60% at 50% -10%,#5a2fd055,transparent 60%),radial-gradient(ellipse 90% 50% at 50% 110%,#b8913f22,transparent 60%);background-attachment:fixed}
+html[data-skin=bronze] body{background:#2a1d10;background-image:radial-gradient(#00000040 1px,transparent 1.4px),linear-gradient(160deg,#6a4a1c 0%,#3a2a12 45%,#2a2a12 75%,#1a1a0c 100%);background-size:4px 4px,100% 100%;background-attachment:fixed}
+html[data-skin=clair] body{background:#efedf4;background-image:none}
+html[data-skin] .top h1{color:var(--ink)}html[data-skin=clair] .top h1{text-shadow:none}html[data-skin] .top h1 span{color:var(--hi);text-shadow:0 0 14px color-mix(in srgb,var(--hi) 35%,transparent)}
+html[data-skin=clair] h1,html[data-skin=clair] h2,html[data-skin=clair] h3,html[data-skin=clair] h4{color:var(--ink)}
+html[data-skin] .ctl .sbox input[type=search],html[data-skin] .adder input,html[data-skin] .tname,html[data-skin] .eftool input[type=search],html[data-skin] .setrow select{background:var(--box);border-color:var(--bd);color:var(--ink)}
+html[data-skin] .tabs button,html[data-skin] .tteams button,html[data-skin] .zoom button,html[data-skin] .legend button,html[data-skin] .setb,html[data-skin] .pbtn,html[data-skin] .subtabs{background:var(--box);border-color:var(--bd);color:var(--ink)}
+html[data-skin] .tabs button[aria-pressed=true],html[data-skin] .tteams button[aria-pressed=true]{background:linear-gradient(180deg,var(--act1),var(--act2));border-color:var(--actb);color:var(--actc);box-shadow:0 0 12px color-mix(in srgb,var(--act1) 40%,transparent)}
+html[data-skin] .subtabs button[aria-pressed=true]{border-color:var(--hi);color:var(--hi)}
+html[data-skin] .card,html[data-skin] .row,html[data-skin] .slot,html[data-skin] .res,html[data-skin] .sum span,html[data-skin] .sugg button,html[data-skin] .facts span,html[data-skin] .chips button,html[data-skin] .acts button,html[data-skin] .setsec,html[data-skin] .mini{background:color-mix(in srgb,var(--box) 92%,transparent);border-color:var(--bd);color:var(--ink)}
+html[data-skin] .chips button[aria-pressed=true]{background:color-mix(in srgb,var(--hi) 22%,var(--box));border-color:var(--hi);color:var(--ink)}
+html[data-skin] .pack{background:linear-gradient(180deg,var(--btn1),var(--btn2));border-color:var(--btnb);color:#fff}
+html[data-skin] .mapbox{border-color:var(--bd);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--act1) 25%,var(--map)) 0,var(--map) 62%)}
+html[data-skin] .efb{color:var(--ink)}html[data-skin] .efb[aria-pressed=true]{color:var(--ink)}
+html[data-skin=clair] .ctabs button{background:color-mix(in srgb,var(--cc) 12%,#fff)}html[data-skin=clair] .efx .efcls .efb{background:color-mix(in srgb,var(--h) 12%,#fff)!important}
+html[data-skin=clair] .small,html[data-skin=clair] .efnote{color:var(--mute)}
+html[data-skin=clair] #sheet,html[data-skin=clair] .sbar{background:#fff}
+html[data-skin] .slot.empty{border-color:var(--bd);color:var(--hi)}
+html[data-skin] .sum b,html[data-skin] .sum span{color:var(--ink)}html[data-skin] .sum b{color:var(--hi)}
+html[data-skin] .res{background:var(--box)}
+html[data-skin=clair] #fs{background:#f6f4fa;color:var(--ink)}html[data-skin=arene] #fs{background:#141133}html[data-skin=bronze] #fs{background:#1e160c}html[data-skin=clair] #fs h2,html[data-skin=clair] .fss summary{color:var(--ink)}html[data-skin=clair] .fsx{background:#fff;color:var(--ink)}
+html[data-skin=clair] .qbox,html[data-skin=clair] .qpage,html[data-skin=clair] .hlite{background:#fff}
+.thg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.thg button{border-radius:12px;border:2px solid var(--bd,#2d4a1d);padding:8px 4px;color:var(--ink);background:none;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:6px}.thg button[aria-pressed=true]{border-color:var(--hi,#86f04a);box-shadow:0 0 10px color-mix(in srgb,var(--hi,#86f04a) 45%,transparent)}.thg i{display:block;width:100%;height:34px;border-radius:8px}
 </style>
 </body>
 </html>
