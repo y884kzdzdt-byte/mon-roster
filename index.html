@@ -87,7 +87,7 @@ ol.rot ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
 #stats{flex-basis:100%;margin:0}
 </style>
 <header class="band top">
-  <div class="tophd"><div class="pbtn" id="pbtn" aria-label="Joueur"><span id="pini">👤</span></div><h1>Mon <span>Roster</span></h1><button class="setb" data-grp="set" aria-pressed="false" aria-label="Réglages" title="Réglages">⚙</button></div>
+  <div class="tophd"><div class="pbtn" id="pbtn" aria-label="Joueur"><span id="pini">👤</span></div><h1>Mon <span>Roster</span></h1><div class="topr"><button class="setb" data-grp="glo" aria-pressed="false" aria-label="Glossaire" title="Glossaire"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 19h-6a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1h6a2 2 0 0 1 2 2a2 2 0 0 1 2 -2h6a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-6a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2"/><path d="M12 5v16"/><path d="M7 7h1M7 11h1M16 7h1M16 11h1M16 15h1"/></svg></button><button class="setb" data-grp="set" aria-pressed="false" aria-label="Réglages" title="Réglages">⚙</button></div></div>
   <div class="ctl">
     <div class="sbox"><input id="q" type="search" placeholder="Champion, effet (Bleed, Fury…) ou #tag" aria-label="Chercher un champion, un effet ou un tag" enterkeyhint="search" autocomplete="off"><div id="res" class="res" hidden></div></div>
   </div>
@@ -155,7 +155,7 @@ ol.rot ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
 .mini{width:34px;height:34px;flex:none;border-radius:50%;background:var(--bg) center/cover;border:2px solid var(--line);display:grid;place-items:center;font:800 13px "Saira Condensed",sans-serif}
 /* onglets */
 .statrow{display:flex;align-items:center;gap:10px;width:100%}.statrow #stats{flex:1;margin:0}
-.tophd{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;width:100%;flex:1 1 100%}.tophd h1{margin:0}.tophd .setb{margin:0}
+.topr{display:flex;gap:6px;justify-content:flex-end}.tophd .setb,.tophd .pbtn{width:42px;height:42px}.tophd{display:grid;grid-template-columns:88px minmax(0,1fr) 88px;align-items:center;gap:8px;width:100%;flex:1 1 100%}.tophd h1{margin:0;white-space:nowrap;min-width:0;font-size:clamp(22px,6.8vw,46px)}.tophd .setb{margin:0}
 .pbtn{position:relative;width:44px;height:44px;border-radius:50%;border:2px solid #2d4a1d;background:#050507;color:#dfe9d6;display:grid;place-items:center;font-weight:800;font-size:15px;visibility:hidden}.pbtn.on{visibility:visible;border-color:#6fd13a}.pbtn.other{border-color:#f2c200;color:#f2c200;box-shadow:0 0 10px #f2c20088}.pbtn select{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px}
 .setb{flex:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:2px solid #2d4a1d;background:#050507;color:#dfe9d6;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .setb[aria-pressed=true]{background:linear-gradient(180deg,#5cae2d,#2e7814);border-color:#c4ff7a;color:#fff;box-shadow:0 0 12px #86f04a40}
@@ -8724,8 +8724,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='2.0.1'
+const APPV='2.0.2'
 const VLOG=[
+['2.0.2','28 déc. 2026','Glossaire déplacé : bouton livre en haut, à côté des réglages.'],
 ['2.0.1','28 déc. 2026','Thèmes : Bronze sans texture, vignette Néon avec sa couleur orange.'],
 ['2.0','28 déc. 2026','Mon Roster est en ligne ! Appli publiée sur GitHub, comptes par e-mail, roster et équipes partagés entre joueurs, icône d’écran d’accueil, thèmes et glossaire.'],
 ['1.9.35','28 déc. 2026','Effets : nouveau sous-onglet Glossaire (245 termes en français). Réglages : Thème en premier, liste des versions en double retirée.'],
@@ -9290,7 +9291,7 @@ function pick(id){$('#res').hidden=true;$('#q').blur();
   else select(id,false,true)}
 
 /* ---- vues ---- */
-const GRPS={carte:[['map','Carte'],['list','Liste']],champ:[['teams','Équipes'],['ros','Mon roster'],['prio','Priorités']],eff:[['imm','Immunités'],['deb','Débuffs'],['glo','Glossaire']],set:[['set','Réglages']]};
+const GRPS={carte:[['map','Carte'],['list','Liste']],champ:[['teams','Équipes'],['ros','Mon roster'],['prio','Priorités']],eff:[['imm','Immunités'],['deb','Débuffs infligés']],glo:[['glo','Glossaire']],set:[['set','Réglages']]};
 const grpOf=v=>Object.keys(GRPS).find(g=>GRPS[g].some(([x])=>x===v))||'carte';
 let lastSub=store.get('lastSub',{})||{};
 function setView(v){setTimeout(()=>{try{drawBar()}catch(e){}},0);store.set('view',v);if(v!==view&&innerWidth<=760&&sel){sel=null}view=v;const g=grpOf(v);lastSub[g]=v;store.set('lastSub',lastSub);
