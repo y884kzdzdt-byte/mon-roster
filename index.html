@@ -86,6 +86,7 @@ ol.rot ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
 </header>
 
 <nav class="tabs" aria-label="Vues"><button data-grp="carte" aria-pressed="true">Carte</button><button data-grp="champ" aria-pressed="false">Mes champions</button><button data-grp="eff" aria-pressed="false">Effets</button></nav>
+<div id="pbar" hidden></div>
 <nav class="subtabs" aria-label="Sous-vues"></nav>
 <style>
 .mapbox{position:relative;margin:0 max(4vw,14px);border-radius:18px;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--gamma) 14%,var(--map)) 0,var(--map) 65%);border:1px solid var(--line);overflow:hidden}
@@ -297,6 +298,8 @@ html,body{touch-action:pan-x pan-y}
 <section class="band" id="vset" hidden>
 <style>
 .setsec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+#pbar{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px}#pbar select{flex:1;min-width:0;height:40px;border-radius:10px;border:2px solid #6fd13a;background:#000;color:var(--ink);font-size:16px;padding:0 10px;font-weight:700}#pbar.other select{border-color:#f2c200}.pnote{background:#f2c20022;border:1px solid #f2c200;border-radius:10px;padding:6px 10px;font-size:13px;margin-top:6px}
+#login[hidden]{display:none!important}#login{position:fixed;inset:0;z-index:9999;background:#0b0912f2;display:grid;place-items:center;padding:20px}#login form{width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}#login h2{margin:0 0 6px;font-size:28px;text-align:center}#login h2 span{color:#7be04a}#login input{height:48px;border-radius:12px;border:1px solid #3a4a2a;background:#000;color:#fff;font-size:17px;padding:0 14px}#login button{height:48px;border-radius:12px;border:0;font-size:17px;font-weight:800;background:#6fd13a;color:#000}#login .lnk{background:none;color:#9fd88a;font-weight:500;height:auto;font-size:14px}#login p{margin:0;font-size:14px;color:#cfc8dd;text-align:center}
 .setsec h3{margin:0 0 6px}
 .setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;flex-wrap:wrap}
 .setrow select{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:16px}
@@ -8709,8 +8712,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='1.9.31'
+const APPV='1.9.32'
 const VLOG=[
+['1.9.32','27 déc. 2026','Version en ligne : connexion par e-mail, roster et équipes enregistrés en ligne, choix du joueur pour voir le roster des autres. L’export de roster inclut maintenant les équipes et les priorités.'],
 ['1.9.31','27 déc. 2026','L’appli s’appelle désormais « Mon Roster ».'],
 ['1.9.30','27 déc. 2026','Effets : aucune classe sélectionnée au départ ; on peut tout désélectionner.'],
 ['1.9.29','27 déc. 2026','Effets : présentation plus compacte (phrase remontée, cases à cocher empilées).'],
@@ -9140,7 +9144,7 @@ function suggest(ids,k){const set=new Set(ids),sc=new Map();
 const mini=id=>{const p=purl(id),c=ccolOf(id);return `<span class="mini" style="${p?`background-image:url('${esc(p)}');`:''}${c?`border-color:${c}`:''}">${p?'':esc(initials(nameOf(id)))}</span>`};
 
 /* ---- préférences : équipes, favoris, récents (appareil + compte) ---- */
-let prefsCol=null,prefT=null,prefsReady=false;
+let prefsCol=null,prefT=null,prefsReady=false;const FB={on:/(^|\.)github\.io$/.test(location.hostname),viewing:null,mine:null,players:[],uid:null,name:''};
 const NT=15,NQE=12,GN={qe:'Quêtes évènement',fun:'Pour le plaisir'};
 const QEN=['Mystique','Techno','Mutant','Virtuose','Science','Cosmique'];
 const CCOL={Mystique:'#b54cff',Techno:'#3a74ff',Mutant:'#f2c200',Virtuose:'#e23b2e',Science:'#3fc24a',Cosmique:'#1fc8e8'};
@@ -9167,7 +9171,7 @@ let prio=normPrio(store.get('prio',[]));
 let ros=fillPi(cleanRos(store.get('ros',null)||seedRos())),rosOnly=true;
 applyUpd();
 let curTeam=Math.min(NT-1,store.get('curTeam',0)|0),favs=new Set(store.get('favs',[])),recent=store.get('recent',[]),view='map',listCls='',mapCls=store.get('mapCls',''),listSort=store.get('listSort','nom');
-function savePrefs(){const at=Date.now();store.set('prefsAt',at);store.set('teams',teams);store.set('curTeam',curTeam);store.set('favs',[...favs]);store.set('recent',recent);store.set('ros',ros);store.set('rosOnly',rosOnly);store.set('prio',prio);
+function savePrefs(){if(FB.viewing)return;const at=Date.now();store.set('prefsAt',at);store.set('teams',teams);store.set('curTeam',curTeam);store.set('favs',[...favs]);store.set('recent',recent);store.set('ros',ros);store.set('rosOnly',rosOnly);store.set('prio',prio);
   clearTimeout(prefT);prefT=setTimeout(()=>{if(prefsCol&&prefsReady)prefsCol.doc('p').set({teams,curTeam,favs:[...favs],recent,ros,rosOnly,prio,updV,at:store.get('prefsAt',Date.now())}).catch(()=>{})},600)}
 function savePrefsSync(){if(prefsCol&&prefsReady)prefsCol.doc('p').set({teams,curTeam,favs:[...favs],recent,ros,rosOnly,prio,updV,at:store.get('prefsAt',Date.now())}).catch(()=>{})}
 async function loadPrefs(){try{const s=await prefsCol.get();let d=null;for(const x of s.docs){const id=x.id??(x.ref&&x.ref.id);if(id==='p')d=x.data()}
@@ -9180,6 +9184,45 @@ async function loadPrefs(){try{const s=await prefsCol.get();let d=null;for(const
     if(d.ros&&typeof d.ros==='object'){ros=fillPi(cleanRos(d.ros));store.set('ros',ros)}if(+d.updV>updV){updV=+d.updV;store.set('updV',updV)}if(applyUpd())setTimeout(savePrefs,0);if(Array.isArray(d.prio)){prio=normPrio(d.prio);store.set('prio',prio)}
     store.set('teams',teams);store.set('curTeam',curTeam);store.set('favs',[...favs]);store.set('recent',recent);store.set('prefsAt',+d.at||Date.now());store.set('synced',true);prefsReady=true;render()}
   else{prefsReady=true;store.set('synced',true);savePrefs()}}catch(e){prefsReady=true}}
+
+/* ---- Firebase (version en ligne sur GitHub Pages) ---- */
+if(FB.on)(async()=>{const V='13.5.1',U=m=>`https://www.gstatic.com/firebasejs/${V}/firebase-${m}.js`;
+  const cfg={apiKey:"AIzaSyB_IIvoBfeXUNP6idbzt5tBORXIEGi2yv4",authDomain:"mon-roster.firebaseapp.com",projectId:"mon-roster",storageBucket:"mon-roster.firebasestorage.app",messagingSenderId:"626202310676",appId:"1:626202310676:web:4c61e3ffe4c81cf9728f01"};
+  const lg=document.createElement('div');lg.id='login';lg.innerHTML=`<form autocomplete="on"><h2>Mon <span>Roster</span></h2><p id="lmsg">Connexion…</p><input type="email" id="lem" placeholder="E-mail" autocomplete="username" required hidden><input type="password" id="lpw" placeholder="Mot de passe" autocomplete="current-password" required hidden><button id="lgo" hidden>Se connecter</button><button type="button" class="lnk" id="lforgot" hidden>Mot de passe oublié ?</button></form>`;document.body.appendChild(lg);
+  const msg=t=>{lg.querySelector('#lmsg').textContent=t};const showForm=on=>{for(const id of['lem','lpw','lgo','lforgot'])lg.querySelector('#'+id).hidden=!on};
+  let A,F,auth,fs;try{[A,F]=await Promise.all([import(U('auth')),import(U('firestore'))]);const P=await import(U('app'));const app=P.initializeApp(cfg);auth=A.getAuth(app);fs=F.getFirestore(app)}
+  catch(e){msg('Impossible de joindre le serveur. Vérifie ta connexion puis recharge la page.');return}
+  const ref=uid=>F.doc(fs,'players',uid);
+  lg.querySelector('form').addEventListener('submit',async e=>{e.preventDefault();msg('Connexion…');showForm(false);
+    try{await A.signInWithEmailAndPassword(auth,lg.querySelector('#lem').value.trim(),lg.querySelector('#lpw').value)}catch(err){showForm(true);msg(/invalid|wrong|not-found|credential/.test(err.code||'')?'E-mail ou mot de passe incorrect.':/too-many/.test(err.code||'')?'Trop d’essais : réessaie dans quelques minutes.':'Connexion impossible pour le moment.')}});
+  lg.querySelector('#lforgot').addEventListener('click',async()=>{const em=lg.querySelector('#lem').value.trim();if(!em){msg('Écris ton e-mail, puis touche « Mot de passe oublié ».');return}
+    try{await A.sendPasswordResetEmail(auth,em);msg('Un e-mail pour changer ton mot de passe vient d’être envoyé (regarde aussi les indésirables).')}catch(e){msg('Envoi impossible : vérifie l’e-mail.')}});
+  FB.logout=()=>A.signOut(auth).then(()=>location.reload());
+  FB.rename=async n=>{n=String(n||'').trim().slice(0,30);if(!n||!FB.uid)return;FB.name=n;try{await F.setDoc(ref(FB.uid),{name:n},{merge:true})}catch(e){}loadPlayers()};
+  async function loadPlayers(){try{const q=await F.getDocs(F.collection(fs,'players'));FB.players=q.docs.map(d=>({uid:d.id,name:(d.data().name||'Joueur').slice(0,30),p:d.data().p||null}))}catch(e){}drawBar()}
+  A.onAuthStateChanged(auth,async u=>{if(!u){FB.uid=null;lg.hidden=false;showForm(true);msg('Connecte-toi avec ton e-mail et ton mot de passe.');return}
+    FB.uid=u.uid;msg('Chargement de ton roster…');showForm(false);
+    let snap=null;try{snap=await F.getDoc(ref(u.uid))}catch(e){}
+    const d=snap&&snap.exists()?snap.data():null;FB.name=(d&&d.name)||u.email.split('@')[0];
+    if(!d||!d.p){ // premier passage : on part de zéro (ou des données déjà sur cet appareil)
+      if(!store.get('synced',false)){ros={};teams=padTeams(null);prio=[];favs=new Set();recent=[];store.set('prefsAt',0)}
+      try{await F.setDoc(ref(u.uid),{name:FB.name},{merge:true})}catch(e){}}
+    prefsCol={get:async()=>{const x=await F.getDoc(ref(u.uid));const p=x.exists()?x.data().p:null;return{docs:p?[{id:'p',data:()=>p}]:[],metadata:{fromCache:false}}},
+      doc:id=>({set:o=>id==='p'?F.setDoc(ref(u.uid),{p:JSON.parse(JSON.stringify(o)),name:FB.name},{merge:true}):Promise.resolve()})};
+    await loadPrefs();lg.hidden=true;await loadPlayers();render();if(typeof sheet==='function')sheet()});
+})();
+function drawBar(){const b=$('#pbar');if(!FB.on||!FB.uid){b.hidden=true;return}b.hidden=false;b.className=FB.viewing?'other':'';
+  const others=FB.players.filter(x=>x.uid!==FB.uid);
+  b.innerHTML=`<span>👤</span><select id="psel" aria-label="Joueur"><option value="">${esc(FB.name)} (moi)</option>${others.map(x=>`<option value="${esc(x.uid)}"${FB.viewing===x.uid?' selected':''}>${esc(x.name)}${x.p?'':' (vide)'}</option>`).join('')}</select>`+(FB.viewing?`<div class="pnote" style="flex-basis:100%">Tu regardes le roster et les équipes de <b>${esc((FB.players.find(x=>x.uid===FB.viewing)||{}).name||'')}</b> : lecture seule, rien n’est enregistré.</div>`:'');
+  b.style.flexWrap='wrap'}
+function viewPlayer(uid){const okId=i=>typeof i==='string'&&N.has(i);
+  if(!FB.viewing)FB.mine={ros,teams,prio,favs,curTeam};
+  if(!uid){const m=FB.mine;if(m){({ros,teams,prio,favs,curTeam}=m)}FB.viewing=null;FB.mine=null}
+  else{const pl=FB.players.find(x=>x.uid===uid);const p=(pl&&pl.p)||{};FB.viewing=uid;
+    ros=fillPi(cleanRos(p.ros||{}));teams=padTeams((p.teams||[]).slice(0,NT).map(t=>({name:String(t.name||'').slice(0,40),g:t.g,m:(t.m||[]).filter(okId).slice(0,5)})));prio=normPrio(p.prio||[]);favs=new Set((p.favs||[]).filter(okId));curTeam=0}
+  drawBar();render();if(typeof sheet==='function')sheet()}
+document.addEventListener('click',e=>{if(e.target.closest('[data-fbout]')&&FB.logout)FB.logout();if(e.target.closest('[data-fbname]')&&FB.rename){const n=prompt('Ton pseudo (visible par les autres joueurs) :',FB.name);if(n)FB.rename(n).then(()=>{drawBar();renderSet()})}});
+document.addEventListener('change',e=>{if(e.target.id==='psel')viewPlayer(e.target.value||null)});
 
 /* ---- recherche : noms, effets, tags ---- */
 const NC=new Map(nodes.map(n=>[n.id,cmp(n.name)])),NCE=new Map(nodes.map(n=>[n.id,n.en?cmp(n.en):'']));
@@ -9365,13 +9408,13 @@ function rosStats(all){if(!all.length)return '';const cls=[...CLASSES,''],rk=[5,
   ${cls.filter(k=>k||c('')).map(k=>`<tr><th>${esc(k||'Sans classe')}</th>${rk.map(r=>`<td>${c(k,r)||'·'}</td>`).join('')}<td><b>${c(k)}</b></td></tr>`).join('')}
   <tr><th>Total</th>${rk.map(r=>`<td><b>${all.filter(id=>ros[id][0]===r).length}</b></td>`).join('')}<td><b>${all.length}</b></td></tr></tbody></table></div>
   <p class="small">Classes les moins fournies en R4 et R5 : <b>${weak.map(k=>`${esc(k)} (${strong(k)})`).join(', ')}</b>.</p></details>`}
-const rosFile=()=>{const o={};for(const[id,v]of Object.entries(ros))o[N.get(id).en||nameOf(id)]=v;return JSON.stringify({type:'roster-synergies',v:1,date:new Date().toISOString().slice(0,10),roster:o})};
+const rosFile=()=>{const o={};for(const[id,v]of Object.entries(ros))o[N.get(id).en||nameOf(id)]=v;return JSON.stringify({type:'roster-synergies',v:1,date:new Date().toISOString().slice(0,10),roster:o,teams:teams.map(t=>({name:t.name,m:t.m})),prio,favs:[...favs]})};
 function importRos(t){let d;try{d=JSON.parse(t)}catch(e){rosMsg('Ce fichier n’est pas un roster valide.');return}
   if(!d||d.type!=='roster-synergies'||typeof d.roster!=='object'){rosMsg('Ce fichier n’est pas un roster valide.');return}
   const BYN=new Map();for(const x of nodes){BYN.set(x.name,x.id);if(x.en)BYN.set(x.en,x.id)}
   const o={};let skip=0;for(const[n,v]of Object.entries(d.roster)){const id=BYN.get(n)||slug(n);if(N.has(id))o[id]=v;else skip++}
   const nr=cleanRos(o),k=Object.keys(nr).length;if(!k){rosMsg('Aucun champion reconnu dans ce fichier.');return}
-  rosNote={imp:nr,txt:`Remplacer ton roster actuel (${Object.keys(ros).length} champions) par celui du fichier (${k} champions${skip?`, ${skip} non reconnu${skip>1?'s':''}`:''}) ?`};rosRank=0;rosCls='';if(view!=='ros')setView('ros');else renderRos();$('#vros').scrollIntoView({block:'start'})}
+  const nt=Array.isArray(d.teams)?d.teams.filter(x=>x&&(x.m||[]).length).length:0;rosNote={imp:nr,teams:Array.isArray(d.teams)?d.teams:null,prio:Array.isArray(d.prio)?d.prio:null,favs:Array.isArray(d.favs)?d.favs:null,txt:`Remplacer ton roster actuel (${Object.keys(ros).length} champions) par celui du fichier (${k} champions${skip?`, ${skip} non reconnu${skip>1?'s':''}`:''})${nt?`, avec ses ${nt} équipes et tes priorités`:''} ?`};rosRank=0;rosCls='';if(view!=='ros')setView('ros');else renderRos();$('#vros').scrollIntoView({block:'start'})}
 async function exportRos(){const txt=rosFile(),name='Roster synergies '+new Date().toISOString().slice(0,10)+'.json',m=$('#rmsg');
   let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
   if(dl){try{await dl.save({filename:name,data:txt});m.textContent='Fichier « '+name+' » enregistré.'}catch(e){m.textContent='Enregistrement annulé ou refusé. Tu peux utiliser « Copier le texte ».'}return}
@@ -9400,7 +9443,7 @@ $('#vros').addEventListener('click',e=>{const t=e.target;
   const o=t.closest('[data-ropen]');if(o){select(o.dataset.ropen,false,true);return}
   const d=t.closest('[data-rdel]');if(d){const id=d.dataset.rdel;rosNote={undo:[id,ros[id]],txt:`${nameOf(id)} retiré de ton roster.`};delete ros[id];rosEd=null;savePrefs();renderRos();sheet();return}
   if(t.closest('[data-rundo]')&&rosNote&&rosNote.undo){const[id,v]=rosNote.undo;ros[id]=v;rosNote=null;savePrefs();renderRos();sheet();return}
-  if(t.closest('[data-rimpok]')&&rosNote&&rosNote.imp){const old=ros;ros=rosNote.imp;rosNote={txt:`Roster importé : ${Object.keys(ros).length} champions.`,undoAll:old};rosEd=null;savePrefs();renderRos();sheet();return}
+  if(t.closest('[data-rimpok]')&&rosNote&&rosNote.imp){const old=ros;ros=rosNote.imp;const okId=i=>typeof i==='string'&&N.has(i);if(rosNote.teams)teams=padTeams(rosNote.teams.slice(0,NT).map(x=>({name:String(x.name||'').slice(0,40),m:(x.m||[]).filter(okId).slice(0,5)})));if(rosNote.prio)prio=normPrio(rosNote.prio);if(rosNote.favs)favs=new Set(rosNote.favs.filter(okId));rosNote={txt:`Roster importé : ${Object.keys(ros).length} champions.`,undoAll:old};rosEd=null;savePrefs();renderRos();sheet();return}
   if(t.closest('[data-rundoall]')&&rosNote&&rosNote.undoAll){ros=rosNote.undoAll;rosNote={txt:'Import annulé.'};savePrefs();renderRos();sheet();return}
   if(t.closest('[data-rnoteclose]')){rosNote=null;renderRos();return}
   const r=t.closest('[data-red]');if(r){const id=r.dataset.red,prev=rosEd;rosEd=rosEd===id?null:id;if(prev&&prev!==id)rosRerow(prev);rosRerow(id)}});
@@ -9453,7 +9496,7 @@ $('#vprio').addEventListener('click',e=>{const t=e.target;
 function renderSet(){const np=[...PH.keys()].filter(id=>N.has(id)&&photo(id)).length;
   $('#setph').textContent=`${np} portrait${np>1?'s':''} sur ${nodes.length} chargé${np>1?'s':''}.`;
   $('#settsort').value=tSort;$('#setbest').checked=bestAuto;$('#sethide').checked=hideLinks;
-  $('#setacc').textContent=prefsCol?(prefsReady?'Tes équipes, ton roster, tes favoris et tes priorités sont enregistrés dans ton compte Claude et sur cet appareil.':'Chargement de ton compte…'):'Sauvegarde sur cet appareil seulement : compte indisponible ici.';
+  if(FB.on){const a=$('#setacc');a.innerHTML=FB.uid?`Connecté en tant que <b>${esc(FB.name)}</b>. Ton roster, tes équipes, tes favoris et tes priorités sont enregistrés en ligne.<br><button class="pack" data-fbname style="margin-top:8px">Changer mon pseudo</button> <button class="pack" data-fbout style="margin-top:8px">Se déconnecter</button>`:'Non connecté.'}else $('#setacc').textContent=prefsCol?(prefsReady?'Tes équipes, ton roster, tes favoris et tes priorités sont enregistrés dans ton compte Claude et sur cet appareil.':'Chargement de ton compte…'):'Sauvegarde sur cet appareil seulement : compte indisponible ici.';
   $('#setabout').textContent=`Version ${APPV}. ${nodes.length} champions, ${edges.length} liens. Données relevées sur mcoc.gg, effets traduits et résumés. Site de fans, non affilié à Kabam ni à Marvel. Le partage avec Papa arrivera en version 2.0.`;
   $('#setlog').innerHTML=VLOG.map(([v,d,t])=>`<li style="margin-bottom:6px"><b>${v}</b> · ${d} — ${esc(t)}</li>`).join('')}
 $('#vset').addEventListener('change',e=>{const t=e.target;
