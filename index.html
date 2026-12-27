@@ -78,15 +78,14 @@ ol.rot ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
 #stats{flex-basis:100%;margin:0}
 </style>
 <header class="band top">
-  <h1>Mon <span>Roster</span></h1>
+  <div class="tophd"><div class="pbtn" id="pbtn" aria-label="Joueur"><span id="pini">👤</span></div><h1>Mon <span>Roster</span></h1><button class="setb" data-grp="set" aria-pressed="false" aria-label="Réglages" title="Réglages">⚙</button></div>
   <div class="ctl">
     <div class="sbox"><input id="q" type="search" placeholder="Champion, effet (Bleed, Fury…) ou #tag" aria-label="Chercher un champion, un effet ou un tag" enterkeyhint="search" autocomplete="off"><div id="res" class="res" hidden></div></div>
   </div>
-  <div class="statrow"><p class="small" id="stats" role="status"></p><button class="setb" data-grp="set" aria-pressed="false" aria-label="Réglages" title="Réglages">⚙</button></div>
 </header>
 
 <nav class="tabs" aria-label="Vues"><button data-grp="carte" aria-pressed="true">Carte</button><button data-grp="champ" aria-pressed="false">Mes champions</button><button data-grp="eff" aria-pressed="false">Effets</button></nav>
-<div id="pbar" hidden></div>
+<div id="pbar" class="band" hidden></div>
 <nav class="subtabs" aria-label="Sous-vues"></nav>
 <style>
 .mapbox{position:relative;margin:0 max(4vw,14px);border-radius:18px;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--gamma) 14%,var(--map)) 0,var(--map) 65%);border:1px solid var(--line);overflow:hidden}
@@ -147,6 +146,8 @@ ol.rot ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
 .mini{width:34px;height:34px;flex:none;border-radius:50%;background:var(--bg) center/cover;border:2px solid var(--line);display:grid;place-items:center;font:800 13px "Saira Condensed",sans-serif}
 /* onglets */
 .statrow{display:flex;align-items:center;gap:10px;width:100%}.statrow #stats{flex:1;margin:0}
+.tophd{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;width:100%;flex:1 1 100%}.tophd h1{margin:0}.tophd .setb{margin:0}
+.pbtn{position:relative;width:44px;height:44px;border-radius:50%;border:2px solid #2d4a1d;background:#050507;color:#dfe9d6;display:grid;place-items:center;font-weight:800;font-size:15px;visibility:hidden}.pbtn.on{visibility:visible;border-color:#6fd13a}.pbtn.other{border-color:#f2c200;color:#f2c200;box-shadow:0 0 10px #f2c20088}.pbtn select{position:absolute;inset:0;opacity:0;width:100%;height:100%;font-size:16px}
 .setb{flex:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:2px solid #2d4a1d;background:#050507;color:#dfe9d6;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .setb[aria-pressed=true]{background:linear-gradient(180deg,#5cae2d,#2e7814);border-color:#c4ff7a;color:#fff;box-shadow:0 0 12px #86f04a40}
 .tabs{display:flex;gap:6px;padding:0 max(4vw,14px) 12px}
@@ -298,7 +299,7 @@ html,body{touch-action:pan-x pan-y}
 <section class="band" id="vset" hidden>
 <style>
 .setsec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
-#pbar{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px}#pbar select{flex:1;min-width:0;height:40px;border-radius:10px;border:2px solid #6fd13a;background:#000;color:var(--ink);font-size:16px;padding:0 10px;font-weight:700}#pbar.other select{border-color:#f2c200}.pnote{background:#f2c20022;border:1px solid #f2c200;border-radius:10px;padding:6px 10px;font-size:13px;margin-top:6px}
+#pbar[hidden]{display:none!important}#pbar{display:block;margin:8px 0 0;font-size:15px}#pbar select{flex:1;min-width:0;height:40px;border-radius:10px;border:2px solid #6fd13a;background:#000;color:var(--ink);font-size:16px;padding:0 10px;font-weight:700}#pbar.other select{border-color:#f2c200}.pnote{background:#f2c20022;border:1px solid #f2c200;border-radius:10px;padding:6px 10px;font-size:13px;margin-top:6px}
 #login[hidden]{display:none!important}#login{position:fixed;inset:0;z-index:9999;background:#0b0912f2;display:grid;place-items:center;padding:20px}#login form{width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px}#login h2{margin:0 0 6px;font-size:28px;text-align:center}#login h2 span{color:#7be04a}#login input{height:48px;border-radius:12px;border:1px solid #3a4a2a;background:#000;color:#fff;font-size:17px;padding:0 14px}#login button{height:48px;border-radius:12px;border:0;font-size:17px;font-weight:800;background:#6fd13a;color:#000}#login .lnk{background:none;color:#9fd88a;font-weight:500;height:auto;font-size:14px}#login p{margin:0;font-size:14px;color:#cfc8dd;text-align:center}
 .setsec h3{margin:0 0 6px}
 .setrow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;flex-wrap:wrap}
@@ -308,7 +309,7 @@ html,body{touch-action:pan-x pan-y}
 </style>
 <div class="setsec"><h3 class="sec">Portraits</h3><p class="small" id="setph" style="margin:0 0 8px"></p>
 <label class="pack">Importer des portraits<input type="file" accept=".json,application/json" id="pack"></label>
-<p class="small" style="margin:8px 0 0">Choisis le fichier « Portraits tous.json ». Les portraits restent sur ton appareil et dans ton compte.</p></div>
+<p class="small" id="stats" role="status" style="margin:8px 0 0"></p><p class="small" style="margin:8px 0 0">Choisis le fichier « Portraits mcocgg.json ». Les portraits restent sur ton appareil et dans ton compte.</p></div>
 <div class="setsec"><h3 class="sec">Mon roster</h3><p class="small" style="margin:0 0 8px">Garde une copie de ton roster dans un fichier, pour le restaurer ou le transférer.</p>
 <div class="rbtns"><button data-rexp>⬇ Exporter mon roster</button><button data-rcopy>Copier le texte</button><label class="pack" style="height:42px">⬆ Importer un roster<input type="file" accept=".json,application/json" id="rimp"></label></div>
 <p class="small" id="rmsg" role="status" style="margin:6px 0 0"></p></div>
@@ -8712,8 +8713,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='1.9.32'
+const APPV='1.9.33'
 const VLOG=[
+['1.9.33','27 déc. 2026','En-tête : réglages en haut à droite, choix du joueur en haut à gauche ; phrase sur les portraits déplacée dans Réglages.'],
 ['1.9.32','27 déc. 2026','Version en ligne : connexion par e-mail, roster et équipes enregistrés en ligne, choix du joueur pour voir le roster des autres. L’export de roster inclut maintenant les équipes et les priorités.'],
 ['1.9.31','27 déc. 2026','L’appli s’appelle désormais « Mon Roster ».'],
 ['1.9.30','27 déc. 2026','Effets : aucune classe sélectionnée au départ ; on peut tout désélectionner.'],
@@ -9211,10 +9213,13 @@ if(FB.on)(async()=>{const V='13.5.1',U=m=>`https://www.gstatic.com/firebasejs/${
       doc:id=>({set:o=>id==='p'?F.setDoc(ref(u.uid),{p:JSON.parse(JSON.stringify(o)),name:FB.name},{merge:true}):Promise.resolve()})};
     await loadPrefs();lg.hidden=true;await loadPlayers();render();if(typeof sheet==='function')sheet()});
 })();
-function drawBar(){const b=$('#pbar');if(!FB.on||!FB.uid){b.hidden=true;return}b.hidden=false;b.className=FB.viewing?'other':'';
-  const others=FB.players.filter(x=>x.uid!==FB.uid);
-  b.innerHTML=`<span>👤</span><select id="psel" aria-label="Joueur"><option value="">${esc(FB.name)} (moi)</option>${others.map(x=>`<option value="${esc(x.uid)}"${FB.viewing===x.uid?' selected':''}>${esc(x.name)}${x.p?'':' (vide)'}</option>`).join('')}</select>`+(FB.viewing?`<div class="pnote" style="flex-basis:100%">Tu regardes le roster et les équipes de <b>${esc((FB.players.find(x=>x.uid===FB.viewing)||{}).name||'')}</b> : lecture seule, rien n’est enregistré.</div>`:'');
-  b.style.flexWrap='wrap'}
+function drawBar(){const pb=$('#pbtn'),b=$('#pbar');if(!pb)return;
+  if(!FB.on||!FB.uid){pb.className='pbtn';b.hidden=true;return}
+  const others=FB.players.filter(x=>x.uid!==FB.uid),cur=FB.viewing?((FB.players.find(x=>x.uid===FB.viewing)||{}).name||'?'):FB.name;
+  pb.className='pbtn on'+(FB.viewing?' other':'');
+  pb.innerHTML=`<span>${esc(initials(cur)||'👤')}</span><select id="psel" aria-label="Joueur"><option value="">${esc(FB.name)} (moi)</option>${others.map(x=>`<option value="${esc(x.uid)}"${FB.viewing===x.uid?' selected':''}>${esc(x.name)}${x.p?'':' (vide)'}</option>`).join('')}</select>`;
+  const show=FB.viewing&&['teams','ros','prio','imm','deb'].includes(view);b.hidden=!show;
+  b.innerHTML=show?`<div class="pnote">Tu regardes le roster et les équipes de <b>${esc(cur)}</b> (lecture seule). Touche le rond <b>${esc(initials(cur))}</b> en haut à gauche pour revenir aux tiens.</div>`:''}
 function viewPlayer(uid){const okId=i=>typeof i==='string'&&N.has(i);
   if(!FB.viewing)FB.mine={ros,teams,prio,favs,curTeam};
   if(!uid){const m=FB.mine;if(m){({ros,teams,prio,favs,curTeam}=m)}FB.viewing=null;FB.mine=null}
@@ -9269,7 +9274,7 @@ function pick(id){$('#res').hidden=true;$('#q').blur();
 const GRPS={carte:[['map','Carte'],['list','Liste']],champ:[['teams','Équipes'],['ros','Mon roster'],['prio','Priorités']],eff:[['imm','Immunités'],['deb','Débuffs infligés']],set:[['set','Réglages']]};
 const grpOf=v=>Object.keys(GRPS).find(g=>GRPS[g].some(([x])=>x===v))||'carte';
 let lastSub=store.get('lastSub',{})||{};
-function setView(v){store.set('view',v);if(v!==view&&innerWidth<=760&&sel){sel=null}view=v;const g=grpOf(v);lastSub[g]=v;store.set('lastSub',lastSub);
+function setView(v){setTimeout(()=>{try{drawBar()}catch(e){}},0);store.set('view',v);if(v!==view&&innerWidth<=760&&sel){sel=null}view=v;const g=grpOf(v);lastSub[g]=v;store.set('lastSub',lastSub);
   for(const b of document.querySelectorAll('[data-grp]'))b.setAttribute('aria-pressed',b.dataset.grp===g);
   const st=$('.subtabs');st.hidden=GRPS[g].length<2;st.innerHTML=GRPS[g].length<2?'':GRPS[g].map(([x,l])=>`<button data-view="${x}" aria-pressed="${x===v}">${l}</button>`).join('');
   $('#vmap').hidden=v!=='map';$('#vlist').hidden=v!=='list';$('#vteams').hidden=v!=='teams';$('#vros').hidden=v!=='ros';$('#vprio').hidden=v!=='prio';$('#vset').hidden=v!=='set';$('#vimm').hidden=v!=='imm';$('#vdeb').hidden=v!=='deb';
@@ -9303,7 +9308,7 @@ function renderEff(v){const el=$(v==='imm'?'#vimm':'#vdeb');const isI=v==='imm';
   const hue=isI?'#3aa0ff':'#ff5b3a',mx=Math.max(1,...ks.map(x=>x[1]));
   const sz=n=>Math.round(5*Math.sqrt(n/mx));
   let h=`<div class="efx"><p class="efnote">${isI?'Touche une ou plusieurs immunités : seuls les champions immunisés à <b>toutes</b> restent affichés.':'Touche un ou plusieurs débuffs : seuls les champions qui les infligent <b>tous</b> restent affichés.'} Données mcoc.gg.</p>
-  <div class="eftool"><input type="search" id="effq" placeholder="Chercher un effet…" value="${esc(effQ)}"><div class="efchk"><label><input type="checkbox" id="effown"${effOwn?' checked':''}> Mon roster</label>${isI?`<label><input type="checkbox" id="effpart"${effPart?' checked':''}> Inclure partielles</label>`:''}</div></div>
+  <div class="eftool"><input type="search" id="effq" placeholder="Chercher un effet…" value="${esc(effQ)}"><div class="efchk"><label><input type="checkbox" id="effown"${effOwn?' checked':''}> ${FB.viewing?'Roster de '+esc((FB.players.find(x=>x.uid===FB.viewing)||{}).name||''):'Mon roster'}</label>${isI?`<label><input type="checkbox" id="effpart"${effPart?' checked':''}> Inclure partielles</label>`:''}</div></div>
   <div class="ctabs">${QEN.map(c=>`<button style="--cc:${CCOL[c]}" data-effcls="${c}" aria-pressed="${effCls.has(c)}">${c}</button>`).join('')}</div><hr class="efsep">
   ${sel.length?`<p class="efnote">${sel.length} sélectionné${sel.length>1?'s':''} · <button class="efb" style="--h:#888" data-effclr>Tout effacer</button></p>`:''}
   <div class="chips">${ks.map(([k,n])=>`<button class="efb" style="--h:${hue};--sz:${sz(n)}px" data-eff="${esc(k)}" aria-pressed="${sel.includes(k)}">${sel.includes(k)?'✓ ':''}${esc(k)} <i>${n}</i></button>`).join('')||'<p class="small">Aucun effet.</p>'}</div>`;
