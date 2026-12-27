@@ -78,6 +78,7 @@ html.land.sideoff #vmap{grid-template-columns:0 minmax(0,1fr);gap:0}
 html.land.sideoff #vmap>.mcls,html.land.sideoff #vmap>.legend{display:none}
 .sidet{display:none}html.land .sidet{display:grid;place-items:center;position:absolute;left:6px;top:50%;transform:translateY(-50%);z-index:6;width:30px;height:64px;border-radius:8px;border:2px solid var(--gamma);background:#000c;color:var(--gamma);font-size:16px}
 html.land #sheet{display:none}
+#tuto{position:fixed;inset:0;z-index:5000}#tuto[hidden]{display:none}#tuto .th{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px #000c,0 0 0 3px var(--gamma),0 0 18px var(--gamma);transition:all .25s ease;pointer-events:none}#tuto .tb{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--panel,#111);border:2px solid var(--gamma);border-radius:16px;padding:14px 16px;color:var(--ink);box-shadow:0 10px 30px #000a;transition:top .25s ease}#tuto .tb h4{margin:0 0 6px;font-size:19px}#tuto .tb p{margin:0 0 12px;font-size:15px;line-height:1.45}#tuto .tn{display:flex;align-items:center;gap:8px}#tuto .tn span{flex:1;font-size:13px;color:var(--mute)}#tuto .tn button{height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--gamma);background:none;color:var(--ink);font-weight:700;font-size:15px}#tuto .tn .go{background:var(--gamma);color:#000}
 .efchk{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}#vimm,#vdeb{padding-top:4px}.efx>.efnote:first-child{margin-top:0}.eftool input[type=search]{min-width:0}
 .eftool{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;margin-bottom:10px}.eftool input[type=search]{flex:1 1 auto;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#00000066;color:var(--ink);font-size:16px}.eftool label{font-size:14px;display:flex;gap:6px;align-items:center}
 .efgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:10px;margin-top:8px}.efc{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--ink);font-size:12px;line-height:1.2;text-align:center;padding:0}.efc .av{width:58px;height:58px;border-radius:50%;border:3px solid var(--cc);background:#222 center/cover;display:grid;place-items:center;font-weight:700;box-shadow:0 0 10px color-mix(in srgb,var(--cc) 55%,transparent)}.efc.pt .av{border-style:dashed}.efc.own .av{outline:2px solid #f1c84b;outline-offset:2px}
@@ -344,6 +345,7 @@ html,body{touch-action:pan-x pan-y}
 <div class="setsec"><h3 class="sec">Carte</h3>
 <label class="setrow"><span>Masquer les liens tant qu’aucun champion n’est sélectionné</span><input type="checkbox" id="sethide"></label>
 <p class="small" style="margin:4px 0 0">Carte plus lisible et plus légère : les liens apparaissent quand tu touches un champion.</p></div>
+<div class="setsec"><h3 class="sec">Didacticiel</h3><p class="small" style="margin:0 0 8px">Un petit tour guidé de l’appli, en quelques étapes.</p><button class="pack" data-tuto>Revoir le didacticiel</button></div>
 <div class="setsec"><h3 class="sec">Compte</h3><p class="small" id="setacc" style="margin:0"></p></div>
 <div class="setsec"><h3 class="sec">À propos</h3><p class="small" id="setabout" style="margin:0 0 8px"></p><details class="vers" id="vers" style="margin:0"><summary class="small"></summary><ul id="vlog"></ul></details></div>
 </section>
@@ -8738,8 +8740,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='2.1.1'
+const APPV='2.2'
 const VLOG=[
+['2.2','28 déc. 2026','Didacticiel : visite guidée à la première connexion, à revoir dans Réglages → Didacticiel.'],
 ['2.1.1','28 déc. 2026','« Barbe d’âme » renommée « Pointe d’âme », son nom dans le jeu.'],
 ['2.1','28 déc. 2026','Téléphone à l’horizontale : la carte s’ouvre en plein écran avec un panneau de filtres repliable. « Nouveautés » rangé dans Réglages → À propos.'],
 ['2.0.3','28 déc. 2026','Glossaire : « Qui l’inflige ? » et « Qui y est immunisé ? » déroulent les champions sur place.'],
@@ -9244,7 +9247,7 @@ if(FB.on)(async()=>{const V='13.5.1',U=m=>`https://www.gstatic.com/firebasejs/${
       try{await F.setDoc(ref(u.uid),{name:FB.name},{merge:true})}catch(e){}}
     prefsCol={get:async()=>{const x=await F.getDoc(ref(u.uid));const p=x.exists()?x.data().p:null;return{docs:p?[{id:'p',data:()=>p}]:[],metadata:{fromCache:false}}},
       doc:id=>({set:o=>id==='p'?F.setDoc(ref(u.uid),{p:JSON.parse(JSON.stringify(o)),name:FB.name},{merge:true}):Promise.resolve()})};
-    await loadPrefs();lg.hidden=true;await loadPlayers();render();if(typeof sheet==='function')sheet()});
+    await loadPrefs();lg.hidden=true;await loadPlayers();render();if(typeof sheet==='function')sheet();if(!store.get('tutoDone',false))setTimeout(tutoStart,600)});
 })();
 function drawBar(){const pb=$('#pbtn'),b=$('#pbar');if(!pb)return;
   if(!FB.on||!FB.uid){pb.className='pbtn';b.hidden=true;return}
@@ -9276,6 +9279,35 @@ function landChk(){const on=LQ.matches,was=document.documentElement.classList.co
   setTimeout(()=>{try{draw();setZoom(zoom)}catch(e){}},250)}
 (LQ.addEventListener?LQ.addEventListener('change',landChk):LQ.addListener(landChk));setTimeout(landChk,300);
 document.addEventListener('click',e=>{if(e.target.closest('#sidet')){const off=document.documentElement.classList.toggle('sideoff');store.set('sideOff',off);e.target.closest('#sidet').textContent=off?'▶':'◀';setTimeout(()=>{try{draw();setZoom(zoom)}catch(e){}},200)}});
+
+/* ---- didacticiel ---- */
+const TUTO=[
+ [null,'Bienvenue sur Mon Roster !','Petit tour de l’appli en quelques étapes. Tu pourras le revoir à tout moment dans ⚙️ Réglages.'],
+ ['#q','Recherche','Tape le nom d’un champion, un effet (Saignement, Furie…) ou un #tag pour tout retrouver.'],
+ ['[data-grp="carte"]','La carte','Tous les champions et leurs synergies. Touche un champion pour voir ses liens, puis sa fiche complète. La liste est à côté, dans le même onglet.'],
+ ['[data-grp="champ"]','Mes champions','Ton roster, tes équipes de quêtes (une par classe et par mois) et tes priorités de montée. Commence par ajouter tes champions dans « Mon roster ».'],
+ ['[data-grp="eff"]','Effets','Les cartes des immunités et des débuffs. Touche plusieurs effets pour trouver le champion qui les cumule.'],
+ ['#pbtn.on','Les joueurs','Ce rond porte tes initiales. Touche-le pour regarder le roster et les équipes d’un autre joueur (en lecture seule), puis reviens à toi de la même façon.'],
+ ['[data-grp="glo"]','Le glossaire','Tous les termes du jeu expliqués en français, avec les champions qui infligent chaque effet ou y sont immunisés.'],
+ ['.tophd [data-grp="set"]','Réglages','Thème, portraits, sauvegarde du roster, pseudo et déconnexion.'],
+ [null,'Astuce','Tourne ton téléphone à l’horizontale : la carte s’ouvre en plein écran, avec un panneau de filtres repliable. Bon jeu !']];
+let tutoI=0,tutoL=[];
+function tutoShow(){const t=$('#tuto');const [sel,h,txt]=tutoL[tutoI];const el=sel?document.querySelector(sel):null;
+  const hl=t.querySelector('.th'),bx=t.querySelector('.tb');
+  if(el){el.scrollIntoView({block:'center'});const r=el.getBoundingClientRect(),m=6;hl.style.cssText=`display:block;left:${r.left-m}px;top:${r.top-m}px;width:${r.width+2*m}px;height:${r.height+2*m}px`;
+    bx.style.top=(r.bottom+16+200<innerHeight?r.bottom+16:Math.max(12,r.top-16-bx.offsetHeight))+'px'}
+  else{hl.style.cssText='display:block;left:50%;top:40%;width:0;height:0';bx.style.top='30%'}
+  bx.innerHTML=`<h4>${esc(h)}</h4><p>${esc(txt)}</p><div class="tn"><span>${tutoI+1} / ${tutoL.length}</span><button data-tskip>${tutoI===tutoL.length-1?'Fermer':'Passer'}</button>${tutoI<tutoL.length-1?'<button class="go" data-tnext>Suivant</button>':''}</div>`;
+  if(el){const r=el.getBoundingClientRect();bx.style.top=(r.bottom+16+bx.offsetHeight<innerHeight?r.bottom+16:Math.max(12,r.top-16-bx.offsetHeight))+'px'}}
+function tutoStart(){if(document.documentElement.classList.contains('land'))return;tutoL=TUTO.filter(([s])=>!s||document.querySelector(s));tutoI=0;let t=$('#tuto');
+  if(!t){t=document.createElement('div');t.id='tuto';t.innerHTML='<div class="th"></div><div class="tb" role="dialog" aria-live="polite"></div>';document.body.appendChild(t)}
+  t.hidden=false;if(view==='set')setView('map');window.scrollTo(0,0);setTimeout(tutoShow,50)}
+function tutoEnd(){const t=$('#tuto');if(t)t.hidden=true;store.set('tutoDone',true)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-tuto]')){tutoStart();return}
+  if(e.target.closest('#tuto [data-tnext]')){tutoI++;tutoShow();return}
+  if(e.target.closest('#tuto [data-tskip]')){tutoEnd();return}
+  if(e.target.closest('#tuto'))e.stopPropagation()},true);
+addEventListener('resize',()=>{const t=$('#tuto');if(t&&!t.hidden)tutoShow()});
 
 /* ---- recherche : noms, effets, tags ---- */
 const NC=new Map(nodes.map(n=>[n.id,cmp(n.name)])),NCE=new Map(nodes.map(n=>[n.id,n.en?cmp(n.en):'']));
