@@ -8755,8 +8755,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='2.8.3'
+const APPV='2.8.4'
 const VLOG=[
+['2.8.4','28 déc. 2026','Avatar : 10 emojis de plus (30 au choix).'],
 ['2.8.3','28 déc. 2026','Carte : quand un champion est sélectionné, seuls ses liens restent affichés.'],
 ['2.8.2','28 déc. 2026','Fiches : la présentation « Qui est-ce ? » est en italique.'],
 ['2.8.1','28 déc. 2026','Classement : rosettes S à F. Avatar « meilleur champion » entouré de la couleur de sa classe.'],
@@ -9329,7 +9330,7 @@ const ctrFor=id=>{const xc=classOf(id),own=new Set(CTR.o[id]||[]),dm=DMGD.filter
   return out.sort((a,b)=>b[1]-a[1]||N.get(a[0]).name.localeCompare(N.get(b[0]).name,'fr')).slice(0,8)};
 
 const bestChamp=r=>{let b=null,bv=-1;for(const[id,v]of Object.entries(r||{})){if(!N.has(id))continue;const sc=(v[2]||0)+v[0]*1e6+v[1]*1e5;if(sc>bv){bv=sc;b=id}}return b};
-const AVEM=['🦸','🦹','🛡️','⚔️','🔥','⚡','💀','👑','🐉','🕷️','🌙','🔮','🧬','🤖','🚀','🦾','🐺','🎯','💎','🃏'];
+const AVEM=['🦸','🦹','🛡️','⚔️','🔥','⚡','💀','👑','🐉','🕷️','🌙','🔮','🧬','🤖','🚀','🦾','🐺','🎯','💎','🃏','🦅','🐍','🦁','☄️','🌀','🏹','👹','🧙','🧛','🎮'];
 function avSet(){const av=FB.av||{t:'ini'};const best=bestChamp(FB.mine?FB.mine.ros:ros),bp=best&&purl(best);
   return `<div class="avset"><div class="small" style="margin:10px 0 6px">Ton rond en haut à gauche :</div><div class="avopt"><button data-avt="ini" aria-pressed="${av.t==='ini'}"><span class="avp">${esc(initials(FB.name)||'?')}</span>Initiales</button><button data-avt="champ" aria-pressed="${av.t==='champ'}"><span class="avp" style="${bp?`background-image:url('${esc(bp)}');`:''}${best&&CCOL[classOf(best)]?`border-color:${CCOL[classOf(best)]};box-shadow:0 0 10px ${CCOL[classOf(best)]}99`:''}">${bp?'':'★'}</span>Meilleur champion</button><button data-avt="emoji" aria-pressed="${av.t==='emoji'}"><span class="avp">${esc(av.t==='emoji'?av.v:'🦸')}</span>Emoji</button></div>
   ${av.t==='champ'?`<p class="small" style="margin:6px 0 0">${best?`Ton champion avec le plus d’IP : <b>${esc(N.get(best).name)}</b>${bp?'':' (importe les portraits pour voir sa photo)'}`:'Ajoute des champions à ton roster.'}</p>`:''}
