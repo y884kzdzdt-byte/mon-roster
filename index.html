@@ -8755,8 +8755,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='2.8.2'
+const APPV='2.8.3'
 const VLOG=[
+['2.8.3','28 déc. 2026','Carte : quand un champion est sélectionné, seuls ses liens restent affichés.'],
 ['2.8.2','28 déc. 2026','Fiches : la présentation « Qui est-ce ? » est en italique.'],
 ['2.8.1','28 déc. 2026','Classement : rosettes S à F. Avatar « meilleur champion » entouré de la couleur de sa classe.'],
 ['2.8','28 déc. 2026','Classement des champions (mcoc.app, montée en rang) : catégories S à F, note et rang dans les fiches, pastille dans la Liste et Mon roster, tri par note.'],
@@ -9022,7 +9023,7 @@ function draw(){
   let h='';
   for(const e of ve){
     const a=N.get(e.a),b=N.get(e.b),on=sel&&(e.a===sel||e.b===sel);
-    if(hideLinks&&!on)continue;
+    if((hideLinks||sel)&&!on)continue;
     const dim=sel?!on:((query&&!(match(a)||match(b)))||(MC.size&&!(MC.has(classOf(a.id))&&MC.has(classOf(b.id)))));
     h+=`<line class="e" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${COL[vcat(e)]}" stroke-width="${on?6:3}" stroke-linecap="round" stroke-opacity="${on?1:dim?.055:(grpCls&&classOf(a.id)!==classOf(b.id))?.12:.45}"/>`;
   }
