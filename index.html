@@ -8767,8 +8767,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.3'
+const APPV='3.3.1'
 const VLOG=[
+['3.3.1','28 déc. 2026','Les listes de résultats des recherches se referment quand tu choisis un tag, quand tu fermes le clavier ou quand tu touches ailleurs.'],
 ['3.3','28 déc. 2026','Trophées, Glossaire et Réglages s’ouvrent en plein écran : la recherche et les onglets disparaissent, et l’icône du menu devient une croix rouge pour le refermer. Tu reviens à l’écran exact où tu étais.'],
 ['3.2','28 déc. 2026','Boutons Trophées, Glossaire et Réglages colorés quand leur menu est ouvert, dans tous les thèmes. Tags dans toutes les recherches : recherche du haut, ajout d’un équipier, Mon roster, Priorités, Immunités et Débuffs. Tape un tag (Méchant…) et touche-le, ou ouvre « # Tags » : il devient une pastille qui filtre les résultats, et plusieurs pastilles se cumulent. L’onglet Effets → Tags est retiré.'],
 ['3.1.2','28 déc. 2026','Avatar du joueur remis en place dans les thèmes Arène, Bronze et Clair ; nouvelle icône de réglages, assortie aux autres boutons.'],
@@ -9591,6 +9592,11 @@ const TAGOF={};
 function tagsOf(id){tagData();return TAGOF[id]||[]}
 function tagFind(q){tagData();const t=nrm(q.replace(/^#/,'').trim());if(t.length<3)return[];const out=[];
   for(const fr in TAGM){const a=nrm(fr),b=nrm(TAGI[fr].en);if(a===t||b===t||a===t+'s'||t===a+'s')out.unshift(fr);else if(a.startsWith(t)||b.startsWith(t))out.push(fr)}return[...new Set(out)].slice(0,3)}
+/* listes de résultats : se referment quand on quitte la recherche */
+const RESBOX=[['#q','#res'],['#tq','#tres'],['#rq','#rres'],['#pq','#pres']];
+document.addEventListener('pointerdown',e=>{for(const[,r]of RESBOX){const b=$(r);if(b&&!b.hidden&&!e.target.closest(r)&&!e.target.closest('.sbox,.adder'))b.hidden=true}},true);
+document.addEventListener('focusout',e=>{const m=RESBOX.find(([i])=>e.target.matches&&e.target.matches(i));if(!m)return;setTimeout(()=>{const a=document.activeElement,b=$(m[1]);if(b&&!(a&&(a.closest(m[1])||a.matches(m[0]))))b.hidden=true},250)});
+
 /* ---- tags dans toutes les recherches ---- */
 let TF=Object.assign({q:[],team:[],ros:[],prio:[],eff:[]},store.get('tagF',{})||{}),TGC='q';
 function tagSet(c){tagData();const L=(TF[c]||[]).filter(t=>TAGM[t]);if(!L.length)return null;let S=null;for(const t of L){const a=new Set(TAGM[t]);S=S?new Set([...S].filter(x=>a.has(x))):a}return S}
@@ -9614,7 +9620,7 @@ function renderPk(){const el=$('#tgpl');if(!el)return;const q=nrm(($('#tgpq')||{
   const all=Object.keys(TAGM).filter(t=>sel.includes(t)||((!q||nrm(t).includes(q)||nrm(TAGI[t].en).includes(q))&&n(t)));
   el.innerHTML=(sel.length?`<div class="chips">${sel.filter(t=>TAGM[t]).map(chip).join('')}</div>`:'')+TAGCO.map(c=>{const L=all.filter(t=>TAGI[t].c===c&&!sel.includes(t));if(c!=='Année de sortie')L.sort((a,b)=>a.localeCompare(b,'fr'));return L.length?`<details class="tgcat"${q||['Attributs','Organisations','Style de combat'].includes(c)?' open':''}><summary style="color:${TAGCC[c]}">${c} <span class="small">${L.length}</span></summary><div class="chips">${L.map(chip).join('')}</div></details>`:''}).join('')||'<p class="small">Aucun tag.</p>'}
 document.addEventListener('click',e=>{const t=e.target;
-  const a=t.closest('[data-tgadd]');if(a){e.stopPropagation();const[c,g]=a.dataset.tgadd.split('|');if(!TF[c].includes(g))TF[c].push(g);tgClearTxt(c);tgRefresh(c);if(c==='q')$('#q').focus();return}
+  const a=t.closest('[data-tgadd]');if(a){e.stopPropagation();const[c,g]=a.dataset.tgadd.split('|');if(!TF[c].includes(g))TF[c].push(g);tgClearTxt(c);tgRefresh(c);if(c==='q'){$('#res').hidden=true;$('#q').blur()}return}
   const d=t.closest('[data-tgdel]');if(d){e.stopPropagation();const[c,g]=d.dataset.tgdel.split('|');TF[c]=TF[c].filter(x=>x!==g);tgRefresh(c);return}
   const p=t.closest('[data-tgpick]');if(p){e.stopPropagation();tgPick(p.dataset.tgpick);return}
   const g=t.closest('#tgpk [data-tgtog]');if(g){const k=g.dataset.tgtog,L=TF[TGC];TF[TGC]=L.includes(k)?L.filter(x=>x!==k):[...L,k];renderPk();tgRefresh(TGC);return}
