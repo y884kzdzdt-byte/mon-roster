@@ -97,6 +97,8 @@ html[data-skin=clair] .trb,html[data-skin=clair] .trsum{background:#fff;border-c
 #gnote{position:fixed;left:12px;right:12px;top:calc(70px + env(safe-area-inset-top));z-index:5200;max-width:520px;margin:0 auto;padding:10px 12px;border-radius:12px;border:1px solid var(--gamma);background:var(--panel,#111);color:var(--ink);font-size:14px;box-shadow:0 6px 24px #000a}#gnote[hidden]{display:none}
 .tgwrap{flex-basis:100%}.tgbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}.tgbar:has(.tgpill)~*{}.tgadd{height:32px;padding:0 12px;border-radius:16px;border:1px dashed var(--gamma);background:none;color:var(--gamma);font-weight:800;font-size:13px}.tgpill{height:32px;padding:0 10px;border-radius:16px;border:2px solid var(--h,var(--gamma));background:color-mix(in srgb,var(--h,var(--gamma)) 18%,transparent);color:var(--ink);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px}.tgpill b{font-size:11px;opacity:.8}.tgpill i{font-style:normal;opacity:.7;font-size:11px}.tgsug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
 #tgpk{position:fixed;inset:0;z-index:5600;background:#000a;display:grid;place-items:center;padding:16px}#tgpk[hidden]{display:none}#tgpk .nwb{max-height:84vh}#tgpq{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--box,#000);color:var(--ink);padding:0 12px;font-size:16px}
+html.inmenu .setb[aria-pressed=true]{background:#e0352b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/22px no-repeat!important;border-color:#ff8a80!important;box-shadow:0 0 14px #e0352b88!important}html.inmenu .setb[aria-pressed=true]>svg{visibility:hidden}
+html.inmenu .ctl,html.inmenu nav.tabs{display:none!important}#mhead{display:flex;align-items:center;gap:10px;margin:2px max(4vw,14px) 10px}#mhead[hidden]{display:none}#mhead button{height:36px;padding:0 14px;border-radius:18px;border:2px solid var(--gamma);background:none;color:var(--gamma);font-weight:800;font-size:14px}
 .tgcat{margin:6px 0}.tgcat>summary{cursor:pointer;font-weight:800;font-style:italic;text-transform:uppercase;font-size:13px;letter-spacing:.04em;padding:6px 0}.tgcat .chips{margin-top:4px}
 .stats.prog{margin-bottom:12px}
 .efchk{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}#vimm,#vdeb{padding-top:4px}.efx>.efnote:first-child{margin-top:0}.eftool input[type=search]{min-width:0}
@@ -131,6 +133,7 @@ html[data-skin=clair] .trb,html[data-skin=clair] .trsum{background:#fff;border-c
 <nav class="tabs" aria-label="Vues"><button data-grp="carte" aria-pressed="true">Carte</button><button data-grp="champ" aria-pressed="false">Mes champions</button><button data-grp="eff" aria-pressed="false">Effets</button></nav>
 <div id="pbar" class="band" hidden></div>
 <nav class="subtabs" aria-label="Sous-vues"></nav>
+<div id="mhead" hidden></div>
 <style>
 .mapbox{position:relative;margin:0 max(4vw,14px);border-radius:18px;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--gamma) 14%,var(--map)) 0,var(--map) 65%);border:1px solid var(--line);overflow:hidden}
 .wrap{height:clamp(440px,70vh,780px);overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y}
@@ -8764,8 +8767,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.2'
+const APPV='3.3'
 const VLOG=[
+['3.3','28 déc. 2026','Trophées, Glossaire et Réglages s’ouvrent en plein écran : la recherche et les onglets disparaissent, et l’icône du menu devient une croix rouge pour le refermer. Tu reviens à l’écran exact où tu étais.'],
 ['3.2','28 déc. 2026','Boutons Trophées, Glossaire et Réglages colorés quand leur menu est ouvert, dans tous les thèmes. Tags dans toutes les recherches : recherche du haut, ajout d’un équipier, Mon roster, Priorités, Immunités et Débuffs. Tape un tag (Méchant…) et touche-le, ou ouvre « # Tags » : il devient une pastille qui filtre les résultats, et plusieurs pastilles se cumulent. L’onglet Effets → Tags est retiré.'],
 ['3.1.2','28 déc. 2026','Avatar du joueur remis en place dans les thèmes Arène, Bronze et Clair ; nouvelle icône de réglages, assortie aux autres boutons.'],
 ['3.1.1','28 déc. 2026','Portraits remis en place dans les thèmes Arène, Bronze et Clair. Les tags sont maintenant rafraîchis avec les autres données mcoc.gg (1er et 15 du mois).'],
@@ -9498,7 +9502,7 @@ function tutoShow(){const t=$('#tuto');const [sel,h,txt]=tutoL[tutoI];const el=s
   else{hl.style.cssText='display:block;left:50%;top:40%;width:0;height:0';bx.style.top='30%'}
   bx.innerHTML=`<h4>${esc(h)}</h4><p>${esc(txt)}</p><div class="tn"><span>${tutoI+1} / ${tutoL.length}</span><button data-tskip>${tutoI===tutoL.length-1?'Fermer':'Passer'}</button>${tutoI<tutoL.length-1?'<button class="go" data-tnext>Suivant</button>':''}</div>`;
   if(el){const r=el.getBoundingClientRect();bx.style.top=(r.bottom+16+bx.offsetHeight<innerHeight?r.bottom+16:Math.max(12,r.top-16-bx.offsetHeight))+'px'}}
-function tutoStart(){if(document.documentElement.classList.contains('land'))return;tutoL=TUTO.filter(([s])=>!s||document.querySelector(s));tutoI=0;let t=$('#tuto');
+function tutoStart(){if(document.documentElement.classList.contains('land'))return;if(MENUS.includes(grpOf(view)))setView(backV||'map');tutoL=TUTO.filter(([s])=>!s||document.querySelector(s));tutoI=0;let t=$('#tuto');
   if(!t){t=document.createElement('div');t.id='tuto';t.innerHTML='<div class="th"></div><div class="tb" role="dialog" aria-live="polite"></div>';document.body.appendChild(t)}
   t.hidden=false;if(view==='set')setView('map');window.scrollTo(0,0);setTimeout(tutoShow,50)}
 function tutoEnd(){const t=$('#tuto');if(t)t.hidden=true;store.set('tutoDone',true);if(!store.get('seenV',null))store.set('seenV',APPV)}
@@ -9556,17 +9560,20 @@ function pick(id){$('#res').hidden=true;$('#q').blur();
 const GRPS={carte:[['map','Carte'],['list','Liste']],champ:[['teams','Équipes'],['ros','Mon roster'],['prio','Priorités']],eff:[['imm','Immunités'],['deb','Débuffs infligés']],glo:[['glo','Glossaire']],tro:[['tro','Trophées']],set:[['set','Réglages']]};
 const grpOf=v=>Object.keys(GRPS).find(g=>GRPS[g].some(([x])=>x===v))||'carte';
 let lastSub=store.get('lastSub',{})||{};
+const MENUS=['tro','glo','set'];let backV=store.get('backV','map');
 function setView(v){setTimeout(()=>{try{drawBar()}catch(e){}},0);store.set('view',v);if(v!==view&&innerWidth<=760&&sel){sel=null}view=v;const g=grpOf(v);lastSub[g]=v;store.set('lastSub',lastSub);
   for(const b of document.querySelectorAll('[data-grp]'))b.setAttribute('aria-pressed',b.dataset.grp===g);
   const st=$('.subtabs');st.hidden=GRPS[g].length<2;st.innerHTML=GRPS[g].length<2?'':GRPS[g].map(([x,l])=>`<button data-view="${x}" aria-pressed="${x===v}">${l}</button>`).join('');
   $('#vmap').hidden=v!=='map';$('#vlist').hidden=v!=='list';$('#vteams').hidden=v!=='teams';$('#vros').hidden=v!=='ros';$('#vprio').hidden=v!=='prio';$('#vset').hidden=v!=='set';$('#vimm').hidden=v!=='imm';$('#vdeb').hidden=v!=='deb';$('#vtag').hidden=v!=='tag';$('#vglo').hidden=v!=='glo';$('#vtro').hidden=v!=='tro';
+  {const isM=MENUS.includes(g);if(!isM){backV=v;store.set('backV',v)}document.documentElement.classList.toggle('inmenu',isM);const mh=$('#mhead');mh.hidden=true;for(const b of document.querySelectorAll('.setb[data-grp]')){const on=isM&&b.dataset.grp===g;b.setAttribute('aria-label',on?'Fermer':({tro:'Trophées',glo:'Glossaire',set:'Réglages'})[b.dataset.grp]||'');b.title=b.getAttribute('aria-label')}
+   if(false){const bl=(GRPS[grpOf(backV)]||[]).find(x=>x[0]===backV),gl={carte:'Carte',champ:'Mes champions',eff:'Effets'}[grpOf(backV)]||'';mh.innerHTML=`<button data-mback aria-label="Revenir à l’écran précédent">‹ Retour</button><span class="small">${esc(gl)}${bl&&GRPS[grpOf(backV)].length>1?' · '+esc(bl[1]):''}</span>`}}
   if(v==='map'){draw();setZoom(zoom)}render()}
 {const vs=$('#vers summary');if(vs)vs.textContent=`Version ${APPV} · Nouveautés`;const vl=$('#vlog');if(vl)vl.innerHTML=VLOG.map(([v,d,t])=>`<li><b>${v}</b> · ${d} — ${esc(t)}</li>`).join('')}
 renderMcls();
 {const v0=store.get('view','map');setTimeout(()=>setView(['list','teams','ros','prio','set','imm','deb','glo','tro'].includes(v0)?v0:'map'),0)}
 for(const ev of ['gesturestart','gesturechange'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
 document.addEventListener('dblclick',e=>{if(!e.target.closest('.wrap'))e.preventDefault()},{passive:false});
-document.addEventListener('click',e=>{const b=e.target.closest('.tabs [data-grp],.setb');if(b){const g=b.dataset.grp;setView(lastSub[g]&&grpOf(lastSub[g])===g?lastSub[g]:GRPS[g][0][0])}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-mback]')){setView(backV||'map');return}const b=e.target.closest('.tabs [data-grp],.setb');if(b){const g=b.dataset.grp;if(MENUS.includes(g)&&grpOf(view)===g){setView(backV||'map');return}setView(lastSub[g]&&grpOf(lastSub[g])===g?lastSub[g]:GRPS[g][0][0])}});
 document.querySelector('.subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view)});
 function render(){if(view==='list')renderList();if(view==='teams')renderTeams();if(view==='ros')renderRos();if(view==='prio')renderPrio();if(view==='set')renderSet();if(view==='imm'||view==='deb'||view==='tag')renderEff(view);if(view==='glo')renderGlo();if(view==='tro')renderTro();sheet()}
 
