@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Tests automatiques de Mon Roster (à lancer avant chaque mise en ligne).
+
+Usage : python3 tools/tests/run.py [INDEX_HTML]
+Sans argument : index.html du dépôt. Sortie : une ligne par test, puis un résumé.
+Code de retour 0 si tout passe, 1 sinon. Nécessite Playwright (Chromium).
+"""
+import json, os, sys, traceback
+from playwright.sync_api import sync_playwright
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..', 'index.html'))
+HTML = open(SRC, encoding='utf-8').read()
+# accès aux variables internes de l'appli, pour les tests seulement
+HOOK = HTML.replace('\napplyUpd();\n', '\napplyUpd();window.__T=c=>eval(c);\n', 1)
+assert 'window.__T' in HOOK, "point d'accroche introuvable (applyUpd)"
+U = 'https://y884kzdzdt-byte.github.io/mon-roster/'
+DB, FAIL = {}, {'n': 0}
+results = []
+
+def merge(a, b):
+    for k, v in b.items():
+        if isinstance(v, dict) and isinstance(a.get(k), dict) and k != 'ros': merge(a[k], v)
+        else: a[k] = v
+def fsget(i):
+    if FAIL['n'] > 0:
+        FAIL['n'] -= 1; raise Exception('hors ligne')
+    return json.dumps(DB.get(i))
+def fsset(i, o): merge(DB.setdefault(i, {}), json.loads(o))
+def fsall(): return json.dumps(DB)
+
+def page(b, online=True, skin=None):
+    ctx = b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True)
+    pg = ctx.new_page(); pg.errs = []
+    pg.on('pageerror', lambda e: pg.errs.append(str(e)))
+    pg.on('dialog', lambda d: d.accept('Testeur'))
+    pg.route('https://fonts.googleapis.com/**', lambda r: r.abort())
+    pg.route('https://fonts.gstatic.com/**', lambda r: r.abort())
+    if online:
+        pg.expose_function('__fsGet', fsget); pg.expose_function('__fsSet', fsset); pg.expose_function('__fsAll', fsall)
+        pg.route(U + '**', lambda r: r.fulfill(body=HOOK, content_type='text/html') if r.request.url.rstrip('/') + '/' == U or r.request.url == U else r.abort())
+        pg.route('https://www.gstatic.com/**', lambda r: r.fulfill(path=os.path.join(HERE, 'fbm', r.request.url.split('firebase-')[1].split('.js')[0] + '.js'), content_type='application/javascript'))
+        pg.goto(U)
+    else:
+        f = '/tmp/monroster-test.html'; open(f, 'w', encoding='utf-8').write(HOOK); pg.goto('file://' + f)
+    pg.evaluate(f"""localStorage.setItem('syn:tutoDone','true');localStorage.setItem('syn:seenV',JSON.stringify('9.9'));{f"localStorage.setItem('syn:skin',JSON.stringify('{skin}'));" if skin else ''}""")
+    pg.reload(); pg.wait_for_timeout(1800)
+    return pg
+T = lambda pg, code: pg.evaluate('c=>__T(c)', code)
+def login(pg, e):
+    pg.fill('#lem', e); pg.fill('#lpw', 'x'); pg.click('#lgo'); pg.wait_for_timeout(2500)
+def rosk(uid): return sorted(((DB.get(uid) or {}).get('p') or {}).get('ros', {}).keys())
+
+def test(name):
+    def deco(f):
+        def run(b):
+            try:
+                f(b); results.append((name, True, ''))
+            except Exception as e:
+                results.append((name, False, (str(e) or traceback.format_exc()).splitlines()[0][:200]))
+        run.__name__ = name; TESTS.append(run); return run
+    return deco
+TESTS = []
+def ok(c, msg):
+    if not c: raise AssertionError(msg)
+
+@test('Comptes : deux joueurs sur le même appareil')
+def _(b):
+    DB.clear(); pg = page(b); login(pg, 'alice@x')
+    T(pg, "ros={'hulk':[5,1,50000],'thing':[4,0,40000]};teams[0].m=['hulk'];savePrefs()"); pg.wait_for_timeout(1500)
+    ok(rosk('A') == ['hulk', 'thing'], f'roster Alice {rosk("A")}')
+    DB['B'] = {'name': 'Bob', 'p': {'ros': {'storm': [3, 0, 1000]}, 'teams': [{'name': 'X', 'm': ['storm']}], 'at': 1}}
+    T(pg, 'FB.logout()'); pg.wait_for_timeout(1800); login(pg, 'bob@x'); pg.wait_for_timeout(1500)
+    ok(rosk('B') == ['storm'] and rosk('A') == ['hulk', 'thing'], f'Bob {rosk("B")} Alice {rosk("A")}')
+    ok(not pg.errs, pg.errs)
+
+@test('Comptes : regarder un autre joueur ne touche pas à mon compte')
+def _(b):
+    pg = page(b); login(pg, 'alice@x')
+    T(pg, "viewPlayer('B')"); pg.wait_for_timeout(3500)
+    ok(rosk('A') == ['hulk', 'thing'], f'Alice {rosk("A")}')
+
+@test('Comptes : un appareil resté ouvert n’écrase pas l’autre')
+def _(b):
+    d1 = page(b); login(d1, 'alice@x'); d2 = page(b); login(d2, 'alice@x')
+    T(d2, "ros['storm']=[2,0,900];savePrefs()"); d2.wait_for_timeout(1500)
+    T(d1, "favs.add('thing');savePrefs()"); d1.wait_for_timeout(3000)
+    ok('storm' in rosk('A'), f'Storm perdu : {rosk("A")}')
+
+@test('Comptes : un chargement raté n’efface rien')
+def _(b):
+    DB['C'] = {'name': 'Carl', 'p': {'ros': {'hulk': [1, 0, 10]}, 'teams': [{'name': 'Y', 'm': []}], 'at': 5}}
+    FAIL['n'] = 2; pg = page(b); login(pg, 'carl@x'); pg.wait_for_timeout(9000)
+    ok(rosk('C') == ['hulk'] and DB['C']['name'] == 'Carl', f'Carl {rosk("C")} {DB["C"]["name"]}')
+
+@test('Import puis « Annuler l’import »')
+def _(b):
+    pg = page(b); login(pg, 'alice@x')
+    T(pg, "teams[0].m=['hulk'];savePrefs()")
+    T(pg, """importRos(JSON.stringify({type:'roster-synergies',roster:{'Storm':[5,0,1]},teams:[{name:'Imp',m:['storm']}]}))"""); pg.wait_for_timeout(400)
+    ok(pg.evaluate("!!document.querySelector('[data-rimpok]')"), 'pas de demande de remplacement')
+    pg.evaluate("document.querySelector('[data-rimpok]').click()"); pg.wait_for_timeout(300)
+    ok(T(pg, 'teams[0].m') == ['storm'], 'import non appliqué')
+    pg.evaluate("document.querySelector('[data-rundoall]').click()"); pg.wait_for_timeout(300)
+    ok(T(pg, 'teams[0].m') == ['hulk'], 'équipes non restaurées')
+
+@test('Synergie unique comptée une fois par équipe')
+def _(b):
+    pg = page(b, online=False)
+    r = T(pg, "(()=>{const ids=['Dracula','Blade','Storm','Jubilee','Black Panther'].map(n=>[...N.values()].find(x=>x.en===n||x.name===n).id);return synCount(ids)})()")
+    ok(r['nu'] == 2, r)
+
+@test('Recherche : tag en pastille, liste refermée')
+def _(b):
+    pg = page(b, online=False)
+    T(pg, "TF.q=[];store.set('tagF',TF)"); pg.reload(); pg.wait_for_timeout(1500)
+    pg.fill('#q', 'méchant'); pg.wait_for_timeout(400); pg.click('#res [data-tgadd]'); pg.wait_for_timeout(400)
+    ok(pg.evaluate("document.getElementById('res').hidden"), 'liste restée ouverte')
+    ok(T(pg, 'TF.q') == ['Méchant'], T(pg, 'TF.q'))
+    n = T(pg, 'tagSet("q").size'); ok(n > 100, n)
+    T(pg, "TF.q.push('Volant');tgRefresh('q')"); ok(T(pg, 'tagSet("q").size') < 20, 'cumul des tags')
+    T(pg, "TF.q=[];tgRefresh('q')"); ok(not pg.errs, pg.errs)
+
+@test('Équipes : ajout d’un champion par la recherche')
+def _(b):
+    pg = page(b, online=False)
+    pg.click('[data-grp="champ"]'); pg.click('.subtabs [data-view="teams"]'); pg.wait_for_timeout(300)
+    before = T(pg, 'teams[curTeam].m.length')
+    pg.fill('#tq', 'thor'); pg.wait_for_timeout(300); pg.click('#tres [data-tpick]'); pg.wait_for_timeout(300)
+    ok(T(pg, 'teams[curTeam].m.length') == before + 1, 'champion non ajouté'); ok(not pg.errs, pg.errs)
+
+@test('Menus : croix et retour à l’écran d’origine')
+def _(b):
+    pg = page(b, online=False)
+    pg.click('[data-grp="champ"]'); pg.click('.subtabs [data-view="ros"]'); pg.wait_for_timeout(300)
+    for g in ['glo', 'set', 'tro']:
+        pg.click(f'.tophd [data-grp="{g}"]'); pg.wait_for_timeout(250)
+        ok(pg.evaluate("getComputedStyle(document.querySelector('.ctl')).display") == 'none', f'recherche visible dans {g}')
+    pg.click('.tophd [data-grp="tro"]'); pg.wait_for_timeout(300)
+    ok(pg.evaluate("localStorage.getItem('syn:view')") == '"ros"', 'pas revenu à Mon roster')
+
+@test('Thèmes : portraits et avatar bien cadrés')
+def _(b):
+    for sk in ['neon', 'arene', 'bronze', 'clair']:
+        pg = page(b, online=False, skin=sk)
+        sz = pg.evaluate("[getComputedStyle(document.getElementById('pbtn')).backgroundSize,...[...document.querySelectorAll('.mini')].slice(0,3).map(e=>getComputedStyle(e).backgroundSize)]")
+        ok(all(x == 'cover' for x in sz), f'{sk} : {sz}')
+        pg.click('.tophd [data-grp="set"]'); pg.wait_for_timeout(200)
+        bg = pg.evaluate("getComputedStyle(document.querySelector('.setb[data-grp=set]')).backgroundColor")
+        ok(bg != 'rgba(0, 0, 0, 0)', f'{sk} : bouton non coloré')
+        ok(not pg.errs, f'{sk} : {pg.errs}'); pg.context.close()
+
+@test('Glossaire : Index et Tags')
+def _(b):
+    pg = page(b, online=False)
+    pg.click('.tophd [data-grp="glo"]'); pg.wait_for_timeout(300)
+    n0 = pg.evaluate("document.querySelectorAll('#vglo .glo').length"); pg.click('[data-gloc="B"]'); pg.wait_for_timeout(200)
+    ok(0 < pg.evaluate("document.querySelectorAll('#vglo .glo').length") < n0, 'filtre Buffs')
+    pg.click('.subtabs [data-view="tag"]'); pg.wait_for_timeout(300); pg.click('#vtag [data-eff="Dieu"]'); pg.wait_for_timeout(300)
+    ok('Dieu' in pg.evaluate("document.querySelector('#vtag .efhead').textContent"), 'tag Dieu'); ok(not pg.errs, pg.errs)
+
+@test('Effets : immunités cumulées')
+def _(b):
+    pg = page(b, online=False)
+    pg.click('[data-grp="eff"]'); pg.wait_for_timeout(300)
+    pg.click('#vimm [data-eff="Poison"]'); pg.wait_for_timeout(200); pg.click('#vimm [data-eff="Saignement"]'); pg.wait_for_timeout(300)
+    ok('Poison + Saignement' in pg.evaluate("document.querySelector('#vimm .efhead').textContent"), 'cumul'); ok(not pg.errs, pg.errs)
+
+if __name__ == '__main__':
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        for t in TESTS: t(b)
+        b.close()
+    for n, good, why in results: print(('✓ ' if good else '✗ ') + n + ('' if good else ' — ' + why))
+    bad = sum(1 for r in results if not r[1])
+    print(f"\n{len(results) - bad}/{len(results)} tests réussis")
+    sys.exit(1 if bad else 0)
