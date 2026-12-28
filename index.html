@@ -95,6 +95,8 @@ html[data-skin=clair] .trb,html[data-skin=clair] .trsum{background:#fff;border-c
 .tros{width:22px;height:22px;vertical-align:-6px;filter:drop-shadow(0 1px 2px #0008)}.tros.trow{width:34px;height:34px;flex:none;vertical-align:middle}.tros.big{width:46px;height:46px;vertical-align:middle;flex:none}.fstier{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tierb{display:inline-grid;place-items:center;min-width:24px;height:18px;padding:0 5px;border-radius:6px;border:1.5px solid var(--t);color:var(--t);background:color-mix(in srgb,var(--t) 16%,transparent);font:800 11px/1 "Saira Condensed",sans-serif;letter-spacing:.03em;vertical-align:2px;font-style:normal}.tierb.big{min-width:34px;height:24px;font-size:15px}.fstier{margin-top:6px;font-size:14px}
 #news{position:fixed;inset:0;z-index:5500;background:#000a;display:grid;place-items:center;padding:16px}#news[hidden]{display:none}.nwb{width:100%;max-width:440px;max-height:80vh;overflow:auto;background:var(--panel,#111);border:2px solid var(--gamma);border-radius:18px;padding:14px 16px;box-shadow:0 10px 40px #000c}.nwh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}.nwh b{font-size:20px;font-style:italic;text-transform:uppercase}.nwh button{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink)}.nwl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.nwl li{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#0005}.nwl li div{font-size:14px;line-height:1.4;margin-top:3px}.nwv{display:inline-block;font-weight:800;color:var(--gamma);margin-right:8px}.nwf{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}.nwf button{height:40px;padding:0 14px;border-radius:10px;border:2px solid var(--gamma);background:none;color:var(--ink);font-weight:700}.nwf .go{background:var(--gamma);color:#000}html[data-skin=clair] .nwl li{background:#fff}
 #gnote{position:fixed;left:12px;right:12px;top:calc(70px + env(safe-area-inset-top));z-index:5200;max-width:520px;margin:0 auto;padding:10px 12px;border-radius:12px;border:1px solid var(--gamma);background:var(--panel,#111);color:var(--ink);font-size:14px;box-shadow:0 6px 24px #000a}#gnote[hidden]{display:none}
+.tgwrap{flex-basis:100%}.tgbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px}.tgbar:has(.tgpill)~*{}.tgadd{height:32px;padding:0 12px;border-radius:16px;border:1px dashed var(--gamma);background:none;color:var(--gamma);font-weight:800;font-size:13px}.tgpill{height:32px;padding:0 10px;border-radius:16px;border:2px solid var(--h,var(--gamma));background:color-mix(in srgb,var(--h,var(--gamma)) 18%,transparent);color:var(--ink);font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:6px}.tgpill b{font-size:11px;opacity:.8}.tgpill i{font-style:normal;opacity:.7;font-size:11px}.tgsug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px 8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+#tgpk{position:fixed;inset:0;z-index:5600;background:#000a;display:grid;place-items:center;padding:16px}#tgpk[hidden]{display:none}#tgpk .nwb{max-height:84vh}#tgpq{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--box,#000);color:var(--ink);padding:0 12px;font-size:16px}
 .tgcat{margin:6px 0}.tgcat>summary{cursor:pointer;font-weight:800;font-style:italic;text-transform:uppercase;font-size:13px;letter-spacing:.04em;padding:6px 0}.tgcat .chips{margin-top:4px}
 .stats.prog{margin-bottom:12px}
 .efchk{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}#vimm,#vdeb{padding-top:4px}.efx>.efnote:first-child{margin-top:0}.eftool input[type=search]{min-width:0}
@@ -122,6 +124,7 @@ html[data-skin=clair] .trb,html[data-skin=clair] .trsum{background:#fff;border-c
   <div class="tophd"><div class="topl"><div class="pbtn" id="pbtn" aria-label="Joueur"><span id="pini">👤</span></div><button class="setb" data-grp="tro" aria-pressed="false" aria-label="Trophées" title="Trophées"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21l8 0" /><path d="M12 17l0 4" /><path d="M7 4l10 0" /><path d="M17 4v8a5 5 0 0 1 -10 0v-8" /><path d="M3 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /><path d="M17 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /></svg></button></div><h1>Mon <span>Roster</span></h1><div class="topr"><button class="setb" data-grp="glo" aria-pressed="false" aria-label="Glossaire" title="Glossaire"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 19h-6a1 1 0 0 1 -1 -1v-14a1 1 0 0 1 1 -1h6a2 2 0 0 1 2 2a2 2 0 0 1 2 -2h6a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-6a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2"/><path d="M12 5v16"/><path d="M7 7h1M7 11h1M16 7h1M16 11h1M16 15h1"/></svg></button><button class="setb" data-grp="set" aria-pressed="false" aria-label="Réglages" title="Réglages"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z"/><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"/></svg></button></div></div>
   <div class="ctl">
     <div class="sbox"><input id="q" type="search" placeholder="Champion, effet ou tag (Méchant…)" aria-label="Chercher un champion, un effet ou un tag" enterkeyhint="search" autocomplete="off"><div id="res" class="res" hidden></div></div>
+    <div id="qtags" class="tgwrap"></div>
   </div>
 </header>
 
@@ -8761,8 +8764,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.1.2'
+const APPV='3.2'
 const VLOG=[
+['3.2','28 déc. 2026','Boutons Trophées, Glossaire et Réglages colorés quand leur menu est ouvert, dans tous les thèmes. Tags dans toutes les recherches : recherche du haut, ajout d’un équipier, Mon roster, Priorités, Immunités et Débuffs. Tape un tag (Méchant…) et touche-le, ou ouvre « # Tags » : il devient une pastille qui filtre les résultats, et plusieurs pastilles se cumulent. L’onglet Effets → Tags est retiré.'],
 ['3.1.2','28 déc. 2026','Avatar du joueur remis en place dans les thèmes Arène, Bronze et Clair ; nouvelle icône de réglages, assortie aux autres boutons.'],
 ['3.1.1','28 déc. 2026','Portraits remis en place dans les thèmes Arène, Bronze et Clair. Les tags sont maintenant rafraîchis avec les autres données mcoc.gg (1er et 15 du mois).'],
 ['3.1','28 déc. 2026','Recherche par tags : nouvel onglet Effets → Tags (Méchant, Héros, X-Men, Avengers, Volant, tank, années de sortie, guerres d’alliance…, cumulables), tags dans la recherche et dans le choix d’un champion d’équipe, tags cliquables dans chaque fiche. Données mcoc.gg.'],
@@ -9477,10 +9481,10 @@ setTimeout(()=>{if(!store.get('tutoDone',false)&&!store.get('seenV',null)&&!Obje
 /* ---- didacticiel ---- */
 const TUTO=[
  [null,'Bienvenue sur Mon Roster !','Petit tour de l’appli en quelques étapes. Tu pourras le revoir à tout moment dans ⚙️ Réglages.'],
- ['#q','Recherche','Tape le nom d’un champion, un effet (Saignement, Furie…) ou un tag (Méchant, X-Men…) pour tout retrouver.'],
+ ['#q','Recherche','Tape le nom d’un champion ou un effet (Saignement, Furie…). Les tags (Méchant, X-Men, Volant…) s’ajoutent en pastilles avec « # Tags » ou en les tapant, ici et dans toutes les recherches.'],
  ['[data-grp="carte"]','La carte','Tous les champions et leurs synergies. Touche un champion : seuls ses liens restent, avec ses matchs en pointillés (rouge : efficace contre, bleu : contré par, jaune : bons choix calculés). Puis ouvre sa fiche complète. La Liste est à côté, avec un tri par note (rosettes S à F).'],
  ['[data-grp="champ"]','Mes champions','Ton roster, tes équipes de quêtes (une par classe et par mois) et tes priorités de montée. Commence par ajouter tes champions dans « Mon roster » : tu y verras aussi ta progression au fil des jours.'],
- ['[data-grp="eff"]','Effets','Les immunités, les débuffs et les tags (Méchant, X-Men, Volant…). Touche-en plusieurs pour trouver les champions qui les cumulent.'],
+ ['[data-grp="eff"]','Effets','Les cartes des immunités et des débuffs. Touche plusieurs effets pour trouver le champion qui les cumule.'],
  ['.topl [data-grp="tro"]','Les trophées','25 badges à débloquer en bronze, argent et or, selon ton roster, tes équipes et ton utilisation de l’appli. Tu vois le dernier obtenu et les 3 plus proches.'],
  ['#pbtn.on','Les joueurs','Ce rond porte tes initiales. Touche-le pour regarder le roster et les équipes d’un autre joueur (en lecture seule), puis reviens à toi de la même façon.'],
  ['[data-grp="glo"]','Le glossaire','Tous les termes du jeu expliqués en français, avec les champions qui infligent chaque effet ou y sont immunisés.'],
@@ -9522,23 +9526,24 @@ function search1(q,wantNames,skip){const qn=norm(q.trim());if(!qn)return{names:[
   if(qn.length>=3||qn.startsWith('#')||qc.length>=3)for(const n of nodes){if(nm.has(n.id))continue;const hits=IDX.get(n.id).filter(x=>x.t.includes(qn)||(qc.length>=3&&x.c.includes(qc)));if(hits.length){hits.sort((a,b)=>(b.f||0)-(a.f||0));fx.push({id:n.id,hits,sc:hits.reduce((s,x)=>s+(x.f?6:1),0)})}}
   fx.sort((a,b)=>b.sc-a.sc);
   return{names,fx}}
-function showRes(){const box=$('#res'),q=$('#q').value;let h='';
-  if(!q.trim()){
+function showRes(){const box=$('#res'),q=$('#q').value;let h='';const TS=tagSet('q');
+  if(!q.trim()&&TS){const L=[...TS].sort((a,b)=>nameOf(a).localeCompare(nameOf(b),'fr'));h='<h5>Champions avec '+(TF.q.length>1?'ces tags':'ce tag')+' ('+L.length+')</h5>'+L.slice(0,40).map(id=>`<button data-pick="${id}">${mini(id)}<span>${esc(nameOf(id))}<span class="sub">${esc(classOf(id)||'')}</span></span></button>`).join('')}
+  else if(!q.trim()){
     const f=[...favs],r=recent.filter(id=>!favs.has(id));
     if(f.length)h+='<h5>★ Favoris</h5>'+f.map(id=>`<button data-pick="${id}">${mini(id)}<span>${esc(nameOf(id))}</span></button>`).join('');
     if(r.length)h+='<h5>Récents</h5>'+r.slice(0,8).map(id=>`<button data-pick="${id}">${mini(id)}<span>${esc(nameOf(id))}</span></button>`).join('');
     if(!h)h='<p class="small" style="padding:8px">Tape un nom, un effet (Saignement, Furie, Gain de puissance… ou en anglais) ou un tag (Méchant, X-Men, Volant…).</p>';
-  }else{const{names,fx,tags}=searchAll(q);
-    if(tags&&tags.length)h+='<h5>Tags</h5><div class="chips" style="padding:4px 8px">'+tags.map(t=>`<button class="efb" style="--h:${TAGCC[TAGI[t].c]};--sz:0px" data-tago="${esc(t)}"># ${esc(t)} <i>${TAGM[t].length}</i></button>`).join('')+'</div>';
+  }else{let{names,fx}=searchAll(q);if(TS){names=names.filter(n=>TS.has(n.id));fx=fx.filter(x=>TS.has(x.id))}
+    h+=tagSugg('q',q);
     if(names.length)h+='<h5>Champions</h5>'+names.slice(0,8).map(n=>`<button data-pick="${n.id}">${mini(n.id)}<span>${esc(n.name)}<span class="sub">${esc(classOf(n.id)||'')}</span></span></button>`).join('');
     if(fx.length)h+=`<h5>Effets et tags (${fx.length})</h5>`+fx.slice(0,12).map(x=>`<button data-pick="${x.id}">${mini(x.id)}<span>${esc(nameOf(x.id))}<span class="sub">${x.hits.length} mention${x.hits.length>1?'s':''} · ${esc(x.hits[0].label)}</span></span></button>`).join('');
     if(!h)h='<p class="small" style="padding:8px">Aucun résultat.</p>'}
   box.innerHTML=h;box.hidden=false}
-function setQuery(v){query=v.trim().toLowerCase();if(!query)MS=null;else{const{names,fx}=searchAll(v);MS=new Set([...names.map(n=>n.id),...fx.map(x=>x.id)])}
-  if(view==='map')draw();else if(view==='list')renderList()}
+function setQuery(v){const tx=v.trim().toLowerCase(),tg=tagSet('q');query=tx||(tg?' ':'');if(!query)MS=null;else{let S=null;if(tx){const{names,fx}=searchAll(v);S=new Set([...names.map(n=>n.id),...fx.map(x=>x.id)])}MS=tg?(S?new Set([...S].filter(x=>tg.has(x))):tg):S}
+  if(view==='map')draw();else if(view==='list')renderList();else if(view==='ros')renderRos()}
 let qT=null;
 $('#q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{setQuery(e.target.value);showRes()},120)});
-$('#q').addEventListener('focus',showRes);
+$('#q').addEventListener('focus',showRes);setTimeout(()=>{try{qtagsDraw();if(TF.q.length)setQuery($('#q').value)}catch(e){}},0);
 $('#q').addEventListener('keydown',e=>{if(e.key==='Escape'){$('#res').hidden=true;e.target.blur()}
   if(e.key==='Enter'){const b=$('#res').querySelector('[data-pick]');if(b)pick(b.dataset.pick)}});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.sbox'))$('#res').hidden=true});
@@ -9548,7 +9553,7 @@ function pick(id){$('#res').hidden=true;$('#q').blur();
   else select(id,false,true)}
 
 /* ---- vues ---- */
-const GRPS={carte:[['map','Carte'],['list','Liste']],champ:[['teams','Équipes'],['ros','Mon roster'],['prio','Priorités']],eff:[['imm','Immunités'],['deb','Débuffs'],['tag','Tags']],glo:[['glo','Glossaire']],tro:[['tro','Trophées']],set:[['set','Réglages']]};
+const GRPS={carte:[['map','Carte'],['list','Liste']],champ:[['teams','Équipes'],['ros','Mon roster'],['prio','Priorités']],eff:[['imm','Immunités'],['deb','Débuffs infligés']],glo:[['glo','Glossaire']],tro:[['tro','Trophées']],set:[['set','Réglages']]};
 const grpOf=v=>Object.keys(GRPS).find(g=>GRPS[g].some(([x])=>x===v))||'carte';
 let lastSub=store.get('lastSub',{})||{};
 function setView(v){setTimeout(()=>{try{drawBar()}catch(e){}},0);store.set('view',v);if(v!==view&&innerWidth<=760&&sel){sel=null}view=v;const g=grpOf(v);lastSub[g]=v;store.set('lastSub',lastSub);
@@ -9558,7 +9563,7 @@ function setView(v){setTimeout(()=>{try{drawBar()}catch(e){}},0);store.set('view
   if(v==='map'){draw();setZoom(zoom)}render()}
 {const vs=$('#vers summary');if(vs)vs.textContent=`Version ${APPV} · Nouveautés`;const vl=$('#vlog');if(vl)vl.innerHTML=VLOG.map(([v,d,t])=>`<li><b>${v}</b> · ${d} — ${esc(t)}</li>`).join('')}
 renderMcls();
-{const v0=store.get('view','map');setTimeout(()=>setView(['list','teams','ros','prio','set','imm','deb','tag','glo','tro'].includes(v0)?v0:'map'),0)}
+{const v0=store.get('view','map');setTimeout(()=>setView(['list','teams','ros','prio','set','imm','deb','glo','tro'].includes(v0)?v0:'map'),0)}
 for(const ev of ['gesturestart','gesturechange'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
 document.addEventListener('dblclick',e=>{if(!e.target.closest('.wrap'))e.preventDefault()},{passive:false});
 document.addEventListener('click',e=>{const b=e.target.closest('.tabs [data-grp],.setb');if(b){const g=b.dataset.grp;setView(lastSub[g]&&grpOf(lastSub[g])===g?lastSub[g]:GRPS[g][0][0])}});
@@ -9579,12 +9584,42 @@ const TAGOF={};
 function tagsOf(id){tagData();return TAGOF[id]||[]}
 function tagFind(q){tagData();const t=nrm(q.replace(/^#/,'').trim());if(t.length<3)return[];const out=[];
   for(const fr in TAGM){const a=nrm(fr),b=nrm(TAGI[fr].en);if(a===t||b===t||a===t+'s'||t===a+'s')out.unshift(fr);else if(a.startsWith(t)||b.startsWith(t))out.push(fr)}return[...new Set(out)].slice(0,3)}
-function tagGo(fr){effSel.tag=[fr];store.set('effSel2',effSel);effQ='';if(document.getElementById('fs')&&document.getElementById('fs').classList.contains('open')){fsNoSel=true;closeFs()}$('#q')&&($('#q').value='');$('#res')&&($('#res').hidden=true);setView('tag')}
+/* ---- tags dans toutes les recherches ---- */
+let TF=Object.assign({q:[],team:[],ros:[],prio:[],eff:[]},store.get('tagF',{})||{}),TGC='q';
+function tagSet(c){tagData();const L=(TF[c]||[]).filter(t=>TAGM[t]);if(!L.length)return null;let S=null;for(const t of L){const a=new Set(TAGM[t]);S=S?new Set([...S].filter(x=>a.has(x))):a}return S}
+const tagOk=(c,id)=>{const S=tagSet(c);return !S||S.has(id)};
+function tagBar(c){tagData();const L=(TF[c]||[]).filter(t=>TAGM[t]),S=tagSet(c);
+  return `<div class="tgbar" data-tctx="${c}"><button class="tgadd" data-tgpick="${c}" aria-label="Choisir des tags"># Tags</button>${L.map(t=>`<button class="tgpill" style="--h:${TAGCC[TAGI[t].c]}" data-tgdel="${c}|${esc(t)}" aria-label="Retirer le tag ${esc(t)}"># ${esc(t)} <b>✕</b></button>`).join('')}${L.length?`<span class="small">${S.size} champion${S.size>1?'s':''}</span>`:''}</div>`}
+function tagSugg(c,txt){const L=tagFind(txt||'').filter(t=>!(TF[c]||[]).includes(t));if(!L.length)return '';
+  return `<div class="tgsug"><span class="small">Ajouter le tag :</span>${L.map(t=>`<button class="tgpill" style="--h:${TAGCC[TAGI[t].c]}" data-tgadd="${c}|${esc(t)}"># ${esc(t)} <i>${TAGM[t].length}</i></button>`).join('')}</div>`}
+function qtagsDraw(){const el=$('#qtags');if(el)el.innerHTML=tagBar('q')}
+function tgRefresh(c){store.set('tagF',TF);
+  if(c==='q'){qtagsDraw();setQuery($('#q').value);if(!$('#res').hidden||document.activeElement===$('#q'))showRes()}
+  else if(c==='team'){renderTeams();teamRes()}
+  else if(c==='ros')renderRos();else if(c==='prio')renderPrio();else if(c==='eff'&&(view==='imm'||view==='deb'))renderEff(view)}
+function tgClearTxt(c){if(c==='q')$('#q').value='';else if(c==='team'){const i=$('#tq');if(i)i.value=''}else if(c==='ros')rosAddQ='';else if(c==='prio')prioQ='';else if(c==='eff')effQ=''}
+function tgPick(c){tagData();TGC=c;let m=$('#tgpk');if(!m){m=document.createElement('div');m.id='tgpk';document.body.appendChild(m)}
+  m.innerHTML=`<div class="nwb" role="dialog" aria-modal="true" aria-label="Choisir des tags"><div class="nwh"><b>Tags</b><button data-tgpkx aria-label="Fermer">✕</button></div><p class="small" style="margin:0 0 8px">Touche un ou plusieurs tags : seuls les champions qui les ont tous restent. Données mcoc.gg.</p><input type="search" id="tgpq" placeholder="Chercher un tag…" autocomplete="off" style="width:100%;margin-bottom:6px"><div id="tgpl"></div><div class="nwf"><button data-tgpclr>Tout effacer</button><button class="go" data-tgpkx>Terminé</button></div></div>`;
+  m.hidden=false;renderPk()}
+function renderPk(){const el=$('#tgpl');if(!el)return;const q=nrm(($('#tgpq')||{}).value||''),sel=TF[TGC]||[],S=tagSet(TGC);
+  const n=t=>sel.includes(t)?S.size:S?TAGM[t].filter(x=>S.has(x)).length:TAGM[t].length;
+  const chip=t=>`<button class="efb" style="--h:${TAGCC[TAGI[t].c]};--sz:0px" data-tgtog="${esc(t)}" aria-pressed="${sel.includes(t)}">${sel.includes(t)?'✓ ':''}${esc(t)} <i>${n(t)}</i></button>`;
+  const all=Object.keys(TAGM).filter(t=>sel.includes(t)||((!q||nrm(t).includes(q)||nrm(TAGI[t].en).includes(q))&&n(t)));
+  el.innerHTML=(sel.length?`<div class="chips">${sel.filter(t=>TAGM[t]).map(chip).join('')}</div>`:'')+TAGCO.map(c=>{const L=all.filter(t=>TAGI[t].c===c&&!sel.includes(t));if(c!=='Année de sortie')L.sort((a,b)=>a.localeCompare(b,'fr'));return L.length?`<details class="tgcat"${q||['Attributs','Organisations','Style de combat'].includes(c)?' open':''}><summary style="color:${TAGCC[c]}">${c} <span class="small">${L.length}</span></summary><div class="chips">${L.map(chip).join('')}</div></details>`:''}).join('')||'<p class="small">Aucun tag.</p>'}
+document.addEventListener('click',e=>{const t=e.target;
+  const a=t.closest('[data-tgadd]');if(a){e.stopPropagation();const[c,g]=a.dataset.tgadd.split('|');if(!TF[c].includes(g))TF[c].push(g);tgClearTxt(c);tgRefresh(c);if(c==='q')$('#q').focus();return}
+  const d=t.closest('[data-tgdel]');if(d){e.stopPropagation();const[c,g]=d.dataset.tgdel.split('|');TF[c]=TF[c].filter(x=>x!==g);tgRefresh(c);return}
+  const p=t.closest('[data-tgpick]');if(p){e.stopPropagation();tgPick(p.dataset.tgpick);return}
+  const g=t.closest('#tgpk [data-tgtog]');if(g){const k=g.dataset.tgtog,L=TF[TGC];TF[TGC]=L.includes(k)?L.filter(x=>x!==k):[...L,k];renderPk();tgRefresh(TGC);return}
+  if(t.closest('#tgpk [data-tgpclr]')){TF[TGC]=[];renderPk();tgRefresh(TGC);return}
+  if(t.closest('#tgpk [data-tgpkx]')||t.id==='tgpk'){$('#tgpk').hidden=true}},true);
+document.addEventListener('input',e=>{if(e.target.id==='tgpq')renderPk()});
+function tagGo(fr){TF.q=[fr];if(document.getElementById('fs')&&document.getElementById('fs').classList.contains('open')){fsNoSel=true;closeFs()}$('#q').value='';$('#res').hidden=true;if(view!=='list')setView('list');tgRefresh('q')}
 let effSel=store.get('effSel2',{imm:[],deb:[]})||{},effQ='',effPart=store.get('effPart',false),effOwn=store.get('effOwn',false),effCls=new Set(store.get('effCls0',[]));
 function renderEff(v){const isT=v==='tag';if(isT)tagData();const el=$(isT?'#vtag':v==='imm'?'#vimm':'#vdeb');const isI=v==='imm';
   const full=isT?TAGM:isI?EFX.i:EFX.d,part=isI&&effPart?EFX.ip:{};
   const keys=[...new Set([...Object.keys(full),...Object.keys(part)])];
-  const okC=id=>N.has(id)&&(!effOwn||ros[id])&&(!effCls.size||effCls.size>=CLASSES.length||effCls.has(classOf(id)));
+  const ETS=isT?null:tagSet('eff');const okC=id=>N.has(id)&&(!ETS||ETS.has(id))&&(!effOwn||ros[id])&&(!effCls.size||effCls.size>=CLASSES.length||effCls.has(classOf(id)));
   const setOf=k=>new Set([...(full[k]||[]),...(part[k]||[])].filter(okC));
   let sel=(Array.isArray(effSel[v])?effSel[v]:[]).filter(k=>keys.includes(k));
   let res=null;for(const k of sel){const st=setOf(k);res=res?new Set([...res].filter(x=>st.has(x))):st}
@@ -9596,7 +9631,7 @@ function renderEff(v){const isT=v==='tag';if(isT)tagData();const el=$(isT?'#vtag
   const sz=n=>Math.round(5*Math.sqrt(n/mx));
   let h=`<div class="efx"><p class="efnote">${isT?'Touche un ou plusieurs tags : seuls les champions qui les ont <b>tous</b> restent affichés. Exemple : Méchant + Volant.':isI?'Touche une ou plusieurs immunités : seuls les champions immunisés à <b>toutes</b> restent affichés.':'Touche un ou plusieurs débuffs : seuls les champions qui les infligent <b>tous</b> restent affichés.'} Données mcoc.gg.</p>
   <div class="eftool"><input type="search" id="effq" placeholder="${isT?'Chercher un tag…':'Chercher un effet…'}" value="${esc(effQ)}"><div class="efchk"><label><input type="checkbox" id="effown"${effOwn?' checked':''}> ${FB.viewing?'Roster de '+esc((FB.players.find(x=>x.uid===FB.viewing)||{}).name||''):'Mon roster'}</label>${isI?`<label><input type="checkbox" id="effpart"${effPart?' checked':''}> Inclure partielles</label>`:''}</div></div>
-  <div class="ctabs">${QEN.map(c=>`<button style="--cc:${CCOL[c]}" data-effcls="${c}" aria-pressed="${effCls.has(c)}">${c}</button>`).join('')}</div><hr class="efsep">
+  <div class="ctabs">${QEN.map(c=>`<button style="--cc:${CCOL[c]}" data-effcls="${c}" aria-pressed="${effCls.has(c)}">${c}</button>`).join('')}</div>${isT?'':tagBar('eff')}${!isT&&effQ.trim()?tagSugg('eff',effQ):''}<hr class="efsep">
   ${sel.length?`<p class="efnote">${sel.length} sélectionné${sel.length>1?'s':''} · <button class="efb" style="--h:#888" data-effclr>Tout effacer</button></p>`:''}
   ${(()=>{const chip=([k,n])=>`<button class="efb" style="--h:${isT?TAGCC[TAGI[k].c]:hue};--sz:${sz(n)}px" data-eff="${esc(k)}" aria-pressed="${sel.includes(k)}">${sel.includes(k)?'✓ ':''}${esc(k)} <i>${n}</i></button>`;
     if(!ks.length)return `<p class="small">${isT?'Aucun tag.':'Aucun effet.'}</p>`;if(!isT)return `<div class="chips">${ks.map(chip).join('')}</div>`;
@@ -9653,7 +9688,7 @@ function renderList(){const el=$('#vlist');
   const rowH=n=>`<div class="row" data-open="${n.id}" role="button" tabindex="0">${mini(n.id)}<span style="flex:1"><b>${esc(n.name)}</b><span class="small">${esc(classOf(n.id)||'Sans fiche')} · ${n.deg} lien${n.deg>1?'s':''}</span></span>${tbadge(n.id).replace('class="tros"','class="tros trow"')}<button class="star" data-fav="${n.id}" aria-pressed="${favs.has(n.id)}" aria-label="Favori">${favs.has(n.id)?'★':'☆'}</button></div>`;
   el.innerHTML=`<div class="chips">${chip('','Tous')}${chip('fav','★ Favoris')}</div><div class="ctabs" style="margin-top:8px">${QEN.map(c=>`<button data-cls="${c}" aria-pressed="${listCls===c}" style="--cc:${CCOL[c]}">${c}</button>`).join('')}</div>
   <div class="chips"><span class="small" style="align-self:center">Trier :</span>${srt('nom','Par nom')}${srt('classe','Par classe')}${srt('note','Par note')}</div>
-  <p class="small" style="margin:0 0 8px">${list.length} champion${list.length>1?'s':''}${query?' pour « '+esc(query)+' »':''}</p>
+  <p class="small" style="margin:0 0 8px">${list.length} champion${list.length>1?'s':''}${$('#q').value.trim()?' pour « '+esc($('#q').value.trim())+' »':''}${TF.q.length?' · tags de la recherche : '+TF.q.map(esc).join(', '):''}</p>
   ${grp.map(([c,l])=>(listSort==='note'?`<h4 class="pgrp" style="--cc:${(TIERS.find(x=>x[0]===c)||[0,0,'var(--mute)'])[2]}">${c?`<img class="tros" src="${ROSI[c]}" alt=""> Catégorie `+esc(c):'Non classés'} <span class="small">· ${l.length}</span></h4>`:'')+(listSort==='classe'?`<h4 class="pgrp" style="--cc:${CCOL[c]||'var(--mute)'}">${esc(c||'Sans classe')} <span class="small">· ${l.length}</span></h4>`:'')+`<div class="rows">${l.map(rowH).join('')}</div>`).join('')}`}
 $('#vlist').addEventListener('click',e=>{const c=e.target.closest('[data-cls]');if(c){listCls=c.dataset.cls;renderList();return}
   const so=e.target.closest('[data-lsort]');if(so){listSort=so.dataset.lsort;store.set('listSort',listSort);renderList();return}
@@ -9681,7 +9716,7 @@ function renderTeams(){const el=$('#vteams'),t=teams[curTeam],m=t.m;
   ${cls?`<p class="small" style="margin:0 0 6px">Équipe réservée aux champions <b style="color:${CCOL[cls]}">${cls}</b>. Glisse à gauche ou à droite pour changer d’équipe.</p>`:'<p class="small" style="margin:0 0 6px">Glisse à gauche ou à droite pour changer d’équipe.</p>'}
   <input class="tname" id="tname" value="${esc(t.name)}" maxlength="40" aria-label="Nom de l’équipe">${qe&&cls?questTeamHtml(cls,curTeam,m):''}
   <div class="slots">${sl.join('')}</div></div>
-  ${m.length<5?`<div class="adder"><input id="tq" type="search" placeholder="Ajouter un champion à ${esc(t.name)}…" autocomplete="off" enterkeyhint="search"><div id="tres" class="res" hidden></div></div>`:''}
+  ${m.length<5?`${tagBar('team')}<div class="adder"><input id="tq" type="search" placeholder="Ajouter un champion à ${esc(t.name)}…" autocomplete="off" enterkeyhint="search"><div id="tres" class="res" hidden></div></div>`:''}
   ${m.length>1?`<div class="sum"><span><b>${syn.length}</b> paire${syn.length>1?'s':''} liée${syn.length>1?'s':''}</span><span><b>${nu}</b> synergie${nu>1?'s':''} unique${nu>1?'s':''}</span><span><b>${ng}</b> générique${ng>1?'s':''}</span></div>`:''}
   ${m.length<5?bestHtml(m):''}
   ${sug.length?`<h3 class="sec">Recommandations</h3><div class="sugg">${sug.map(([id,v])=>`<button data-tpick="${id}">${mini(id)}<span>${esc(nameOf(id))}<span class="sub">${ros[id]?rk(id)+' · ':''}lié à ${v.with.size}/${m.length} · ${v.u} unique${v.u>1?'s':''}</span></span></button>`).join('')}</div>`:''}
@@ -9703,7 +9738,7 @@ function rosRow(id){const v=ros[id],op=rosEd===id;
   <div class="rbtns">${prioBtns(id)}<button data-rfav="${id}" class="${favs.has(id)?'on':''}" aria-pressed="${favs.has(id)}">${favs.has(id)?'★ Favori':'☆ Ajouter aux favoris'}</button><button data-ropen="${id}">Voir la fiche</button><button data-rdel="${id}" class="del">Retirer du roster</button></div></div>`:'')+`</div>`}
 function renderRos(){const el=$('#vros');const all=Object.keys(ros);
   let list=all.filter(id=>match(N.get(id)));
-  if(rosRank)list=list.filter(id=>ros[id][0]===rosRank);if(rosCls)list=list.filter(id=>classOf(id)===rosCls);
+  if(rosRank)list=list.filter(id=>ros[id][0]===rosRank);if(rosCls)list=list.filter(id=>classOf(id)===rosCls);{const TS=tagSet('ros');if(TS)list=list.filter(id=>TS.has(id))}
   const pi=id=>ros[id][2]||0;
   list.sort(rosSort==='note'?(a,b)=>((TIERD[a]||[999])[0])-((TIERD[b]||[999])[0]):rosSort==='name'?(a,b)=>nameOf(a).localeCompare(nameOf(b)):rosSort==='pi'?(a,b)=>pi(b)-pi(a):(a,b)=>ros[b][0]-ros[a][0]||ros[b][1]-ros[a][1]||pi(b)-pi(a));
   const cnt=r=>all.filter(id=>ros[id][0]===r).length;
@@ -9712,7 +9747,7 @@ function renderRos(){const el=$('#vros');const all=Object.keys(ros);
   <div class="chips hs">${chip(0,`Tous · ${all.length}`,rosRank,'data-rrk')}${[5,4,3,2,1].map(r=>chip(r,`R${r} · ${cnt(r)}`,rosRank,'data-rrk')).join('')}</div>
   <div class="chips hs">${chip('','Toutes classes',rosCls,'data-rcl')}${CLASSES.map(c=>chip(c,c,rosCls,'data-rcl')).join('')}</div>
   <div class="rtools"><div class="adder"><input id="rq" type="search" placeholder="Ajouter un nouveau 7★…" autocomplete="off" enterkeyhint="search" value="${esc(rosAddQ)}"><div id="rres" class="res" hidden></div></div>
-  <select id="rsort" aria-label="Trier"><option value="rank"${rosSort==='rank'?' selected':''}>Trier par rang</option><option value="pi"${rosSort==='pi'?' selected':''}>Trier par IP</option><option value="name"${rosSort==='name'?' selected':''}>Trier par nom</option><option value="note"${rosSort==='note'?' selected':''}>Trier par note</option></select></div>
+  <select id="rsort" aria-label="Trier"><option value="rank"${rosSort==='rank'?' selected':''}>Trier par rang</option><option value="pi"${rosSort==='pi'?' selected':''}>Trier par IP</option><option value="name"${rosSort==='name'?' selected':''}>Trier par nom</option><option value="note"${rosSort==='note'?' selected':''}>Trier par note</option></select></div>${tagBar('ros')}
   <p class="small" style="margin:0 0 8px">${list.length} affiché${list.length>1?'s':''}${query?' pour « '+esc(query)+' »':''} · touche un champion pour le modifier.</p>
   <div class="rows">${list.map(rosRow).join('')}</div>
   ${rosStats(all)}
@@ -9742,8 +9777,8 @@ async function exportRos(){const txt=rosFile(),name='Roster synergies '+new Date
   try{const f=new File([txt],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Mon roster'});m.textContent='Fichier partagé.';return}}catch(e){if(e&&e.name==='AbortError')return}
   try{const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);m.textContent='Fichier « '+name+' » téléchargé. S’il n’apparaît pas, utilise « Copier le texte ».'}catch(e){m.textContent='Téléchargement impossible ici : utilise « Copier le texte ».'}}
 function rosRes(){const box=$('#rres');if(!box)return;const v=rosAddQ;if(!v.trim()){box.hidden=true;return}
-  const ids=searchAll(v).names.map(n=>n.id).filter(id=>!ros[id]).slice(0,8);
-  box.innerHTML=ids.length?ids.map(id=>`<button data-radd="${id}">${mini(id)}<span>${esc(nameOf(id))}<span class="sub">${esc(classOf(id)||'—')}</span></span></button>`).join(''):'<p class="small" style="padding:8px">Aucun champion à ajouter.</p>';box.hidden=false}
+  const ids=searchAll(v).names.map(n=>n.id).filter(id=>!ros[id]&&tagOk('ros',id)).slice(0,8);
+  box.innerHTML=tagSugg('ros',v)+(ids.length?ids.map(id=>`<button data-radd="${id}">${mini(id)}<span>${esc(nameOf(id))}<span class="sub">${esc(classOf(id)||'—')}</span></span></button>`).join(''):'<p class="small" style="padding:8px">Aucun champion à ajouter.</p>');box.hidden=false}
 function rosAdd(id){if(!N.has(id)||ros[id])return;ros[id]=[1,0,null];rosEd=id;savePrefs()}
 function rosRerow(id,hid){const el=$('#vros');if(!id&&hid){const h=[...el.querySelectorAll('[data-red]')].find(x=>x.dataset.red===hid);if(h&&h.isConnected)h.outerHTML=rosHead(hid);return}const old=[...el.querySelectorAll('[data-red]')].find(x=>x.dataset.red===id);if(old&&ros[id]&&old.parentNode.isConnected)old.parentNode.outerHTML=rosRow(id);else renderRos()}
 $('#vros').addEventListener('input',e=>{if(e.target.id==='rq'){rosAddQ=e.target.value;rosRes()}
@@ -9789,20 +9824,20 @@ function prioRow(x){const i=prio.indexOf(x),id=x.id,v=ros[id],cur=v?v[0]:0,done=
   <input data-pnote="${i}" value="${esc(x.note||'')}" maxlength="120" placeholder="Note (cristaux, compétence à monter…)" aria-label="Note pour ${esc(nameOf(id))}"></div>`}
 function renderPrio(){const el=$('#vprio');const ideas=prioIdeas(8);
   const nR=prio.filter(x=>x.r).length,nS=prio.filter(x=>x.s).length;
-  const base=prio.filter(x=>!prioF||x[prioF]);const list=base.filter(x=>!prioC||classOf(x.id)===prioC);
+  const PTS=tagSet('prio');const base=prio.filter(x=>(!prioF||x[prioF])&&(!PTS||PTS.has(x.id)));const list=base.filter(x=>!prioC||classOf(x.id)===prioC);
   const ccount=c=>base.filter(x=>classOf(x.id)===c).length;
   const groups=prioC?[[prioC,list]]:CLASSES.map(c=>[c,list.filter(x=>classOf(x.id)===c)]).concat([['',list.filter(x=>!CLASSES.includes(classOf(x.id)))]]).filter(([,l])=>l.length);
   el.innerHTML=`<p class="small" style="margin:0 0 6px">Coche ce qu’il faut monter pour chaque champion : le rang, les compétences, ou les deux. Ajoute un champion ici, ou avec ⬆ Priorité dans « Mon roster » et sur sa fiche.</p>
   <h3 class="sec">À upgrader <span class="small">· ${prio.length}</span></h3>
   <div class="chips hs">${[['','Tous · '+prio.length],['r','Rang · '+nR],['s','Compétences · '+nS]].map(([k,l])=>`<button data-pf="${k}" aria-pressed="${prioF===k}">${l}</button>`).join('')}</div>
   <div class="chips hs">${[['','Toutes classes · '+base.length],...CLASSES.map(c=>[c,c+' · '+ccount(c)])].map(([k,l])=>`<button data-pcl="${k}" aria-pressed="${prioC===k}" ${k&&CCOL[k]?`style="border-color:${CCOL[k]}"`:''}>${l}</button>`).join('')}</div>
-  <div class="adder" style="margin-bottom:10px"><input id="pq" type="search" placeholder="Ajouter un champion…" autocomplete="off" enterkeyhint="search" value="${esc(prioQ)}"><div id="pres" class="res" hidden></div></div>
+  <div class="adder" style="margin-bottom:10px"><input id="pq" type="search" placeholder="Ajouter un champion…" autocomplete="off" enterkeyhint="search" value="${esc(prioQ)}"><div id="pres" class="res" hidden></div></div>${tagBar('prio')}
   ${list.length?groups.map(([c,l])=>`<h4 class="pgrp" style="--cc:${CCOL[c]||'var(--mute)'}">${esc(c||'Autres')} <span class="small">· ${l.length}</span></h4><div class="plist">${l.map(prioRow).join('')}</div>`).join(''):'<p class="empty">Aucun champion pour l’instant.</p>'}
   ${ideas.length?`<h3 class="sec">Idées de montées en rang</h3><p class="small" style="margin:0 0 6px">Champions de ton roster qui ont le plus de synergies uniques avec tes R4 et R5, ou qui sont dans tes équipes.</p><div class="sugg">${ideas.map(x=>`<button data-padd="${x.id}">${mini(x.id)}<span>${esc(nameOf(x.id))} · R${ros[x.id][0]}<span class="sub">${x.u?`${x.u} unique${x.u>1?'s':''} avec ${x.with_} R4/R5`:''}${x.u&&x.tm?' · ':''}${x.tm?`dans ${x.tm} équipe${x.tm>1?'s':''}`:''}</span></span></button>`).join('')}</div>`:''}`;
   if(prioQ)prioRes()}
 function prioRes(){const box=$('#pres');if(!box)return;if(!prioQ.trim()){box.hidden=true;return}
-  const ids=searchAll(prioQ).names.map(n=>n.id).filter(id=>!isPrio(id)).sort((a,b)=>(!!ros[b])-(!!ros[a])).slice(0,8);
-  box.innerHTML=ids.length?ids.map(id=>`<button data-padd="${id}">${mini(id)}<span>${esc(nameOf(id))}<span class="sub">${ros[id]?rk(id):'pas dans ton roster'} · ${esc(classOf(id)||'—')}</span></span></button>`).join(''):'<p class="small" style="padding:8px">Aucun champion à ajouter.</p>';box.hidden=false}
+  const ids=searchAll(prioQ).names.map(n=>n.id).filter(id=>!isPrio(id)&&tagOk('prio',id)).sort((a,b)=>(!!ros[b])-(!!ros[a])).slice(0,8);
+  box.innerHTML=tagSugg('prio',prioQ)+(ids.length?ids.map(id=>`<button data-padd="${id}">${mini(id)}<span>${esc(nameOf(id))}<span class="sub">${ros[id]?rk(id):'pas dans ton roster'} · ${esc(classOf(id)||'—')}</span></span></button>`).join(''):'<p class="small" style="padding:8px">Aucun champion à ajouter.</p>');box.hidden=false}
 $('#vprio').addEventListener('input',e=>{const t=e.target;if(t.id==='pq'){prioQ=t.value;prioRes();return}
   if(t.dataset.pnote!=null){const x=prio[+t.dataset.pnote];if(x){x.note=t.value.slice(0,120);savePrefs()}}});
 $('#vprio').addEventListener('change',e=>{const t=e.target;
@@ -9829,9 +9864,10 @@ $('#vset').addEventListener('click',e=>{const t=e.target;
   if(t.closest('[data-rexp]')){exportRos();return}
   if(t.closest('[data-rcopy]')){const m=$('#rmsg');navigator.clipboard.writeText(rosFile()).then(()=>m.textContent='Roster copié. Colle-le dans une note pour le garder.',()=>m.textContent='Copie impossible ici.')}});
 function addToTeam(id,ti=curTeam){const t=teams[ti];if(t.m.includes(id)||t.m.length>=5||!fitTeam(id,ti))return false;t.m.push(id);savePrefs();return true}
-function teamRes(){const q=$('#tq');if(!q)return;const box=$('#tres'),v=q.value;if(!v.trim()){box.hidden=true;return}
-  const t=teams[curTeam],{names,fx}=searchAll(v);const ids=[...names.map(n=>n.id),...fx.map(x=>x.id)].filter(id=>!t.m.includes(id)&&fitTeam(id)&&(!rosOnly||!Object.keys(ros).length||ros[id])).slice(0,10);
-  box.innerHTML=ids.length?ids.map(id=>{const sc=t.m.reduce((s,o)=>s+uniqCount(edgeOf(id,o)),0);return `<button data-tpick="${id}">${mini(id)}<span>${esc(nameOf(id))}<span class="sub">${esc(classOf(id))}${t.m.length?` · ${sc} unique${sc>1?'s':''} avec l’équipe`:''}</span></span></button>`}).join(''):'<p class="small" style="padding:8px">Aucun résultat.</p>';box.hidden=false}
+function teamRes(){const q=$('#tq');if(!q)return;const box=$('#tres'),v=q.value,TS=tagSet('team');if(!v.trim()&&!TS){box.hidden=true;return}
+  const t=teams[curTeam];let cand;if(v.trim()){const{names,fx}=searchAll(v);cand=[...names.map(n=>n.id),...fx.map(x=>x.id)]}else cand=[...TS].sort((a,b)=>t.m.reduce((s,o)=>s+uniqCount(edgeOf(b,o)),0)-t.m.reduce((s,o)=>s+uniqCount(edgeOf(a,o)),0)||nameOf(a).localeCompare(nameOf(b),'fr'));
+  const ids=cand.filter(id=>(!TS||TS.has(id))&&!t.m.includes(id)&&fitTeam(id)&&(!rosOnly||!Object.keys(ros).length||ros[id])).slice(0,v.trim()?10:30);const sg=v.trim()?tagSugg('team',v):'';
+  box.innerHTML=ids.length?ids.map(id=>{const sc=t.m.reduce((s,o)=>s+uniqCount(edgeOf(id,o)),0);return `<button data-tpick="${id}">${mini(id)}<span>${esc(nameOf(id))}<span class="sub">${esc(classOf(id))}${t.m.length?` · ${sc} unique${sc>1?'s':''} avec l’équipe`:''}</span></span></button>`}).join(''):'<p class="small" style="padding:8px">Aucun résultat.</p>';box.innerHTML=sg+box.innerHTML;box.hidden=false}
 $('#vteams').addEventListener('change',e=>{if(e.target.id==='ronly'){rosOnly=e.target.checked;savePrefs();renderTeams()}});
 $('#vteams').addEventListener('input',e=>{if(e.target.id==='tq')teamRes();if(e.target.id==='tname'){teams[curTeam].name=e.target.value.slice(0,40)||defName(teams[curTeam].g,curTeam);savePrefs();for(const b of document.querySelectorAll('[data-team]'))b.textContent=`${teams[b.dataset.team].name} · ${teams[b.dataset.team].m.length}/5`}});
 $('#vteams').addEventListener('click',e=>{
@@ -10008,7 +10044,7 @@ html[data-skin] .top h1{color:var(--ink)}html[data-skin=clair] .top h1{text-shad
 html[data-skin=clair] h1,html[data-skin=clair] h2,html[data-skin=clair] h3,html[data-skin=clair] h4{color:var(--ink)}
 html[data-skin] .ctl .sbox input[type=search],html[data-skin] .adder input,html[data-skin] .tname,html[data-skin] .eftool input[type=search],html[data-skin] .setrow select{background:var(--box);border-color:var(--bd);color:var(--ink)}
 html[data-skin] .tabs button,html[data-skin] .tteams button,html[data-skin] .zoom button,html[data-skin] .legend button,html[data-skin] .setb,html[data-skin] .subtabs{background:var(--box);border-color:var(--bd);color:var(--ink)}html[data-skin] .pbtn{background-color:var(--box);border-color:var(--bd);color:var(--ink)}
-html[data-skin] .tabs button[aria-pressed=true],html[data-skin] .tteams button[aria-pressed=true]{background:linear-gradient(180deg,var(--act1),var(--act2));border-color:var(--actb);color:var(--actc);box-shadow:0 0 12px color-mix(in srgb,var(--act1) 40%,transparent)}
+html[data-skin] .tabs button[aria-pressed=true],html[data-skin] .tteams button[aria-pressed=true],html[data-skin] .setb[aria-pressed=true],html[data-skin] .setb:active{background:linear-gradient(180deg,var(--act1),var(--act2));border-color:var(--actb);color:var(--actc);box-shadow:0 0 12px color-mix(in srgb,var(--act1) 40%,transparent)}
 html[data-skin] .subtabs button[aria-pressed=true]{border-color:var(--hi);color:var(--hi)}
 html[data-skin] .card,html[data-skin] .row,html[data-skin] .slot,html[data-skin] .res,html[data-skin] .sum span,html[data-skin] .sugg button,html[data-skin] .facts span,html[data-skin] .chips button:not([data-cc]),html[data-skin] .acts button,html[data-skin] .setsec{background:color-mix(in srgb,var(--box) 92%,transparent);border-color:var(--bd);color:var(--ink)}html[data-skin] .mini{background-color:color-mix(in srgb,var(--box) 92%,transparent);color:var(--ink)}
 html[data-skin] .chips button:not([data-cc])[aria-pressed=true]{background:color-mix(in srgb,var(--hi) 22%,var(--box));border-color:var(--hi);color:var(--ink)}
