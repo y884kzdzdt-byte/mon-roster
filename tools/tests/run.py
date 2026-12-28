@@ -181,6 +181,17 @@ def _(b):
     T(pg, "setView('map')"); ok(pg.evaluate("localStorage.getItem('syn:view')") != '"map"', 'carte masquée encore ouverte')
     ok(not pg.errs, pg.errs)
 
+@test('Thèmes à débloquer')
+def _(b):
+    pg = page(b, online=False)
+    T(pg, "STATS.f=STATS.f.filter(x=>!x.startsWith('th:'));ros={};setSkin('loki')")
+    ok(T(pg, "store.get('skin','neon')") == 'neon', 'thème bloqué appliqué')
+    T(pg, "const id=[...N.values()].find(n=>(n.en||n.name)==='Loki').id;ros[id]=[4,0,1];thCheck(true)")
+    ok(T(pg, "STATS.f.includes('th:loki')"), 'Loki non débloqué')
+    T(pg, "ros={};thCheck(true);setSkin('loki')"); ok(T(pg, "store.get('skin','neon')") == 'loki', 'déblocage perdu')
+    ok(not T(pg, "STATS.f.includes('th:ff4')"), '4F débloqué sans les 4')
+    ok(not pg.errs, pg.errs)
+
 if __name__ == '__main__':
     with sync_playwright() as p:
         b = p.chromium.launch()

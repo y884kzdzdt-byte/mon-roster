@@ -5,4 +5,4 @@ Données issues de mcoc.gg. Site de fans, non affilié à Kabam ni à Marvel.
 
 ## Tests
 
-Avant chaque mise en ligne : `python3 tools/tests/run.py` (Playwright). 13 tests : comptes et synchronisation (Firebase simulé), import, synergies uniques, recherche par tags, équipes, menus, thèmes, glossaire, effets.
+Avant chaque mise en ligne : `python3 tools/tests/run.py` (Playwright). 14 tests : comptes et synchronisation (Firebase simulé), import, synergies uniques, recherche par tags, équipes, menus, thèmes, glossaire, effets.
