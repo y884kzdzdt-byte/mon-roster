@@ -110,6 +110,7 @@ html[data-tsz=l] .band:not(#vmap),html[data-tsz=l] #fs,html[data-tsz=l] #tgpk,ht
 #thun.on .thus{animation:thpop .7s cubic-bezier(.2,1.6,.4,1) .1s forwards}#thun.on .thur{animation:thrays 1.2s ease-out .2s forwards,thspin 14s linear .2s infinite}#thun.on .thub{animation:thin .35s ease-out}
 @keyframes thpop{to{transform:scale(1);opacity:1}}@keyframes thrays{to{opacity:1}}@keyframes thspin{to{transform:rotate(360deg)}}@keyframes thin{from{transform:scale(.9);opacity:0}}
 @media (prefers-reduced-motion:reduce){#thun.on .thus,#thun.on .thur,#thun.on .thub{animation:none;opacity:1;transform:none}}
+#lnew{display:grid;gap:inherit;width:100%}#lnew[hidden]{display:none}#lnew input,#lnew button{width:100%}#lnew .lnk{width:auto;justify-self:center}
 .tgcat{margin:6px 0}.tgcat>summary{cursor:pointer;font-weight:800;font-style:italic;text-transform:uppercase;font-size:13px;letter-spacing:.04em;padding:6px 0}.tgcat .chips{margin-top:4px}
 .stats.prog{margin-bottom:12px}
 .efchk{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}#vimm,#vdeb{padding-top:4px}.efx>.efnote:first-child{margin-top:0}.eftool input[type=search]{min-width:0}
@@ -8778,8 +8779,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.7'
+const APPV='3.8'
 const VLOG=[
+['3.8','28 déc. 2026','Une version de l’appli pour les amis : chacun y crée son compte avec la phrase secrète et n’y voit que son propre roster. Rien ne change dans la version famille.'],
 ['3.7','28 déc. 2026','18 nouveaux thèmes de personnage (Groot, La Chose, Captain America, Thor, Black Widow, Scarlet Witch, Tornade, Gambit, Rogue, Carnage, Moon Knight, Ultron, Dormammu, Hela, Apocalypse, Gamora, Star-Lord, Human Torch). Une animation salue chaque thème débloqué, et le titre brille aux couleurs du thème. Choix des thèmes allégé : pastilles rondes, thèmes à débloquer repliés. Arène et Bronze sont retirés.'],
 ['3.6','28 déc. 2026','24 nouveaux thèmes à débloquer, dans Réglages → Apparence. Classes (Cosmique, Techno, Mutant, Virtuose, Mystique, Science) : avec le trophée Maître de la classe en bronze. Personnages (Iron Man, Loki, Captain Marvel, Black Panther, Cyclope, Jean Grey, Thanos, Venom, Deadpool, Hulk, Doctor Strange, Spider-Man, Wolverine, Ghost Rider, Silver Surfer, Doctor Doom, 4 Fantastiques, Magneto) : avec le champion au rang 4 ou plus. Néon devient MCOC, avec des cases plus visibles.'],
 ['3.5.1','28 déc. 2026','Bandeau du titre descendu un peu, pour ne plus passer sous le haut de l’écran.'],
@@ -9248,7 +9250,7 @@ function suggest(ids,k){const set=new Set(ids),sc=new Map();
 const mini=id=>{const p=purl(id),c=ccolOf(id);return `<span class="mini" style="${p?`background-image:url('${esc(p)}');`:''}${c?`border-color:${c}`:''}">${p?'':esc(initials(nameOf(id)))}</span>`};
 
 /* ---- préférences : équipes, favoris, récents (appareil + compte) ---- */
-let prefsCol=null,prefT=null,prefsReady=false;const FB={on:/(^|\.)github\.io$/.test(location.hostname),viewing:null,mine:null,players:[],uid:null,name:''};
+let prefsCol=null,prefT=null,prefsReady=false;const FB={on:/(^|\.)github\.io$/.test(location.hostname),amis:/\/amis(\/|$)/.test(location.pathname),viewing:null,mine:null,players:[],uid:null,name:''};
 const NT=15,NQE=12,GN={qe:'Quêtes évènement',fun:'Pour le plaisir'};
 const QEN=['Mystique','Techno','Mutant','Virtuose','Science','Cosmique'];
 const CCOL={Mystique:'#b54cff',Techno:'#3a74ff',Mutant:'#f2c200',Virtuose:'#e23b2e',Science:'#3fc24a',Cosmique:'#1fc8e8'};
@@ -9316,9 +9318,11 @@ document.addEventListener('visibilitychange',async()=>{if(document.visibilitySta
 
 /* ---- Firebase (version en ligne sur GitHub Pages) ---- */
 if(FB.on)(async()=>{const V='13.5.1',U=m=>`https://www.gstatic.com/firebasejs/${V}/firebase-${m}.js`;
-  const cfg={apiKey:"AIzaSyB_IIvoBfeXUNP6idbzt5tBORXIEGi2yv4",authDomain:"mon-roster.firebaseapp.com",projectId:"mon-roster",storageBucket:"mon-roster.firebasestorage.app",messagingSenderId:"626202310676",appId:"1:626202310676:web:4c61e3ffe4c81cf9728f01"};
-  const lg=document.createElement('div');lg.id='login';lg.innerHTML=`<form autocomplete="on"><h2>Mon <span>Roster</span></h2><p id="lmsg">Connexion…</p><input type="email" id="lem" placeholder="E-mail" autocomplete="username" required hidden><input type="password" id="lpw" placeholder="Mot de passe" autocomplete="current-password" required hidden><button id="lgo" hidden>Se connecter</button><button type="button" class="lnk" id="lforgot" hidden>Mot de passe oublié ?</button></form>`;document.body.appendChild(lg);
-  const msg=t=>{lg.querySelector('#lmsg').textContent=t};const showForm=on=>{for(const id of['lem','lpw','lgo','lforgot'])lg.querySelector('#'+id).hidden=!on};
+  const cfg=FB.amis?{apiKey:"AIzaSyBEQoGyUZpJKFEYkqdV_MFrUqg9c3XbYMQ",authDomain:"mon-roster-amis.firebaseapp.com",projectId:"mon-roster-amis",storageBucket:"mon-roster-amis.firebasestorage.app",messagingSenderId:"796806544036",appId:"1:796806544036:web:8a72a7d68d8a8b9418c431"}
+    :{apiKey:"AIzaSyB_IIvoBfeXUNP6idbzt5tBORXIEGi2yv4",authDomain:"mon-roster.firebaseapp.com",projectId:"mon-roster",storageBucket:"mon-roster.firebasestorage.app",messagingSenderId:"626202310676",appId:"1:626202310676:web:4c61e3ffe4c81cf9728f01"};
+  const lg=document.createElement('div');lg.id='login';lg.innerHTML=`<form autocomplete="on"><h2>Mon <span>Roster</span></h2><p id="lmsg">Connexion…</p><input type="email" id="lem" placeholder="E-mail" autocomplete="username" required hidden><input type="password" id="lpw" placeholder="Mot de passe" autocomplete="current-password" required hidden><button id="lgo" hidden>Se connecter</button><button type="button" class="lnk" id="lforgot" hidden>Mot de passe oublié ?</button>${FB.amis?`<button type="button" class="lnk" id="linv" hidden>Je suis invité : créer mon compte</button><div id="lnew" hidden><input type="text" id="lname" placeholder="Ton pseudo" maxlength="30" autocomplete="nickname"><input type="text" id="lphr" placeholder="La phrase secrète" autocomplete="off" autocapitalize="off"><button type="button" id="lcreate">Créer mon compte</button><button type="button" class="lnk" id="lback">J’ai déjà un compte</button></div>`:''}</form>`;document.body.appendChild(lg);
+  const msg=t=>{lg.querySelector('#lmsg').textContent=t};const showForm=on=>{for(const id of['lem','lpw','lgo','lforgot','linv'])if(lg.querySelector('#'+id))lg.querySelector('#'+id).hidden=!on;if(!on&&lg.querySelector('#lnew'))lg.querySelector('#lnew').hidden=true};
+  const nPhr=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();let pendInv=null,pendName='';
   let A,F,auth,fs;try{[A,F]=await Promise.all([import(U('auth')),import(U('firestore'))]);const P=await import(U('app'));const app=P.initializeApp(cfg);auth=A.getAuth(app);fs=F.getFirestore(app)}
   catch(e){msg('Impossible de joindre le serveur. Vérifie ta connexion puis recharge la page.');return}
   const ref=uid=>F.doc(fs,'players',uid);
@@ -9326,22 +9330,31 @@ if(FB.on)(async()=>{const V='13.5.1',U=m=>`https://www.gstatic.com/firebasejs/${
     try{await A.signInWithEmailAndPassword(auth,lg.querySelector('#lem').value.trim(),lg.querySelector('#lpw').value)}catch(err){showForm(true);msg(/invalid|wrong|not-found|credential/.test(err.code||'')?'E-mail ou mot de passe incorrect.':/too-many/.test(err.code||'')?'Trop d’essais : réessaie dans quelques minutes.':'Connexion impossible pour le moment.')}});
   lg.querySelector('#lforgot').addEventListener('click',async()=>{const em=lg.querySelector('#lem').value.trim();if(!em){msg('Écris ton e-mail, puis touche « Mot de passe oublié ».');return}
     try{await A.sendPasswordResetEmail(auth,em);msg('Un e-mail pour changer ton mot de passe vient d’être envoyé (regarde aussi les indésirables).')}catch(e){msg('Envoi impossible : vérifie l’e-mail.')}});
+  if(FB.amis){const q=x=>lg.querySelector(x);const mode=nw=>{q('#lnew').hidden=!nw;for(const id of['lgo','lforgot','linv'])q('#'+id).hidden=nw;q('#lpw').autocomplete=nw?'new-password':'current-password';msg(nw?'Crée ton compte : e-mail, mot de passe (6 caractères ou plus), pseudo et la phrase secrète que l’on t’a donnée.':'Connecte-toi avec ton e-mail et ton mot de passe.')};
+    q('#linv').addEventListener('click',()=>mode(true));q('#lback').addEventListener('click',()=>mode(false));
+    q('#lcreate').addEventListener('click',async()=>{const em=q('#lem').value.trim(),pw=q('#lpw').value,nm=q('#lname').value.trim(),ph=nPhr(q('#lphr').value);
+      if(!em||pw.length<6||!nm||!ph){msg('Remplis les quatre cases (mot de passe : 6 caractères ou plus).');return}
+      pendInv=ph;pendName=nm.slice(0,30);msg('Création du compte…');q('#lnew').hidden=true;
+      try{await A.createUserWithEmailAndPassword(auth,em,pw)}catch(err){pendInv=null;mode(true);msg(/email-already/.test(err.code||'')?'Cet e-mail a déjà un compte : touche « J’ai déjà un compte ».':/invalid-email/.test(err.code||'')?'E-mail invalide.':/weak-password/.test(err.code||'')?'Mot de passe trop court (6 caractères ou plus).':'Création impossible, réessaie.')}})}
   FB.logout=()=>A.signOut(auth).then(()=>{wipeLocal();try{localStorage.removeItem('syn:owner')}catch(e){}location.reload()});
   FB.setAv=async av=>{FB.av=av;try{await F.setDoc(ref(FB.uid),{av},{merge:true})}catch(e){}loadPlayers()};
   FB.rename=async n=>{n=String(n||'').trim().slice(0,30);if(!n||!FB.uid)return;FB.name=n;try{await F.setDoc(ref(FB.uid),{name:n},{merge:true})}catch(e){}loadPlayers()};
-  async function loadPlayers(){try{const q=await F.getDocs(F.collection(fs,'players'));FB.players=q.docs.map(d=>({uid:d.id,name:(d.data().name||'Joueur').slice(0,30),p:d.data().p||null,av:d.data().av||null}))}catch(e){}drawBar()}
-  A.onAuthStateChanged(auth,async u=>{if(!u){FB.uid=null;lg.hidden=false;showForm(true);msg('Connecte-toi avec ton e-mail et ton mot de passe.');return}
+  async function loadPlayers(){if(FB.amis){FB.players=[];drawBar();return}try{const q=await F.getDocs(F.collection(fs,'players'));FB.players=q.docs.map(d=>({uid:d.id,name:(d.data().name||'Joueur').slice(0,30),p:d.data().p||null,av:d.data().av||null}))}catch(e){}drawBar()}
+  A.onAuthStateChanged(auth,async u=>{if(!u){FB.uid=null;lg.hidden=false;showForm(true);if(lg.querySelector('#lnew')&&!lg.querySelector('#lnew').hidden)return;msg('Connecte-toi avec ton e-mail et ton mot de passe.');return}
     FB.uid=u.uid;msg('Chargement de ton roster…');showForm(false);
     if(store.get('owner',null)!==u.uid){wipeLocal();store.set('owner',u.uid)}
     let snap=null;for(;;){try{snap=await F.getDoc(ref(u.uid));break}catch(e){msg('Compte non chargé : nouvel essai dans quelques secondes…');await new Promise(r=>setTimeout(r,5000))}}
-    const d=snap&&snap.exists()?snap.data():null;FB.name=(d&&d.name)||'Joueur';FB.av=(d&&d.av)||null;FB.isNew=!d||!d.name;
+    let d=snap&&snap.exists()?snap.data():null;
+    if(FB.amis&&!d){if(pendInv){try{await F.setDoc(ref(u.uid),{name:pendName||'Joueur',invite:pendInv});d={name:pendName||'Joueur'};pendInv=null}catch(e){pendInv=null;try{await A.deleteUser(u)}catch(x){try{await A.signOut(auth)}catch(y){}}lg.hidden=false;showForm(true);if(lg.querySelector('#linv'))lg.querySelector('#linv').click();msg('Phrase secrète incorrecte : vérifie-la auprès de la personne qui t’a invité.');return}}
+      else{try{await A.signOut(auth)}catch(e){}lg.hidden=false;showForm(true);msg('Ce compte n’a pas encore été activé avec la phrase secrète. Touche « Je suis invité ».');return}}
+    FB.name=(d&&d.name)||'Joueur';FB.av=(d&&d.av)||null;FB.isNew=!d||!d.name;
     if(!d||!d.p){ // premier passage : on part de zéro (ou des données déjà sur cet appareil)
       if(!store.get('synced',false)){ros={};teams=padTeams(null);prio=[];favs=new Set();recent=[];store.set('prefsAt',0)}
       try{await F.setDoc(ref(u.uid),{name:FB.name},{merge:true})}catch(e){}}
     prefsCol={get:async()=>{const x=await F.getDoc(ref(u.uid));const p=x.exists()?x.data().p:null;return{docs:p?[{id:'p',data:()=>p}]:[],metadata:{fromCache:false}}},
       doc:id=>({set:o=>id==='p'?F.setDoc(ref(u.uid),{p:JSON.parse(JSON.stringify(o)),name:FB.name},{merge:true}):Promise.resolve()}),
       setSt:st=>F.setDoc(ref(u.uid),{p:{st:JSON.parse(JSON.stringify(st))}},{merge:true})};
-    await loadPrefs();lg.hidden=true;await loadPlayers();if(FB.isNew)setTimeout(()=>{const n=prompt('Bienvenue ! Choisis ton pseudo (visible par les autres joueurs) :','');if(n)FB.rename(n).then(()=>{drawBar();try{renderSet()}catch(e){}})},1200);render();if(typeof sheet==='function')sheet();if(!store.get('tutoDone',false))setTimeout(tutoStart,600);else setTimeout(()=>newsShow(false),800)});
+    await loadPrefs();lg.hidden=true;await loadPlayers();if(FB.isNew)setTimeout(()=>{const n=prompt(FB.amis?'Bienvenue ! Choisis ton pseudo :':'Bienvenue ! Choisis ton pseudo (visible par les autres joueurs) :','');if(n)FB.rename(n).then(()=>{drawBar();try{renderSet()}catch(e){}})},1200);render();if(typeof sheet==='function')sheet();if(!store.get('tutoDone',false))setTimeout(tutoStart,600);else setTimeout(()=>newsShow(false),800)});
 })();
 function drawBar(){const pb=$('#pbtn'),b=$('#pbar');if(!pb)return;
   if(!FB.on||!FB.uid){pb.className='pbtn';b.hidden=true;return}
@@ -9360,7 +9373,7 @@ function viewPlayer(uid){if(uid&&!FB.viewing)try{statAdd('f','duo')}catch(e){}co
   else{const pl=FB.players.find(x=>x.uid===uid);const p=(pl&&pl.p)||{};FB.viewing=uid;
     ros=fillPi(cleanRos(p.ros||{}));teams=padTeams((p.teams||[]).slice(0,NT).map(t=>({name:String(t.name||'').slice(0,40),g:t.g,m:(t.m||[]).filter(okId).slice(0,5)})));prio=normPrio(p.prio||[]);favs=new Set((p.favs||[]).filter(okId));curTeam=0}
   drawBar();render();if(typeof sheet==='function')sheet()}
-document.addEventListener('click',e=>{if(e.target.closest('[data-fbout]')&&FB.logout)FB.logout();if(e.target.closest('[data-fbname]')&&FB.rename){const n=prompt('Ton pseudo (visible par les autres joueurs) :',FB.name);if(n)FB.rename(n).then(()=>{drawBar();renderSet()})}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-fbout]')&&FB.logout)FB.logout();if(e.target.closest('[data-fbname]')&&FB.rename){const n=prompt(FB.amis?'Ton pseudo :':'Ton pseudo (visible par les autres joueurs) :',FB.name);if(n)FB.rename(n).then(()=>{drawBar();renderSet()})}});
 document.addEventListener('change',e=>{if(e.target.id==='psel')viewPlayer(e.target.value||null)});
 
 
@@ -9529,7 +9542,7 @@ const TRO=[
   ['eru','Érudit','book','listes de champions ouvertes dans le glossaire',[5,20,50],D=>D.st.gl.length],
   ['fid','Fidèle','calendar-check','jours d’utilisation',[7,30,100],D=>D.st.d.length],
   ['duo','Duo','heart-handshake','visite du roster de l’autre joueur',[1],D=>D.st.f.includes('duo')?1:0],
-  ['early','Lève-tôt','sunrise','ouverture de l’appli avant 7 h',[1],D=>D.st.f.includes('early')?1:0]]]];
+  ['early','Lève-tôt','sunrise','ouverture de l’appli avant 7 h',[1],D=>D.st.f.includes('early')?1:0]]]];if(FB.amis){for(const fam of TRO){if(Array.isArray(fam)&&Array.isArray(fam[1])){const x=fam[1].findIndex(t=>t&&t[0]==='duo');if(x>=0)fam[1].splice(x,1)}}}
 const FAMS=[['Spider-Man',/^Spider-Man\b/],['Hulk',/\bHulk\b/],['Iron Man',/^Iron Man\b/],['Deadpool',/^Deadpool\b/],['Venom',/^Venom\b/],['Captain America',/^Captain America\b/],['Thor',/^Thor\b/],['Wolverine',/^Wolverine\b/],['Doctor Doom',/^Doctor Doom\b/],['Black Widow',/^Black Widow\b/],['Storm',/^Storm\b/],['Captain Marvel',/^Captain Marvel\b/]];
 let CTRC=null;function ctrCount(r){const key=Object.keys(r).length+':'+Object.values(r).reduce((a,v)=>a+v[0],0);if(CTRC&&CTRC.k===key&&CTRC.r===r)return CTRC.v;
   const SI={},SP={},own=Object.keys(r).filter(id=>N.has(id));for(const[k,a]of Object.entries(EFX.i))SI[k]=new Set(a);for(const[k,a]of Object.entries(EFX.ip))SP[k]=new Set(a);

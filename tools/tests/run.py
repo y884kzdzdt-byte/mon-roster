@@ -26,10 +26,14 @@ def fsget(i):
     if FAIL['n'] > 0:
         FAIL['n'] -= 1; raise Exception('hors ligne')
     return json.dumps(DB.get(i))
-def fsset(i, o): merge(DB.setdefault(i, {}), json.loads(o))
+def fsset(i, o):
+    d = json.loads(o)
+    if AMIS['on'] and 'invite' in d and d['invite'] != 'les trolls t invitent dans leur grotte': raise Exception('permission-denied')
+    merge(DB.setdefault(i, {}), d)
+AMIS = {'on': False}
 def fsall(): return json.dumps(DB)
 
-def page(b, online=True, skin=None):
+def page(b, online=True, skin=None, path=''):
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, has_touch=True)
     pg = ctx.new_page(); pg.errs = []
     pg.on('pageerror', lambda e: pg.errs.append(str(e)))
@@ -38,9 +42,9 @@ def page(b, online=True, skin=None):
     pg.route('https://fonts.gstatic.com/**', lambda r: r.abort())
     if online:
         pg.expose_function('__fsGet', fsget); pg.expose_function('__fsSet', fsset); pg.expose_function('__fsAll', fsall)
-        pg.route(U + '**', lambda r: r.fulfill(body=HOOK, content_type='text/html') if r.request.url.rstrip('/') + '/' == U or r.request.url == U else r.abort())
+        pg.route(U + '**', lambda r: r.fulfill(body=HOOK, content_type='text/html') if r.request.url.split('?')[0].rstrip('/') + '/' in (U, U + 'amis/') else r.abort())
         pg.route('https://www.gstatic.com/**', lambda r: r.fulfill(path=os.path.join(HERE, 'fbm', r.request.url.split('firebase-')[1].split('.js')[0] + '.js'), content_type='application/javascript'))
-        pg.goto(U)
+        pg.goto(U + path)
     else:
         f = '/tmp/monroster-test.html'; open(f, 'w', encoding='utf-8').write(HOOK); pg.goto('file://' + f)
     pg.evaluate(f"""localStorage.setItem('syn:tutoDone','true');localStorage.setItem('syn:seenV',JSON.stringify('9.9'));{f"localStorage.setItem('syn:skin',JSON.stringify('{skin}'));" if skin else ''}""")
@@ -191,6 +195,27 @@ def _(b):
     T(pg, "ros={};thCheck(true);setSkin('loki')"); ok(T(pg, "store.get('skin','neon')") == 'loki', 'déblocage perdu')
     ok(not T(pg, "STATS.f.includes('th:ff4')"), '4F débloqué sans les 4')
     ok(not pg.errs, pg.errs)
+
+@test('Version amis : inscription avec la phrase, roster privé')
+def _(b):
+    AMIS['on'] = True
+    try:
+        DB.clear(); pg = page(b, path='amis/')
+        ok(pg.evaluate("!document.getElementById('linv').hidden"), 'pas de lien « Je suis invité »')
+        pg.click('#linv'); pg.fill('#lem', 'zoe@x'); pg.fill('#lpw', 'secret1'); pg.fill('#lname', 'Zoé'); pg.fill('#lphr', 'Les Trolls t’invitent dans leur GROTTE !')
+        pg.click('#lcreate'); pg.wait_for_timeout(2500)
+        ok(DB.get('NZ', {}).get('name') == 'Zoé', f'compte non créé {DB}')
+        ok(pg.evaluate("document.getElementById('login').hidden"), 'écran de connexion resté')
+        ok(T(pg, 'FB.players.length') == 0, 'liste des joueurs non vide')
+        ok(not T(pg, "TRO.some(f=>Array.isArray(f[1])&&f[1].some(t=>t[0]==='duo'))"), 'trophée Duo présent')
+        T(pg, 'FB.logout()'); pg.wait_for_timeout(1800)
+        pg.click('#linv'); pg.fill('#lem', 'yan@x'); pg.fill('#lpw', 'secret1'); pg.fill('#lname', 'Yan'); pg.fill('#lphr', 'mauvaise phrase')
+        pg.click('#lcreate'); pg.wait_for_timeout(2500)
+        ok('NY' not in DB, 'compte créé avec une mauvaise phrase')
+        ok('incorrecte' in pg.evaluate("document.getElementById('lmsg').textContent"), 'pas de message d’erreur')
+        ok(not pg.errs, pg.errs)
+    finally:
+        AMIS['on'] = False
 
 if __name__ == '__main__':
     with sync_playwright() as p:
