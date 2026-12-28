@@ -8783,8 +8783,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.9.2'
+const APPV='3.9.3'
 const VLOG=[
+['3.9.3','28 déc. 2026','Panneau du champion : liens « Changer le portrait » et « Retirer » supprimés.'],
 ['3.9.2','28 déc. 2026','Panneau du champion : le grand vide sous le nom est remplacé par les liens « Changer le portrait » et « Retirer », qui étaient devenus invisibles.'],
 ['3.9.1','28 déc. 2026','Fiches : la note du classement tient sur une seule ligne (rosette, catégorie, note et rang).'],
 ['3.9','28 déc. 2026','Fiches des champions : un bouton « ↑ Haut » apparaît au centre quand tu descends, pour remonter d’un toucher.'],
@@ -9114,7 +9115,7 @@ function sheetBase(){
   if(!sel){el.innerHTML=`<p class="empty">Touche un portrait sur la carte pour afficher ses synergies ici.</p>`;return}
   const n=N.get(sel),p=purl(n.id),d=n.center&&DATA[n.center];
   const links=visE().filter(e=>e.a===sel||e.b===sel).sort((x,y)=>Object.keys(CATS).indexOf(vcat(x))-Object.keys(CATS).indexOf(vcat(y)));
-  let h=`<div class="who"><div class="av" style="${p?`background-image:url('${esc(p)}');`:''}${ccolOf(n.id)?`border-color:${ccolOf(n.id)};box-shadow:0 0 16px ${ccolOf(n.id)}55`:''}">${p?'':esc(initials(n.name))}</div><button class="fsbtn" data-fs="${n.id}" style="--fc:${ccolOf(n.id)||'#5cae2d'}">⛶ Fiche complète</button><div class="whon"><h2>${esc(n.name)}</h2><div class="small">${links.length} lien${links.length>1?'s':''}${d?(d.branches.length?'':' · aucune synergie dans le jeu'):' · fiche complète pas encore relevée'}</div><div>${pbtns(n.id,!!p)}</div></div></div>`;
+  let h=`<div class="who"><div class="av" style="${p?`background-image:url('${esc(p)}');`:''}${ccolOf(n.id)?`border-color:${ccolOf(n.id)};box-shadow:0 0 16px ${ccolOf(n.id)}55`:''}">${p?'':esc(initials(n.name))}</div><button class="fsbtn" data-fs="${n.id}" style="--fc:${ccolOf(n.id)||'#5cae2d'}">⛶ Fiche complète</button><div class="whon"><h2>${esc(n.name)}</h2><div class="small">${links.length} lien${links.length>1?'s':''}${d?(d.branches.length?'':' · aucune synergie dans le jeu'):' · fiche complète pas encore relevée'}</div></div></div>`;
   if(d)h+=`<div class="facts">${d.facts.map(f=>`<span>${esc(f)}</span>`).join('')}</div>`;
   {const sr=strongOf(sel),by=bestOf(sel),chip=(id,c)=>`<button class="hchip" style="--h:${c}" data-go="${id}">${esc(N.get(id).name)}</button>`;
    const cb=counterOf(sel);
