@@ -8783,8 +8783,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.9.3'
+const APPV='3.9.4'
 const VLOG=[
+['3.9.4','28 déc. 2026','Thèmes de classe plus faciles : 10 champions de la classe au rang 3 ou plus suffisent (au lieu du rang 4).'],
 ['3.9.3','28 déc. 2026','Panneau du champion : liens « Changer le portrait » et « Retirer » supprimés.'],
 ['3.9.2','28 déc. 2026','Panneau du champion : le grand vide sous le nom est remplacé par les liens « Changer le portrait » et « Retirer », qui étaient devenus invisibles.'],
 ['3.9.1','28 déc. 2026','Fiches : la note du classement tient sur une seule ligne (rosette, catégorie, note et rang).'],
@@ -9454,9 +9455,9 @@ html[data-skin=${k}] body{background:${bg};background-image:${THG[k]?`linear-gra
   c+=`html[data-skin]:not([data-skin=clair]) .top h1{text-shadow:0 0 18px color-mix(in srgb,var(--hi) 35%,transparent)}html[data-skin]:not([data-skin=clair]) .top h1 span{text-shadow:0 0 12px var(--hi),0 0 28px color-mix(in srgb,var(--hi) 60%,transparent)}`;
   const st=document.createElement('style');st.textContent=c;document.head.appendChild(st)})();
 const thSw=k=>{const t=THX[k];return t?`linear-gradient(135deg,${THG[k]||t[2]} 40%,${t[5]} 40% 70%,${t[4]} 70%)`:(THC.find(x=>x[0]===k)||[])[2]};
-function thCond(k){const t=THX[k];if(!t)return '';return t[1]==='Classes'?`Débloqué avec le trophée Maître ${t[8]} (bronze : 10 champions ${t[8]} R4 ou plus).`:(Array.isArray(t[7])?`Débloqué avec les quatre membres au rang 4 ou plus (Mister Fantastic, Femme Invisible, Human Torch et La Chose, une version de chacun).`:`Débloqué avec ${t[0]} (ou une de ses versions) au rang 4 ou plus.`)}
+function thCond(k){const t=THX[k];if(!t)return '';return t[1]==='Classes'?`Débloqué avec 10 champions ${t[8]} au rang 3 ou plus.`:(Array.isArray(t[7])?`Débloqué avec les quatre membres au rang 4 ou plus (Mister Fantastic, Femme Invisible, Human Torch et La Chose, une version de chacun).`:`Débloqué avec ${t[0]} (ou une de ses versions) au rang 4 ou plus.`)}
 function thMeets(k){const t=THX[k];if(!t)return true;const r=FB.viewing&&FB.mine?FB.mine.ros:ros;
-  if(t[1]==='Classes')return Object.entries(r).filter(([id,v])=>v[0]>=4&&classOf(id)===t[8]).length>=10;
+  if(t[1]==='Classes')return Object.entries(r).filter(([id,v])=>v[0]>=3&&classOf(id)===t[8]).length>=10;
   const hit=re=>Object.entries(r).some(([id,v])=>{const n=N.get(id);return v[0]>=4&&n&&(re.test(n.en||'')||re.test(n.name||''))});return Array.isArray(t[7])?t[7].every(hit):hit(t[7])}
 const thValid=k=>THC.some(x=>x[0]===k)||!!THX[k];const thOpen=k=>(!THX[k]&&thValid(k))||STATS.f.includes('th:'+k)||(typeof THPREVIEW!=='undefined');
 function thCheck(quiet){if(FB.viewing)return;const nw=[],nwk=[];for(const k in THX)if(!STATS.f.includes('th:'+k)&&thMeets(k)){STATS.f.push('th:'+k);nw.push(THX[k][0]);nwk.push(k)}
