@@ -12,6 +12,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, '..', '..', 'index.html'))
 HTML = open(SRC, encoding='utf-8').read()
 # accès aux variables internes de l'appli, pour les tests seulement
+import re as _re
+APPV = _re.search(r"const APPV='([^']+)'", HTML).group(1)
 HOOK = HTML.replace('\napplyUpd();\n', '\napplyUpd();window.__T=c=>eval(c);\n', 1)
 assert 'window.__T' in HOOK, "point d'accroche introuvable (applyUpd)"
 U = 'https://y884kzdzdt-byte.github.io/mon-roster/'
@@ -47,7 +49,7 @@ def page(b, online=True, skin=None, path=''):
         pg.goto(U + path)
     else:
         f = '/tmp/monroster-test.html'; open(f, 'w', encoding='utf-8').write(HOOK); pg.goto('file://' + f)
-    pg.evaluate(f"""localStorage.setItem('syn:tutoDone','true');localStorage.setItem('syn:seenV',JSON.stringify('9.9'));{f"localStorage.setItem('syn:skin',JSON.stringify('{skin}'));" if skin else ''}""")
+    pg.evaluate(f"""localStorage.setItem('syn:tutoDone','true');localStorage.setItem('syn:seenV',JSON.stringify('{APPV}'));{f"localStorage.setItem('syn:skin',JSON.stringify('{skin}'));" if skin else ''}""")
     pg.reload(); pg.wait_for_timeout(1800)
     return pg
 T = lambda pg, code: pg.evaluate('c=>__T(c)', code)
@@ -208,7 +210,10 @@ def _(b):
         ok(pg.evaluate("document.getElementById('login').hidden"), 'écran de connexion resté')
         ok(T(pg, 'FB.players.length') == 0, 'liste des joueurs non vide')
         ok(not T(pg, "TRO.some(f=>Array.isArray(f[1])&&f[1].some(t=>t[0]==='duo'))"), 'trophée Duo présent')
-        T(pg, 'FB.logout()'); pg.wait_for_timeout(1800)
+        ok(pg.evaluate("document.getElementById('pbtn').getClientRects().length>0"), 'rond absent')
+        pg.click('#pbtn'); pg.wait_for_timeout(300); ok(pg.evaluate("!document.getElementById('pmenu').hidden"), 'menu Mon compte absent')
+        pg.click('[data-pmout]'); pg.wait_for_timeout(1800)
+        ok(not pg.evaluate("document.getElementById('login').hidden"), 'pas déconnecté')
         pg.click('#linv'); pg.fill('#lem', 'yan@x'); pg.fill('#lpw', 'secret1'); pg.fill('#lname', 'Yan'); pg.fill('#lphr', 'mauvaise phrase')
         pg.click('#lcreate'); pg.wait_for_timeout(2500)
         ok('NY' not in DB, 'compte créé avec une mauvaise phrase')

@@ -111,6 +111,7 @@ html[data-tsz=l] .band:not(#vmap),html[data-tsz=l] #fs,html[data-tsz=l] #tgpk,ht
 @keyframes thpop{to{transform:scale(1);opacity:1}}@keyframes thrays{to{opacity:1}}@keyframes thspin{to{transform:rotate(360deg)}}@keyframes thin{from{transform:scale(.9);opacity:0}}
 @media (prefers-reduced-motion:reduce){#thun.on .thus,#thun.on .thur,#thun.on .thub{animation:none;opacity:1;transform:none}}
 #lnew{display:grid;gap:inherit;width:100%}#lnew[hidden]{display:none}#lnew input,#lnew button{width:100%}#lnew .lnk{width:auto;justify-self:center}
+#pmenu{position:fixed;inset:0;z-index:5500;background:#000a;display:grid;place-items:center;padding:16px}#pmenu[hidden]{display:none}#pmenu .nwb{max-width:360px}#pmenu .nwf button{width:100%}
 .tgcat{margin:6px 0}.tgcat>summary{cursor:pointer;font-weight:800;font-style:italic;text-transform:uppercase;font-size:13px;letter-spacing:.04em;padding:6px 0}.tgcat .chips{margin-top:4px}
 .stats.prog{margin-bottom:12px}
 .efchk{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}#vimm,#vdeb{padding-top:4px}.efx>.efnote:first-child{margin-top:0}.eftool input[type=search]{min-width:0}
@@ -8779,8 +8780,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.8'
+const APPV='3.8.1'
 const VLOG=[
+['3.8.1','28 déc. 2026','Version amis : le rond en haut à gauche ouvre « Mon compte » pour personnaliser son avatar ou se déconnecter.'],
 ['3.8','28 déc. 2026','Une version de l’appli pour les amis : chacun y crée son compte avec la phrase secrète et n’y voit que son propre roster. Rien ne change dans la version famille.'],
 ['3.7','28 déc. 2026','18 nouveaux thèmes de personnage (Groot, La Chose, Captain America, Thor, Black Widow, Scarlet Witch, Tornade, Gambit, Rogue, Carnage, Moon Knight, Ultron, Dormammu, Hela, Apocalypse, Gamora, Star-Lord, Human Torch). Une animation salue chaque thème débloqué, et le titre brille aux couleurs du thème. Choix des thèmes allégé : pastilles rondes, thèmes à débloquer repliés. Arène et Bronze sont retirés.'],
 ['3.6','28 déc. 2026','24 nouveaux thèmes à débloquer, dans Réglages → Apparence. Classes (Cosmique, Techno, Mutant, Virtuose, Mystique, Science) : avec le trophée Maître de la classe en bronze. Personnages (Iron Man, Loki, Captain Marvel, Black Panther, Cyclope, Jean Grey, Thanos, Venom, Deadpool, Hulk, Doctor Strange, Spider-Man, Wolverine, Ghost Rider, Silver Surfer, Doctor Doom, 4 Fantastiques, Magneto) : avec le champion au rang 4 ou plus. Néon devient MCOC, avec des cases plus visibles.'],
@@ -9364,9 +9366,18 @@ function drawBar(){const pb=$('#pbtn'),b=$('#pbar');if(!pb)return;
   pb.style.backgroundImage='';pb.style.borderColor='';pb.style.boxShadow='';let inner=`<span>${esc(initials(cur)||'👤')}</span>`;
   if(av&&av.t==='emoji'&&av.v)inner=`<span class="pem">${esc(av.v)}</span>`;
   else if(av&&av.t==='champ'){const best=bestChamp(rr),ph=best&&purl(best);if(ph){pb.style.backgroundImage=`url('${ph}')`;inner=''}const cc=CCOL[classOf(best)];if(cc){pb.style.borderColor=cc;pb.style.boxShadow=`0 0 10px ${cc}99`}}
+  if(FB.amis){pb.innerHTML=inner;pb.setAttribute('role','button');pb.setAttribute('aria-label','Mon compte : '+FB.name);pb.dataset.pmenu='1';b.hidden=true;return}
   pb.innerHTML=`${inner}<select id="psel" aria-label="Joueur"><option value="">${esc(FB.name)} (moi)</option>${others.map(x=>`<option value="${esc(x.uid)}"${FB.viewing===x.uid?' selected':''}>${esc(x.name)}${x.p?'':' (vide)'}</option>`).join('')}</select>`;
   const show=FB.viewing&&['teams','ros','prio','imm','deb','tag'].includes(view);b.hidden=!show;
   b.innerHTML=show?`<div class="pnote">Tu regardes le roster et les équipes de <b>${esc(cur)}</b> (lecture seule). Touche le rond <b>${esc(initials(cur))}</b> en haut à gauche pour revenir aux tiens.</div>`:''}
+
+/* version amis : le rond ouvre « Mon compte » (connexion / déconnexion) */
+document.addEventListener('click',e=>{if(!FB.amis)return;const pb=e.target.closest('#pbtn[data-pmenu]');
+  if(pb){let m=$('#pmenu');if(!m){m=document.createElement('div');m.id='pmenu';document.body.appendChild(m)}
+    m.innerHTML=`<div class="nwb" role="dialog" aria-modal="true" aria-label="Mon compte"><div class="nwh"><b>Mon compte</b><button data-pmx aria-label="Fermer">✕</button></div><p style="margin:4px 0 12px">Connecté en tant que <b>${esc(FB.name)}</b>.</p><div class="nwf" style="justify-content:stretch;flex-direction:column"><button data-pmav>Personnaliser mon pseudo et mon avatar</button><button class="go" data-pmout>Se déconnecter</button></div></div>`;m.hidden=false;return}
+  if(e.target.closest('[data-pmx]')||e.target.id==='pmenu'){$('#pmenu').hidden=true;return}
+  if(e.target.closest('[data-pmav]')){$('#pmenu').hidden=true;store.set('setOpen',[...new Set([...store.get('setOpen',['app']),'prof'])]);setView('set');setTimeout(()=>{const d=document.querySelector('#vset details[data-sk="prof"]');if(d){d.open=true;d.scrollIntoView({block:'start'})}},50);return}
+  if(e.target.closest('[data-pmout]')){$('#pmenu').hidden=true;if(FB.logout)FB.logout()}});
 function viewPlayer(uid){if(uid&&!FB.viewing)try{statAdd('f','duo')}catch(e){}const okId=i=>typeof i==='string'&&N.has(i);
   if(!FB.viewing)FB.mine={ros,teams,prio,favs,curTeam};
   if(!uid){const m=FB.mine;if(m){({ros,teams,prio,favs,curTeam}=m)}FB.viewing=null;FB.mine=null}
