@@ -8786,8 +8786,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.12'
+const APPV='3.12.1'
 const VLOG=[
+['3.12.1','29 déc. 2026','Sauvegarde du roster : un fichier de mise à jour ne modifie que les champions qu’il contient, sans toucher au reste du roster.'],
 ['3.12','28 déc. 2026','Thèmes de personnage et de classe : le portrait de ton meilleur champion du thème apparaît en fondu dans le coin de l’écran. Réglages › Apparence › Filigrane du thème pour l’afficher ou le masquer.'],
 ['3.11.1','28 déc. 2026','Fiches : dans « Bons choix contre lui », tes champions affichent leur rang et leur IP.'],
 ['3.11','28 déc. 2026','Mes champions réorganisé : Mon roster, Équipes, Priorités d’upgrade et un nouvel onglet Progression (courbe d’IP, évolution sur 7 et 30 jours, statistiques du roster).'],
@@ -9931,7 +9932,7 @@ function renderRos(){const el=$('#vros');const all=Object.keys(ros);
   list.sort(rosSort==='note'?(a,b)=>((TIERD[a]||[999])[0])-((TIERD[b]||[999])[0]):rosSort==='name'?(a,b)=>nameOf(a).localeCompare(nameOf(b)):rosSort==='pi'?(a,b)=>pi(b)-pi(a):(a,b)=>ros[b][0]-ros[a][0]||ros[b][1]-ros[a][1]||pi(b)-pi(a));
   const cnt=r=>all.filter(id=>ros[id][0]===r).length;
   const chip=(k,l,cur,attr)=>`<button ${attr}="${k}" aria-pressed="${cur===k}">${l}</button>`;
-  el.innerHTML=`${rosNote?`<div class="rnote" role="status"><span>${esc(rosNote.txt)}</span>${rosNote.undo?'<button data-rundo>Annuler</button>':''}${rosNote.imp?'<button data-rimpok>Remplacer</button>':''}${rosNote.undoAll?'<button data-rundoall>Annuler l’import</button>':''}<button data-rnoteclose aria-label="Fermer">✕</button></div>`:''}
+  el.innerHTML=`${rosNote?`<div class="rnote" role="status"><span>${esc(rosNote.txt)}</span>${rosNote.undo?'<button data-rundo>Annuler</button>':''}${rosNote.imp?`<button data-rimpok>${rosNote.merge?'Mettre à jour':'Remplacer'}</button>`:''}${rosNote.undoAll?'<button data-rundoall>Annuler l’import</button>':''}<button data-rnoteclose aria-label="Fermer">✕</button></div>`:''}
   <div class="chips hs">${chip(0,`Tous · ${all.length}`,rosRank,'data-rrk')}${[5,4,3,2,1].map(r=>chip(r,`R${r} · ${cnt(r)}`,rosRank,'data-rrk')).join('')}</div>
   <div class="chips hs">${chip('','Toutes classes',rosCls,'data-rcl')}${CLASSES.map(c=>chip(c,c,rosCls,'data-rcl')).join('')}</div>
   <div class="rtools"><div class="adder"><input id="rq" type="search" placeholder="Ajouter un nouveau 7★…" autocomplete="off" enterkeyhint="search" value="${esc(rosAddQ)}"><div id="rres" class="res" hidden></div></div>
@@ -9961,6 +9962,7 @@ function importRos(t){let d;try{d=JSON.parse(t)}catch(e){rosMsg('Ce fichier n’
   const BYN=new Map();for(const x of nodes){BYN.set(x.name,x.id);if(x.en)BYN.set(x.en,x.id)}
   const o={};let skip=0;for(const[n,v]of Object.entries(d.roster)){const id=BYN.get(n)||slug(n);if(N.has(id))o[id]=v;else skip++}
   const nr=cleanRos(o),k=Object.keys(nr).length;if(!k){rosMsg('Aucun champion reconnu dans ce fichier.');return}
+  if(d.merge===true){const ch=Object.keys(nr).filter(id=>JSON.stringify(ros[id])!==JSON.stringify(nr[id]));if(!ch.length){rosMsg('Ton roster est déjà à jour avec ce fichier.');return}rosNote={imp:{...ros,...nr},merge:ch.length,teams:null,prio:null,favs:null,txt:`Mettre à jour ${ch.length} champion${ch.length>1?'s':''} de ton roster (${ch.map(nameOf).join(', ')}) ? Les autres ne changent pas.`};rosRank=0;rosCls='';if(view!=='ros')setView('ros');else renderRos();$('#vros').scrollIntoView({block:'start'});return}
   const nt=Array.isArray(d.teams)?d.teams.filter(x=>x&&(x.m||[]).length).length:0;rosNote={imp:nr,teams:Array.isArray(d.teams)?d.teams:null,prio:Array.isArray(d.prio)?d.prio:null,favs:Array.isArray(d.favs)?d.favs:null,txt:`Remplacer ton roster actuel (${Object.keys(ros).length} champions) par celui du fichier (${k} champions${skip?`, ${skip} non reconnu${skip>1?'s':''}`:''})${nt?`, avec ses ${nt} équipes et tes priorités`:''} ?`};rosRank=0;rosCls='';if(view!=='ros')setView('ros');else renderRos();$('#vros').scrollIntoView({block:'start'})}
 async function exportRos(){const txt=rosFile(),name='Roster synergies '+new Date().toISOString().slice(0,10)+'.json',m=$('#rmsg');
   let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){}
@@ -9990,7 +9992,7 @@ $('#vros').addEventListener('click',e=>{const t=e.target;
   const o=t.closest('[data-ropen]');if(o){select(o.dataset.ropen,false,true);return}
   const d=t.closest('[data-rdel]');if(d){const id=d.dataset.rdel;rosNote={undo:[id,ros[id]],txt:`${nameOf(id)} retiré de ton roster.`};delete ros[id];rosEd=null;savePrefs();renderRos();sheet();return}
   if(t.closest('[data-rundo]')&&rosNote&&rosNote.undo){const[id,v]=rosNote.undo;ros[id]=v;rosNote=null;savePrefs();renderRos();sheet();return}
-  if(t.closest('[data-rimpok]')&&rosNote&&rosNote.imp){const old={ros,teams,prio,favs:[...favs]};ros=rosNote.imp;const okId=i=>typeof i==='string'&&N.has(i);if(rosNote.teams)teams=padTeams(rosNote.teams.slice(0,NT).map(x=>({name:String(x.name||'').slice(0,40),m:(x.m||[]).filter(okId).slice(0,5)})));if(rosNote.prio)prio=normPrio(rosNote.prio);if(rosNote.favs)favs=new Set(rosNote.favs.filter(okId));rosNote={txt:`Roster importé : ${Object.keys(ros).length} champions.`,undoAll:old};rosEd=null;savePrefs();renderRos();sheet();return}
+  if(t.closest('[data-rimpok]')&&rosNote&&rosNote.imp){const old={ros,teams,prio,favs:[...favs]};ros=rosNote.imp;const okId=i=>typeof i==='string'&&N.has(i);if(rosNote.teams)teams=padTeams(rosNote.teams.slice(0,NT).map(x=>({name:String(x.name||'').slice(0,40),m:(x.m||[]).filter(okId).slice(0,5)})));if(rosNote.prio)prio=normPrio(rosNote.prio);if(rosNote.favs)favs=new Set(rosNote.favs.filter(okId));rosNote={txt:rosNote.merge?`Roster mis à jour : ${rosNote.merge} champion${rosNote.merge>1?'s':''} modifié${rosNote.merge>1?'s':''}.`:`Roster importé : ${Object.keys(ros).length} champions.`,undoAll:old};rosEd=null;savePrefs();renderRos();sheet();return}
   if(t.closest('[data-rundoall]')&&rosNote&&rosNote.undoAll){const u=rosNote.undoAll;ros=u.ros;teams=u.teams;prio=u.prio;favs=new Set(u.favs);rosNote={txt:'Import annulé.'};savePrefs();renderRos();sheet();return}
   if(t.closest('[data-rnoteclose]')){rosNote=null;renderRos();return}
   const r=t.closest('[data-red]');if(r){const id=r.dataset.red,prev=rosEd;rosEd=rosEd===id?null:id;if(prev&&prev!==id)rosRerow(prev);rosRerow(id)}});
