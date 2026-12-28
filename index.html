@@ -114,6 +114,7 @@ html[data-tsz=l] .band:not(#vmap),html[data-tsz=l] #fs,html[data-tsz=l] #tgpk,ht
 #pmenu{position:fixed;inset:0;z-index:5500;background:#000a;display:grid;place-items:center;padding:16px}#pmenu[hidden]{display:none}#pmenu .nwb{max-width:360px}#pmenu .nwf button{width:100%}
 .sbar .stop{position:absolute;left:50%;transform:translateX(-50%);top:14px;min-height:34px!important;padding:0 14px;border-radius:17px!important;border:1px solid var(--gamma)!important;color:var(--gamma)!important;font-size:14px!important}.sbar .stop[hidden]{display:none}
 #fstop{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1001;width:52px;height:52px;border-radius:50%;border:2px solid var(--gamma);background:var(--panel,#111);color:var(--gamma);font-size:24px;font-weight:800;box-shadow:0 6px 20px #000a}#fstop[hidden]{display:none}
+.phbtn{display:inline-flex;align-items:center;min-height:36px;font-size:14px;color:var(--mute);cursor:pointer;margin-right:14px;position:relative;background:none;border:0;padding:0}.phbtn input{position:absolute;width:1px;height:1px;opacity:0}
 .tgcat{margin:6px 0}.tgcat>summary{cursor:pointer;font-weight:800;font-style:italic;text-transform:uppercase;font-size:13px;letter-spacing:.04em;padding:6px 0}.tgcat .chips{margin-top:4px}
 .stats.prog{margin-bottom:12px}
 .efchk{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}#vimm,#vdeb{padding-top:4px}.efx>.efnote:first-child{margin-top:0}.eftool input[type=search]{min-width:0}
@@ -8782,8 +8783,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.9.1'
+const APPV='3.9.2'
 const VLOG=[
+['3.9.2','28 déc. 2026','Panneau du champion : le grand vide sous le nom est remplacé par les liens « Changer le portrait » et « Retirer », qui étaient devenus invisibles.'],
 ['3.9.1','28 déc. 2026','Fiches : la note du classement tient sur une seule ligne (rosette, catégorie, note et rang).'],
 ['3.9','28 déc. 2026','Fiches des champions : un bouton « ↑ Haut » apparaît au centre quand tu descends, pour remonter d’un toucher.'],
 ['3.8.1','28 déc. 2026','Version amis : le rond en haut à gauche ouvre « Mon compte » pour personnaliser son avatar ou se déconnecter.'],
@@ -9101,7 +9103,7 @@ function fit(){zoom=fitZ();size();wrap.scrollLeft=0;wrap.scrollTop=0}
 function focus(id){const n=N.get(id);zoom=Math.max(zoom,.7);size();wrap.scrollTo({left:n.x*zoom-wrap.clientWidth/2,top:n.y*zoom-wrap.clientHeight/2,behavior:'smooth'})}
 
 /* ---- sheet ---- */
-function pbtns(id,has){return `<label class="pbtn">+ ${has?'Changer le portrait':'Ajouter un portrait'}<input type="file" accept="image/*" data-ph="${id}"></label>${has?`<button class="pbtn" data-rm="${id}">Retirer</button>`:''}`}
+function pbtns(id,has){return `<label class="phbtn">+ ${has?'Changer le portrait':'Ajouter un portrait'}<input type="file" accept="image/*" data-ph="${id}"></label>${has?`<button class="phbtn" data-rm="${id}">Retirer</button>`:''}`}
 function synHtml(r,me,other){
   return r.syn.map(s=>`<div class="syn"><b>${esc(s.t)}</b><span class="kind">${esc(s.k)}</span>`
     +`<p>${r.c===me?'':`<span class="small">Pour ${esc(N.get(r.c).name)} : </span>`}${esc(s.me)}</p>`
