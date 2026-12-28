@@ -8761,8 +8761,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.1'
+const APPV='3.1.1'
 const VLOG=[
+['3.1.1','28 déc. 2026','Portraits remis en place dans les thèmes Arène, Bronze et Clair. Les tags sont maintenant rafraîchis avec les autres données mcoc.gg (1er et 15 du mois).'],
 ['3.1','28 déc. 2026','Recherche par tags : nouvel onglet Effets → Tags (Méchant, Héros, X-Men, Avengers, Volant, tank, années de sortie, guerres d’alliance…, cumulables), tags dans la recherche et dans le choix d’un champion d’équipe, tags cliquables dans chaque fiche. Données mcoc.gg.'],
 ['3.0','28 déc. 2026','Fiabilité des comptes : chaque appareil garde les données de son seul joueur, regarder un autre joueur n’envoie plus rien dans ton compte, un chargement raté ne vide plus rien (nouvel essai automatique), un appareil resté ouvert n’écrase plus les changements faits ailleurs. « Annuler l’import » rend aussi équipes, priorités et favoris. Pseudo demandé à la première connexion. Trophées d’activité conservés d’un appareil à l’autre. Une synergie unique ne compte qu’une fois par équipe. « Annuler » s’affiche en bas de l’écran. Vocabulaire unifié (Drain de pouvoir, Électrocution…).'],
 ['2.9','28 déc. 2026','Nouveau : « Quoi de neuf ? » à chaque mise à jour (et dans Réglages → À propos), suivi de progression dans Mon roster (courbe d’IP, évolution sur 7 et 30 jours), didacticiel mis à jour.'],
@@ -10008,7 +10009,7 @@ html[data-skin] .ctl .sbox input[type=search],html[data-skin] .adder input,html[
 html[data-skin] .tabs button,html[data-skin] .tteams button,html[data-skin] .zoom button,html[data-skin] .legend button,html[data-skin] .setb,html[data-skin] .pbtn,html[data-skin] .subtabs{background:var(--box);border-color:var(--bd);color:var(--ink)}
 html[data-skin] .tabs button[aria-pressed=true],html[data-skin] .tteams button[aria-pressed=true]{background:linear-gradient(180deg,var(--act1),var(--act2));border-color:var(--actb);color:var(--actc);box-shadow:0 0 12px color-mix(in srgb,var(--act1) 40%,transparent)}
 html[data-skin] .subtabs button[aria-pressed=true]{border-color:var(--hi);color:var(--hi)}
-html[data-skin] .card,html[data-skin] .row,html[data-skin] .slot,html[data-skin] .res,html[data-skin] .sum span,html[data-skin] .sugg button,html[data-skin] .facts span,html[data-skin] .chips button:not([data-cc]),html[data-skin] .acts button,html[data-skin] .setsec,html[data-skin] .mini{background:color-mix(in srgb,var(--box) 92%,transparent);border-color:var(--bd);color:var(--ink)}
+html[data-skin] .card,html[data-skin] .row,html[data-skin] .slot,html[data-skin] .res,html[data-skin] .sum span,html[data-skin] .sugg button,html[data-skin] .facts span,html[data-skin] .chips button:not([data-cc]),html[data-skin] .acts button,html[data-skin] .setsec{background:color-mix(in srgb,var(--box) 92%,transparent);border-color:var(--bd);color:var(--ink)}html[data-skin] .mini{background-color:color-mix(in srgb,var(--box) 92%,transparent);color:var(--ink)}
 html[data-skin] .chips button:not([data-cc])[aria-pressed=true]{background:color-mix(in srgb,var(--hi) 22%,var(--box));border-color:var(--hi);color:var(--ink)}
 html[data-skin] .pack{background:linear-gradient(180deg,var(--btn1),var(--btn2));border-color:var(--btnb);color:#fff}
 html[data-skin] .mapbox{border-color:var(--bd);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--act1) 25%,var(--map)) 0,var(--map) 62%)}
