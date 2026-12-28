@@ -99,6 +99,11 @@ html[data-skin=clair] .trb,html[data-skin=clair] .trsum{background:#fff;border-c
 #tgpk{position:fixed;inset:0;z-index:5600;background:#000a;display:grid;place-items:center;padding:16px}#tgpk[hidden]{display:none}#tgpk .nwb{max-height:84vh}#tgpq{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--box,#000);color:var(--ink);padding:0 12px;font-size:16px}
 html.inmenu .setb[aria-pressed=true]{background:#e0352b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/22px no-repeat!important;border-color:#ff8a80!important;box-shadow:0 0 14px #e0352b88!important}html.inmenu .setb[aria-pressed=true]>svg{visibility:hidden}
 html.inmenu .ctl,html.inmenu nav.tabs{display:none!important}#mhead{display:flex;align-items:center;gap:10px;margin:2px max(4vw,14px) 10px}#mhead[hidden]{display:none}#mhead button{height:36px;padding:0 14px;border-radius:18px;border:2px solid var(--gamma);background:none;color:var(--gamma);font-weight:800;font-size:14px}
+#vset details.setsec{padding:0;overflow:hidden}#vset details.setsec>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 14px;cursor:pointer}#vset details.setsec>summary::-webkit-details-marker{display:none}#vset details.setsec>summary b{font-size:17px;font-weight:700}#vset .ssum{flex:1;text-align:right;color:var(--muted,#9a93b8);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vset details.setsec>summary::after{content:'›';font-size:24px;color:var(--muted,#9a93b8);transition:transform .2s;margin-left:2px}#vset details.setsec[open]>summary::after{transform:rotate(90deg)}#vset .sbody{padding:0 14px 14px;border-top:1px solid var(--line);padding-top:12px}#vset .setlab{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#9a93b8);margin:12px 0 6px}#vset .sbody>.setlab:first-child{margin-top:0}
+.fsg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fsg button{height:64px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.fsg button span{font-size:12px;font-weight:600;margin-top:4px;opacity:.8}.fsg button[aria-pressed=true]{border:2px solid var(--gamma);box-shadow:0 0 10px color-mix(in srgb,var(--gamma) 40%,transparent)}
+#sethv{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}#sethv .setrow{min-height:40px}#sethv input:disabled{opacity:.4}
+html[data-tsz=s] .band:not(#vmap),html[data-tsz=s] #fs,html[data-tsz=s] #tgpk,html[data-tsz=s] #news{zoom:.9}
+html[data-tsz=l] .band:not(#vmap),html[data-tsz=l] #fs,html[data-tsz=l] #tgpk,html[data-tsz=l] #news{zoom:1.12}
 .tgcat{margin:6px 0}.tgcat>summary{cursor:pointer;font-weight:800;font-style:italic;text-transform:uppercase;font-size:13px;letter-spacing:.04em;padding:6px 0}.tgcat .chips{margin-top:4px}
 .stats.prog{margin-bottom:12px}
 .efchk{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}#vimm,#vdeb{padding-top:4px}.efx>.efnote:first-child{margin-top:0}.eftool input[type=search]{min-width:0}
@@ -358,23 +363,23 @@ html,body{touch-action:pan-x pan-y}
 .setrow input[type=checkbox]{width:24px;height:24px;flex:none}
 .setrow>span{flex:1 1 0;min-width:0}
 </style>
-<div class="setsec"><h3 class="sec">Thème</h3><div class="thg" id="thg"><button data-skin="neon"><i style="background:linear-gradient(135deg,#0c0b12 45%,#86f04a 45% 72%,#f0862a 72%)"></i>Néon</button><button data-skin="arene"><i style="background:linear-gradient(135deg,#141133 45%,#6a3be0 45% 72%,#f0c24b 72%)"></i>Arène</button><button data-skin="bronze"><i style="background:linear-gradient(135deg,#6a4a1c 45%,#4f9a22 45% 72%,#f08a2a 72%)"></i>Bronze</button><button data-skin="clair"><i style="background:linear-gradient(135deg,#efedf4 55%,#2f8f12 55%)"></i>Clair</button></div><p class="small" style="margin:6px 0 0">Enregistré sur cet appareil.</p></div>
-<div class="setsec"><h3 class="sec">Portraits</h3><p class="small" id="setph" style="margin:0 0 8px"></p>
+<details class="setsec" data-sk="app" open><summary><b>Apparence</b><span class="ssum" id="ssum-app"></span></summary><div class="sbody"><div class="setlab">Thème</div><div class="thg" id="thg"><button data-skin="neon"><i style="background:linear-gradient(135deg,#0c0b12 45%,#86f04a 45% 72%,#f0862a 72%)"></i>Néon</button><button data-skin="arene"><i style="background:linear-gradient(135deg,#141133 45%,#6a3be0 45% 72%,#f0c24b 72%)"></i>Arène</button><button data-skin="bronze"><i style="background:linear-gradient(135deg,#6a4a1c 45%,#4f9a22 45% 72%,#f08a2a 72%)"></i>Bronze</button><button data-skin="clair"><i style="background:linear-gradient(135deg,#efedf4 55%,#2f8f12 55%)"></i>Clair</button></div><p class="small" style="margin:6px 0 0">Enregistré sur cet appareil.</p><div class="setlab">Taille du texte</div><div class="fsg" id="fsg"><button data-tsz="s" style="font-size:14px">A<span>Petit</span></button><button data-tsz="m" style="font-size:18px">A<span>Normal</span></button><button data-tsz="l" style="font-size:22px">A<span>Grand</span></button></div></div></details>
+<details class="setsec" data-sk="prof"><summary><b>Mon profil</b><span class="ssum" id="ssum-prof"></span></summary><div class="sbody"><p class="small" id="setacc" style="margin:0"></p><div class="setlab">Écran au démarrage</div><label class="setrow"><span>L’appli s’ouvre sur</span><select id="setstart"></select></label>
+<div class="setlab">Onglets affichés</div><p class="small" style="margin:0 0 4px">Décoche ce que tu n’utilises pas : l’onglet disparaît de l’appli. Les Réglages restent toujours là.</p><div id="sethv"></div></div></details>
+<details class="setsec" data-sk="ph"><summary><b>Portraits</b><span class="ssum" id="ssum-ph"></span></summary><div class="sbody"><p class="small" id="setph" style="margin:0 0 8px"></p>
 <label class="pack">Importer des portraits<input type="file" accept=".json,application/json" id="pack"></label>
-<p class="small" id="stats" role="status" style="margin:8px 0 0"></p><p class="small" style="margin:8px 0 0">Choisis le fichier « Portraits mcocgg.json ». Les portraits restent sur ton appareil et dans ton compte.</p></div>
-<div class="setsec"><h3 class="sec">Mon roster</h3><p class="small" style="margin:0 0 8px">Garde une copie de ton roster dans un fichier, pour le restaurer ou le transférer.</p>
+<p class="small" id="stats" role="status" style="margin:8px 0 0"></p><p class="small" style="margin:8px 0 0">Choisis le fichier « Portraits mcocgg.json ». Les portraits restent sur ton appareil et dans ton compte.</p></div></details>
+<details class="setsec" data-sk="ro"><summary><b>Sauvegarde du roster</b><span class="ssum" id="ssum-ro"></span></summary><div class="sbody"><p class="small" style="margin:0 0 8px">Garde une copie de ton roster dans un fichier, pour le restaurer ou le transférer.</p>
 <div class="rbtns"><button data-rexp>⬇ Exporter mon roster</button><button data-rcopy>Copier le texte</button><label class="pack" style="height:42px">⬆ Importer un roster<input type="file" accept=".json,application/json" id="rimp"></label></div>
-<p class="small" id="rmsg" role="status" style="margin:6px 0 0"></p></div>
-<div class="setsec"><h3 class="sec">Équipes</h3>
+<p class="small" id="rmsg" role="status" style="margin:6px 0 0"></p></div></details>
+<details class="setsec" data-sk="eq"><summary><b>Équipes</b><span class="ssum" id="ssum-eq"></span></summary><div class="sbody">
 <label class="setrow"><span>Tri de la liste « Tous les champions »</span><select id="settsort"><option value="pi">Par IP</option><option value="rank">Par rang</option><option value="name">Par nom</option></select></label>
-<label class="setrow"><span>Ouvrir les meilleures équipes automatiquement</span><input type="checkbox" id="setbest"></label></div>
-<div class="setsec"><h3 class="sec">Carte</h3>
+<label class="setrow"><span>Ouvrir les meilleures équipes automatiquement</span><input type="checkbox" id="setbest"></label></div></details>
+<details class="setsec" data-sk="ca"><summary><b>Carte</b><span class="ssum" id="ssum-ca"></span></summary><div class="sbody">
 <label class="setrow"><span>Masquer les liens tant qu’aucun champion n’est sélectionné</span><input type="checkbox" id="sethide"></label>
-<p class="small" style="margin:4px 0 0">Carte plus lisible et plus légère : les liens apparaissent quand tu touches un champion.</p></div>
-<div class="setsec"><h3 class="sec">Didacticiel</h3><p class="small" style="margin:0 0 8px">Un petit tour guidé de l’appli, en quelques étapes.</p><button class="pack" data-tuto>Revoir le didacticiel</button></div>
-<div class="setsec"><h3 class="sec">Compte</h3><p class="small" id="setacc" style="margin:0"></p></div>
-<div class="setsec"><h3 class="sec">À propos</h3><p class="small" id="setabout" style="margin:0 0 8px"></p><button class="pack" data-news style="margin:0 0 8px">Quoi de neuf ?</button>
-<details class="vers" id="vers" style="margin:0"><summary class="small"></summary><ul id="vlog"></ul></details></div>
+<p class="small" style="margin:4px 0 0">Carte plus lisible et plus légère : les liens apparaissent quand tu touches un champion.</p></div></details>
+<details class="setsec" data-sk="aide"><summary><b>Aide et nouveautés</b><span class="ssum" id="ssum-aide"></span></summary><div class="sbody"><p class="small" style="margin:0 0 8px">Un petit tour guidé de l’appli, en quelques étapes.</p><button class="pack" data-tuto>Revoir le didacticiel</button><hr class="efsep"><p class="small" id="setabout" style="margin:0 0 8px"></p><button class="pack" data-news style="margin:0 0 8px">Quoi de neuf ?</button>
+<details class="vers" id="vers" style="margin:0"><summary class="small"></summary><ul id="vlog"></ul></details></div></details>
 </section>
 <section class="band sheet" id="sheet" aria-live="polite"></section>
 <p class="small band" style="padding-top:0">Données relevées sur mcoc.gg le 9 décembre 2026, effets traduits et résumés. Site de fans, non affilié à Kabam ni à Marvel.</p>
@@ -8767,8 +8772,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.4'
+const APPV='3.5'
 const VLOG=[
+['3.5','28 déc. 2026','Réglages allégés : des rubriques qui se replient (Apparence, Mon profil, Portraits, Sauvegarde, Équipes, Carte, Aide). Nouveau : taille du texte (petit, normal, grand), écran au démarrage, et onglets affichés à cocher dans Mon profil.'],
 ['3.4','28 déc. 2026','Le glossaire a deux sous-onglets : Index (Buffs, Débuffs, Mécaniques, à cocher ensemble ; rien coché = tout) et Tags, pour explorer les tags et les combiner (Méchant + Volant…).'],
 ['3.3.1','28 déc. 2026','Les listes de résultats des recherches se referment quand tu choisis un tag, quand tu fermes le clavier ou quand tu touches ailleurs.'],
 ['3.3','28 déc. 2026','Trophées, Glossaire et Réglages s’ouvrent en plein écran : la recherche et les onglets disparaissent, et l’icône du menu devient une croix rouge pour le refermer. Tu reviens à l’écran exact où tu étais.'],
@@ -9504,7 +9510,7 @@ function tutoShow(){const t=$('#tuto');const [sel,h,txt]=tutoL[tutoI];const el=s
   else{hl.style.cssText='display:block;left:50%;top:40%;width:0;height:0';bx.style.top='30%'}
   bx.innerHTML=`<h4>${esc(h)}</h4><p>${esc(txt)}</p><div class="tn"><span>${tutoI+1} / ${tutoL.length}</span><button data-tskip>${tutoI===tutoL.length-1?'Fermer':'Passer'}</button>${tutoI<tutoL.length-1?'<button class="go" data-tnext>Suivant</button>':''}</div>`;
   if(el){const r=el.getBoundingClientRect();bx.style.top=(r.bottom+16+bx.offsetHeight<innerHeight?r.bottom+16:Math.max(12,r.top-16-bx.offsetHeight))+'px'}}
-function tutoStart(){if(document.documentElement.classList.contains('land'))return;if(MENUS.includes(grpOf(view)))setView(backV||'map');tutoL=TUTO.filter(([s])=>!s||document.querySelector(s));tutoI=0;let t=$('#tuto');
+function tutoStart(){try{applyHide()}catch(e){}if(document.documentElement.classList.contains('land'))return;if(MENUS.includes(grpOf(view)))setView(backV||'map');tutoL=TUTO.filter(([s])=>{if(!s)return true;const el=document.querySelector(s);return el&&el.getClientRects().length>0});tutoI=0;let t=$('#tuto');
   if(!t){t=document.createElement('div');t.id='tuto';t.innerHTML='<div class="th"></div><div class="tb" role="dialog" aria-live="polite"></div>';document.body.appendChild(t)}
   t.hidden=false;if(view==='set')setView('map');window.scrollTo(0,0);setTimeout(tutoShow,50)}
 function tutoEnd(){const t=$('#tuto');if(t)t.hidden=true;store.set('tutoDone',true);if(!store.get('seenV',null))store.set('seenV',APPV)}
@@ -9560,22 +9566,46 @@ function pick(id){$('#res').hidden=true;$('#q').blur();
 
 /* ---- vues ---- */
 const GRPS={carte:[['map','Carte'],['list','Liste']],champ:[['teams','Équipes'],['ros','Mon roster'],['prio','Priorités']],eff:[['imm','Immunités'],['deb','Débuffs infligés']],glo:[['glo','Index'],['tag','Tags']],tro:[['tro','Trophées']],set:[['set','Réglages']]};
+/* ---- personnalisation : taille du texte, écran de démarrage, onglets ---- */
+const HVL=[['map','Carte'],['list','Liste'],['teams','Équipes'],['ros','Mon roster'],['prio','Priorités'],['imm','Immunités'],['deb','Débuffs'],['tro','Trophées'],['glo','Glossaire']];
+let hideV=(store.get('hideV',[])||[]).filter(x=>HVL.some(([k])=>k===x)),startV=store.get('startV','last'),fsz=store.get('fsz','m');
+document.documentElement.dataset.tsz=fsz;
+const hidOf=x=>hideV.includes(x)||(x==='tag'&&hideV.includes('glo'));
+const visG=g=>GRPS[g].filter(([x])=>!hidOf(x));
+function firstVis(){for(const g of['carte','champ','eff','glo','tro'])if(visG(g).length)return visG(g)[0][0];return 'set'}
+function applyHide(){for(const b of document.querySelectorAll('.tabs [data-grp],.setb[data-grp],.topl [data-grp]')){const g=b.dataset.grp;if(!GRPS[g])continue;b.style.display=visG(g).length?'':'none'}
+  const t=$('nav.tabs');if(t){const n=[...t.querySelectorAll('[data-grp]')].filter(b=>b.style.display!=='none').length;t.style.gridTemplateColumns=n?`repeat(${n},1fr)`:''}}
+function setPerso(){const sel=$('#setstart');if(sel){const L=[['last','Le dernier écran ouvert'],...HVL.filter(([k])=>!hidOf(k)&&k!=='tro'&&k!=='glo')];sel.innerHTML=L.map(([k,l])=>`<option value="${k}"${k===startV?' selected':''}>${l}</option>`).join('')}
+  const h=$('#sethv');if(h){const main=HVL.filter(([k])=>!['tro','glo'].includes(k)&&!hidOf(k)).length;h.innerHTML=HVL.map(([k,l])=>{const on=!hidOf(k),last=on&&main<=1&&!['tro','glo'].includes(k);return `<label class="setrow"><span>${l}</span><input type="checkbox" data-hv="${k}"${on?' checked':''}${last?' disabled title="Il faut garder au moins un écran"':''}></label>`}).join('')}
+  for(const b of document.querySelectorAll('#fsg [data-tsz]'))b.setAttribute('aria-pressed',b.dataset.tsz===fsz)}
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.dataset&&t.dataset.hv){const k=t.dataset.hv;hideV=t.checked?hideV.filter(x=>x!==k):[...hideV,k];if(startV===k)startV='last';store.set('hideV',hideV);store.set('startV',startV);applyHide();setPerso();sumSet();return}
+  if(t.id==='setstart'){startV=t.value;store.set('startV',startV);sumSet()}});
+document.addEventListener('click',e=>{if(e.target.closest('#thg [data-skin]'))setTimeout(()=>{try{sumSet()}catch(x){}},50)});
+document.addEventListener('click',e=>{const b=e.target.closest('#fsg [data-tsz]');if(b){fsz=b.dataset.tsz;store.set('fsz',fsz);document.documentElement.dataset.tsz=fsz;setPerso();sumSet();if(view==='map'&&typeof draw==='function')draw()}});
+function sumSet(){const S=(k,t)=>{const e=$('#ssum-'+k);if(e)e.textContent=t};
+  const sk=document.documentElement.dataset.skin||'neon';S('app',`${({neon:'Néon',arene:'Arène',bronze:'Bronze',clair:'Clair'})[sk]||sk} · texte ${({s:'petit',m:'normal',l:'grand'})[fsz]}`);
+  S('prof',FB.on&&FB.uid?FB.name:'');const np=[...PH.keys()].filter(id=>N.has(id)&&photo(id)).length;S('ph',`${np} / ${nodes.length}`);
+  S('eq',({pi:'Tri par IP',rank:'Tri par rang',name:'Tri par nom'})[tSort]||'');S('ca',hideLinks?'Liens masqués':'');S('aide','Version '+APPV)}
+document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('#vset details.setsec')){const o=store.get('setOpen',['app']);const k=d.dataset.sk;store.set('setOpen',d.open?[...new Set([...o,k])]:o.filter(x=>x!==k))}},true);
+setTimeout(()=>{const o=store.get('setOpen',['app']);for(const d of document.querySelectorAll('#vset details.setsec'))d.open=o.includes(d.dataset.sk);applyHide()},0);
+
 const grpOf=v=>Object.keys(GRPS).find(g=>GRPS[g].some(([x])=>x===v))||'carte';
 let lastSub=store.get('lastSub',{})||{};
 const MENUS=['tro','glo','set'];let backV=store.get('backV','map');
-function setView(v){setTimeout(()=>{try{drawBar()}catch(e){}},0);store.set('view',v);if(v!==view&&innerWidth<=760&&sel){sel=null}view=v;const g=grpOf(v);lastSub[g]=v;store.set('lastSub',lastSub);
+function setView(v){if(hidOf(v))v=firstVis();setTimeout(()=>{try{drawBar()}catch(e){}},0);store.set('view',v);if(v!==view&&innerWidth<=760&&sel){sel=null}view=v;const g=grpOf(v);lastSub[g]=v;store.set('lastSub',lastSub);
   for(const b of document.querySelectorAll('[data-grp]'))b.setAttribute('aria-pressed',b.dataset.grp===g);
-  const st=$('.subtabs');st.hidden=GRPS[g].length<2;st.innerHTML=GRPS[g].length<2?'':GRPS[g].map(([x,l])=>`<button data-view="${x}" aria-pressed="${x===v}">${l}</button>`).join('');
+  const VG=visG(g);const st=$('.subtabs');st.hidden=VG.length<2;st.innerHTML=VG.length<2?'':VG.map(([x,l])=>`<button data-view="${x}" aria-pressed="${x===v}">${l}</button>`).join('');
   $('#vmap').hidden=v!=='map';$('#vlist').hidden=v!=='list';$('#vteams').hidden=v!=='teams';$('#vros').hidden=v!=='ros';$('#vprio').hidden=v!=='prio';$('#vset').hidden=v!=='set';$('#vimm').hidden=v!=='imm';$('#vdeb').hidden=v!=='deb';$('#vtag').hidden=v!=='tag';$('#vglo').hidden=v!=='glo';$('#vtro').hidden=v!=='tro';
   {const isM=MENUS.includes(g);if(!isM){backV=v;store.set('backV',v)}document.documentElement.classList.toggle('inmenu',isM);const mh=$('#mhead');mh.hidden=true;for(const b of document.querySelectorAll('.setb[data-grp]')){const on=isM&&b.dataset.grp===g;b.setAttribute('aria-label',on?'Fermer':({tro:'Trophées',glo:'Glossaire',set:'Réglages'})[b.dataset.grp]||'');b.title=b.getAttribute('aria-label')}
    if(false){const bl=(GRPS[grpOf(backV)]||[]).find(x=>x[0]===backV),gl={carte:'Carte',champ:'Mes champions',eff:'Effets'}[grpOf(backV)]||'';mh.innerHTML=`<button data-mback aria-label="Revenir à l’écran précédent">‹ Retour</button><span class="small">${esc(gl)}${bl&&GRPS[grpOf(backV)].length>1?' · '+esc(bl[1]):''}</span>`}}
   if(v==='map'){draw();setZoom(zoom)}render()}
 {const vs=$('#vers summary');if(vs)vs.textContent=`Version ${APPV} · Nouveautés`;const vl=$('#vlog');if(vl)vl.innerHTML=VLOG.map(([v,d,t])=>`<li><b>${v}</b> · ${d} — ${esc(t)}</li>`).join('')}
 renderMcls();
-{const v0=store.get('view','map');setTimeout(()=>setView(['list','teams','ros','prio','set','imm','deb','tag','glo','tro'].includes(v0)?v0:'map'),0)}
+{const v0=startV!=='last'&&!hidOf(startV)?startV:store.get('view','map');setTimeout(()=>setView(['list','teams','ros','prio','set','imm','deb','tag','glo','tro'].includes(v0)?v0:'map'),0)}
 for(const ev of ['gesturestart','gesturechange'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
 document.addEventListener('dblclick',e=>{if(!e.target.closest('.wrap'))e.preventDefault()},{passive:false});
-document.addEventListener('click',e=>{if(e.target.closest('[data-mback]')){setView(backV||'map');return}const b=e.target.closest('.tabs [data-grp],.setb');if(b){const g=b.dataset.grp;if(MENUS.includes(g)&&grpOf(view)===g){setView(backV||'map');return}setView(lastSub[g]&&grpOf(lastSub[g])===g?lastSub[g]:GRPS[g][0][0])}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-mback]')){setView(backV||'map');return}const b=e.target.closest('.tabs [data-grp],.setb');if(b){const g=b.dataset.grp;if(MENUS.includes(g)&&grpOf(view)===g){setView(backV||'map');return}setView(lastSub[g]&&grpOf(lastSub[g])===g&&!hidOf(lastSub[g])?lastSub[g]:(visG(g)[0]||GRPS[g][0])[0])}});
 document.querySelector('.subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view)});
 function render(){if(view==='list')renderList();if(view==='teams')renderTeams();if(view==='ros')renderRos();if(view==='prio')renderPrio();if(view==='set')renderSet();if(view==='imm'||view==='deb'||view==='tag')renderEff(view);if(view==='glo')renderGlo();if(view==='tro')renderTro();sheet()}
 
@@ -9863,10 +9893,12 @@ $('#vprio').addEventListener('click',e=>{const t=e.target;
   const a=t.closest('[data-padd]');if(a){if(!isPrio(a.dataset.padd))togPrio(a.dataset.padd);prioQ='';renderPrio();return}
   const d=t.closest('[data-pdel]');if(d){prio.splice(+d.dataset.pdel,1);savePrefs();renderPrio();sheet();return}
   const o=t.closest('[data-open]');if(o)select(o.dataset.open,false,true)});
+
 function renderSet(){const np=[...PH.keys()].filter(id=>N.has(id)&&photo(id)).length;
   $('#setph').textContent=`${np} portrait${np>1?'s':''} sur ${nodes.length} chargé${np>1?'s':''}.`;
   $('#settsort').value=tSort;$('#setbest').checked=bestAuto;$('#sethide').checked=hideLinks;
   if(FB.on){const a=$('#setacc');a.innerHTML=FB.uid?`Connecté en tant que <b>${esc(FB.name)}</b>. Ton roster, tes équipes, tes favoris et tes priorités sont enregistrés en ligne.<br><button class="pack" data-fbname style="margin-top:8px">Changer mon pseudo</button> <button class="pack" data-fbout style="margin-top:8px">Se déconnecter</button>`+avSet():'Non connecté.'}else $('#setacc').textContent=prefsCol?(prefsReady?'Tes équipes, ton roster, tes favoris et tes priorités sont enregistrés dans ton compte Claude et sur cet appareil.':'Chargement de ton compte…'):'Sauvegarde sur cet appareil seulement : compte indisponible ici.';
+  setPerso();sumSet();
   $('#setabout').textContent=`Version ${APPV}. ${nodes.length} champions, ${edges.length} liens. Données relevées sur mcoc.gg, effets traduits et résumés. Site de fans, non affilié à Kabam ni à Marvel.`;
 }
 $('#vset').addEventListener('change',e=>{const t=e.target;

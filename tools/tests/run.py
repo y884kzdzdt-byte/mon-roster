@@ -166,6 +166,21 @@ def _(b):
     pg.click('#vimm [data-eff="Poison"]'); pg.wait_for_timeout(200); pg.click('#vimm [data-eff="Saignement"]'); pg.wait_for_timeout(300)
     ok('Poison + Saignement' in pg.evaluate("document.querySelector('#vimm .efhead').textContent"), 'cumul'); ok(not pg.errs, pg.errs)
 
+@test('Réglages : taille du texte, démarrage, onglets masqués')
+def _(b):
+    pg = page(b, online=False)
+    pg.click('.tophd [data-grp="set"]'); pg.wait_for_timeout(300)
+    pg.evaluate("document.querySelectorAll('#vset details.setsec').forEach(d=>d.open=true)")
+    pg.click('[data-tsz="l"]'); pg.wait_for_timeout(200)
+    ok(not pg.evaluate("(document.getElementById('fs')||{classList:{contains:()=>false}}).classList.contains('open')"), 'une fiche s’ouvre toute seule')
+    pg.uncheck('[data-hv="map"]'); pg.uncheck('[data-hv="tro"]'); pg.select_option('#setstart', 'teams'); pg.wait_for_timeout(200)
+    pg.reload(); pg.wait_for_timeout(1800)
+    ok(pg.evaluate("localStorage.getItem('syn:view')") == '"teams"', 'écran de démarrage')
+    ok(pg.evaluate("document.querySelector('.topl [data-grp=tro],.setb[data-grp=tro]').style.display") == 'none', 'trophées visibles')
+    ok(pg.evaluate("document.documentElement.dataset.tsz") == 'l', 'taille du texte')
+    T(pg, "setView('map')"); ok(pg.evaluate("localStorage.getItem('syn:view')") != '"map"', 'carte masquée encore ouverte')
+    ok(not pg.errs, pg.errs)
+
 if __name__ == '__main__':
     with sync_playwright() as p:
         b = p.chromium.launch()
