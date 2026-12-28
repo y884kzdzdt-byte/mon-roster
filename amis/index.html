@@ -100,6 +100,7 @@ html[data-skin=clair] .trb,html[data-skin=clair] .trsum{background:#fff;border-c
 html.inmenu .setb[aria-pressed=true]{background:#e0352b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E") center/22px no-repeat!important;border-color:#ff8a80!important;box-shadow:0 0 14px #e0352b88!important}html.inmenu .setb[aria-pressed=true]>svg{visibility:hidden}
 html.inmenu .ctl,html.inmenu nav.tabs{display:none!important}#mhead{display:flex;align-items:center;gap:10px;margin:2px max(4vw,14px) 10px}#mhead[hidden]{display:none}#mhead button{height:36px;padding:0 14px;border-radius:18px;border:2px solid var(--gamma);background:none;color:var(--gamma);font-weight:800;font-size:14px}
 #vset details.setsec{padding:0;overflow:hidden}#vset details.setsec>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:54px;padding:0 14px;cursor:pointer}#vset details.setsec>summary::-webkit-details-marker{display:none}#vset details.setsec>summary b{font-size:17px;font-weight:700}#vset .ssum{flex:1;text-align:right;color:var(--mute,#9a93b8);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#vset details.setsec>summary::after{content:'›';font-size:24px;color:var(--mute,#9a93b8);transition:transform .2s;margin-left:2px}#vset details.setsec[open]>summary::after{transform:rotate(90deg)}#vset .sbody{padding:0 14px 14px;border-top:1px solid var(--line);padding-top:12px}#vset .setlab{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mute,#9a93b8);margin:12px 0 6px}#vset .sbody>.setlab:first-child{margin-top:0}
+#wm{position:fixed;z-index:-1;pointer-events:none;right:-40px;top:-30px;width:300px;height:300px;opacity:.22;background:center/cover no-repeat;filter:saturate(.7) blur(.5px);-webkit-mask:radial-gradient(circle,#000 30%,transparent 68%);mask:radial-gradient(circle,#000 30%,transparent 68%)}#wm[hidden]{display:none}.wmg{grid-template-columns:1fr 1fr}.wmg button{height:78px}.dci{width:38px;height:38px;border-radius:9px;position:relative;overflow:hidden;border:1px solid #fff3;background:var(--panel)}.dci u{position:absolute;inset:0;background:center/cover;opacity:.6;-webkit-mask:radial-gradient(circle at 70% 35%,#000 30%,transparent 75%);mask:radial-gradient(circle at 70% 35%,#000 30%,transparent 75%)}
 .fsg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.fsg button{height:64px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.fsg button span{font-size:12px;font-weight:600;margin-top:4px;opacity:.8}.fsg button[aria-pressed=true]{border:2px solid var(--gamma);box-shadow:0 0 10px color-mix(in srgb,var(--gamma) 40%,transparent)}
 #sethv{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}#sethv .setrow{min-height:40px}#sethv input:disabled{opacity:.4}
 html[data-tsz=s] .band:not(#vmap),html[data-tsz=s] #fs,html[data-tsz=s] #tgpk,html[data-tsz=s] #news{zoom:.9}
@@ -376,7 +377,7 @@ html,body{touch-action:pan-x pan-y}
 .setrow input[type=checkbox]{width:24px;height:24px;flex:none}
 .setrow>span{flex:1 1 0;min-width:0}
 </style>
-<details class="setsec" data-sk="app" open><summary><b>Apparence</b><span class="ssum" id="ssum-app"></span></summary><div class="sbody"><div class="setlab">Thème</div><div class="thg" id="thg"><button data-skin="neon"><i style="background:linear-gradient(135deg,#0c0b12 45%,#86f04a 45% 72%,#f0862a 72%)"></i>Néon</button><button data-skin="arene"><i style="background:linear-gradient(135deg,#141133 45%,#6a3be0 45% 72%,#f0c24b 72%)"></i>Arène</button><button data-skin="bronze"><i style="background:linear-gradient(135deg,#6a4a1c 45%,#4f9a22 45% 72%,#f08a2a 72%)"></i>Bronze</button><button data-skin="clair"><i style="background:linear-gradient(135deg,#efedf4 55%,#2f8f12 55%)"></i>Clair</button></div><p class="small" style="margin:6px 0 0">Enregistré sur cet appareil.</p><div class="setlab">Taille du texte</div><div class="fsg" id="fsg"><button data-tsz="s" style="font-size:14px">A<span>Petit</span></button><button data-tsz="m" style="font-size:18px">A<span>Normal</span></button><button data-tsz="l" style="font-size:22px">A<span>Grand</span></button></div></div></details>
+<details class="setsec" data-sk="app" open><summary><b>Apparence</b><span class="ssum" id="ssum-app"></span></summary><div class="sbody"><div class="setlab">Thème</div><div class="thg" id="thg"><button data-skin="neon"><i style="background:linear-gradient(135deg,#0c0b12 45%,#86f04a 45% 72%,#f0862a 72%)"></i>Néon</button><button data-skin="arene"><i style="background:linear-gradient(135deg,#141133 45%,#6a3be0 45% 72%,#f0c24b 72%)"></i>Arène</button><button data-skin="bronze"><i style="background:linear-gradient(135deg,#6a4a1c 45%,#4f9a22 45% 72%,#f08a2a 72%)"></i>Bronze</button><button data-skin="clair"><i style="background:linear-gradient(135deg,#efedf4 55%,#2f8f12 55%)"></i>Clair</button></div><p class="small" style="margin:6px 0 0">Enregistré sur cet appareil.</p><div class="setlab">Taille du texte</div><div class="fsg" id="fsg"><button data-tsz="s" style="font-size:14px">A<span>Petit</span></button><button data-tsz="m" style="font-size:18px">A<span>Normal</span></button><button data-tsz="l" style="font-size:22px">A<span>Grand</span></button></div><div class="setlab">Filigrane du thème</div><div class="fsg wmg" id="wmg"><button data-wmo="1"><i class="dci"><u></u></i><span>Affiché</span></button><button data-wmo="0"><i class="dci"></i><span>Masqué</span></button></div><p class="small" id="wmnote" style="margin:6px 0 0">Le portrait de ton meilleur champion du thème, en fondu dans le coin. Il utilise ton pack de portraits.</p></div></details>
 <details class="setsec" data-sk="prof"><summary><b>Mon profil</b><span class="ssum" id="ssum-prof"></span></summary><div class="sbody"><p class="small" id="setacc" style="margin:0"></p><div class="setlab">Écran au démarrage</div><label class="setrow"><span>L’appli s’ouvre sur</span><select id="setstart"></select></label>
 <div class="setlab">Onglets affichés</div><p class="small" style="margin:0 0 4px">Décoche ce que tu n’utilises pas : l’onglet disparaît de l’appli. Les Réglages restent toujours là.</p><div id="sethv"></div></div></details>
 <details class="setsec" data-sk="ph"><summary><b>Portraits</b><span class="ssum" id="ssum-ph"></span></summary><div class="sbody"><p class="small" id="setph" style="margin:0 0 8px"></p>
@@ -8785,8 +8786,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.11.1'
+const APPV='3.12'
 const VLOG=[
+['3.12','28 déc. 2026','Thèmes de personnage et de classe : le portrait de ton meilleur champion du thème apparaît en fondu dans le coin de l’écran. Réglages › Apparence › Filigrane du thème pour l’afficher ou le masquer.'],
 ['3.11.1','28 déc. 2026','Fiches : dans « Bons choix contre lui », tes champions affichent leur rang et leur IP.'],
 ['3.11','28 déc. 2026','Mes champions réorganisé : Mon roster, Équipes, Priorités d’upgrade et un nouvel onglet Progression (courbe d’IP, évolution sur 7 et 30 jours, statistiques du roster).'],
 ['3.10','28 déc. 2026','5 nouveaux trophées : En progrès (IP gagnés depuis le début du suivi), Équipe de rêve (synergies uniques dans une même équipe), Styliste (thèmes débloqués), Étiqueteur (tags utilisés) et Oiseau de nuit.'],
@@ -9234,7 +9236,7 @@ $('#pack').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;
   f.text().then(t=>{if(t.includes('"roster-synergies"')){importRos(t);return}const ph=JSON.parse(t).photos;if(!ph||typeof ph!=='object')throw 0;let n=0;
     for(const[k,v]of Object.entries(ph))if(/^[a-z0-9-]+$/.test(k)&&typeof v==='string'&&v.startsWith('data:image/')){setPhoto(k,v);n++}
-    if(!col)$('#stats').textContent=`${n} portraits importés.`;draw();sheet()})
+    if(!col)$('#stats').textContent=`${n} portraits importés.`;draw();sheet();setTimeout(wmApply,800)})
   .catch(()=>{$('#stats').textContent='Ce fichier n’est pas un pack de portraits valide.'});
   e.target.value='';
 });
@@ -9299,7 +9301,7 @@ let prio=normPrio(store.get('prio',[]));
 let ros=fillPi(cleanRos(store.get('ros',null)||seedRos())),rosOnly=true;
 applyUpd();
 let curTeam=Math.min(NT-1,store.get('curTeam',0)|0),favs=new Set(store.get('favs',[])),recent=store.get('recent',[]),view='map',listCls='',MC=new Set((store.get('mapClsS',[])||[]).filter(c=>QEN.includes(c))),listSort=store.get('listSort','nom');
-function savePrefs(){if(FB.viewing)return;const at=Date.now();try{trophyCheck()}catch(e){}try{thCheck()}catch(e){}try{histSnap()}catch(e){}store.set('prefsAt',at);store.set('teams',teams);store.set('curTeam',curTeam);store.set('favs',[...favs]);store.set('recent',recent);store.set('ros',ros);store.set('rosOnly',rosOnly);store.set('prio',prio);
+function savePrefs(){if(FB.viewing)return;const at=Date.now();try{trophyCheck()}catch(e){}try{thCheck()}catch(e){}try{wmApply()}catch(e){}try{histSnap()}catch(e){}store.set('prefsAt',at);store.set('teams',teams);store.set('curTeam',curTeam);store.set('favs',[...favs]);store.set('recent',recent);store.set('ros',ros);store.set('rosOnly',rosOnly);store.set('prio',prio);
   clearTimeout(prefT);prefT=setTimeout(pushPrefs,600)}
 /* ce qui part dans le compte : toujours MES données, jamais celles d'un joueur regardé */
 function prefPayload(){const m=FB.viewing?FB.mine:null;if(FB.viewing&&!m)return null;const x=m||{ros,teams,prio,favs,curTeam};
@@ -9481,7 +9483,17 @@ function renderThg(){const el=$('#thg');if(!el)return;const cur=store.get('skin'
   el.outerHTML=`<div id="thg">${open.map(([f,L])=>`<div class="thf">${f}</div><div class="thds">${L.map(x=>dot(...x)).join('')}</div>`).join('')}
   ${lock.length?`<details class="thlk"><summary>🔒 À débloquer <span class="small">${lock.length} sur ${nT}</span></summary><p class="small" style="margin:6px 0">Touche un thème pour voir comment le débloquer.</p><div class="thds">${lock.map(x=>dot(...x)).join('')}</div></details>`:''}<p class="small" id="thmsg" style="margin:6px 0 0"></p></div>`}
 setTimeout(()=>{try{renderThg();thCheck(true)}catch(e){}},0);
-function setSkin(k){if(!thValid(k)||!thOpen(k))k='neon';if(k==='neon')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=k;store.set('skin',k);document.querySelectorAll('#thg [data-skin]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===k))}
+let wmOn=store.get('wmOn',true);
+function wmPick(k){const t=THX[k];if(!t)return null;const r=FB.viewing&&FB.mine?FB.mine.ros:ros;
+  const ok=id=>{if(t[1]==='Classes')return classOf(id)===t[8];const n=N.get(id);if(!n)return false;return (Array.isArray(t[7])?t[7]:[t[7]]).some(re=>re.test(n.en||'')||re.test(n.name||''))};
+  const own=Object.entries(r).filter(([id])=>ok(id)&&photo(id)).sort((a,b)=>(b[1][2]||0)-(a[1][2]||0)||(b[1][0]-a[1][0]));
+  if(own.length)return photo(own[0][0]);if(typeof THPREVIEW!=='undefined'){for(const id of N.keys())if(ok(id)&&photo(id))return photo(id)}return null}
+function wmApply(){let el=document.getElementById('wm');if(!el){el=document.createElement('div');el.id='wm';el.setAttribute('aria-hidden','true');document.body.prepend(el)}
+  const k=document.documentElement.dataset.skin,u=wmOn&&k?wmPick(k):null;if(u){el.style.backgroundImage=`url("${u}")`;el.hidden=false}else{el.hidden=true;el.style.backgroundImage=''}
+  const g=$('#wmg');if(g){g.querySelectorAll('[data-wmo]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.wmo==='1')===wmOn));const pu=k&&wmPick(k),uu=g.querySelector('u');if(uu)uu.style.backgroundImage=pu?`url("${pu}")`:''}}
+document.addEventListener('click',e=>{const b=e.target.closest('#wmg [data-wmo]');if(!b)return;wmOn=b.dataset.wmo==='1';store.set('wmOn',wmOn);wmApply();try{sumSet()}catch(x){}});
+setTimeout(wmApply,1200);setTimeout(wmApply,4000);
+function setSkin(k){if(!thValid(k)||!thOpen(k))k='neon';if(k==='neon')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=k;store.set('skin',k);document.querySelectorAll('#thg [data-skin]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===k));try{wmApply()}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('#thg [data-skin]');if(!b)return;if(b.classList.contains('lk')){const m=$('#thmsg');if(m)m.closest('#thg').querySelector('.thlk')&&(m.closest('#thg').querySelector('.thlk').after(m));if(m)m.textContent='🔒 '+THX[b.dataset.skin][0]+' : '+thCond(b.dataset.skin);return}setSkin(b.dataset.skin)});
 setTimeout(()=>setSkin(store.get('skin','neon')),0);
 
