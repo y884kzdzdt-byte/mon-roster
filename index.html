@@ -118,7 +118,7 @@ html[data-tsz=l] .band:not(#vmap),html[data-tsz=l] #fs,html[data-tsz=l] #tgpk,ht
 <body>
 
 <style>
-.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;padding-bottom:10px}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;padding-bottom:10px}header.band.top{padding-top:calc(clamp(14px,3vw,28px) + 14px)}
 .top h1{font-size:clamp(30px,6vw,46px);font-weight:800;flex:1 1 100%;text-align:center}
 .top h1 span{color:var(--gamma)}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 320px}
@@ -8772,8 +8772,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.5'
+const APPV='3.5.1'
 const VLOG=[
+['3.5.1','28 déc. 2026','Bandeau du titre descendu un peu, pour ne plus passer sous le haut de l’écran.'],
 ['3.5','28 déc. 2026','Réglages allégés : des rubriques qui se replient (Apparence, Mon profil, Portraits, Sauvegarde, Équipes, Carte, Aide). Nouveau : taille du texte (petit, normal, grand), écran au démarrage, et onglets affichés à cocher dans Mon profil.'],
 ['3.4','28 déc. 2026','Le glossaire a deux sous-onglets : Index (Buffs, Débuffs, Mécaniques, à cocher ensemble ; rien coché = tout) et Tags, pour explorer les tags et les combiner (Méchant + Volant…).'],
 ['3.3.1','28 déc. 2026','Les listes de résultats des recherches se referment quand tu choisis un tag, quand tu fermes le clavier ou quand tu touches ailleurs.'],
