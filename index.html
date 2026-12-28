@@ -64,7 +64,7 @@ ol.rot ul{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
 .fstags{display:flex;flex-wrap:wrap;gap:6px}.fstags span{font-size:12px;padding:3px 8px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff22}
 .qbox{margin:4px 0 10px;padding:10px 12px;border:1px solid var(--cc);border-radius:12px;background:#00000066}.qbox>b{display:block;color:var(--cc);margin-bottom:6px}.qsug .hchip{margin:4px 4px 0 0}
 .qpage{padding:12px;border:1px solid var(--cc);border-radius:14px;background:#00000055}.qnode{margin:0 0 10px}.qnode b{display:block}.qnode p{margin:2px 0 0;font-size:14px;line-height:1.4;color:#ddd}.qsug b{display:block;margin-bottom:4px}
-.fsbio{margin:4px 0 6px;line-height:1.55;font-size:16px}.efx .chips{gap:8px}.efb{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:2px solid var(--h);background:color-mix(in srgb,var(--h) 12%,transparent);color:var(--ink);font-size:calc(13px + var(--sz,0px))}.efb[aria-pressed=true]{background:var(--h);color:#000;font-weight:700}.efb i{font-style:normal;opacity:.8;font-size:12px}
+.fsbio{font-style:italic;margin:4px 0 6px;line-height:1.55;font-size:16px}.efx .chips{gap:8px}.efb{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:2px solid var(--h);background:color-mix(in srgb,var(--h) 12%,transparent);color:var(--ink);font-size:calc(13px + var(--sz,0px))}.efb[aria-pressed=true]{background:var(--h);color:#000;font-weight:700}.efb i{font-style:normal;opacity:.8;font-size:12px}
 .efx .efcls .efb{border-color:var(--h)!important;color:var(--h)!important;background:color-mix(in srgb,var(--h) 14%,#000)!important;font-weight:700}.efx .efcls .efb[aria-pressed=true]{background:var(--h)!important;color:#000!important;box-shadow:0 0 10px var(--h)}.efsep{border:0;height:2px;margin:14px 0;background:linear-gradient(90deg,transparent,#6fd13a,transparent);opacity:.7}
 .glp{margin-top:10px;padding:10px;border-radius:10px;border:1px solid var(--gamma);background:#0008}.glph{display:flex;align-items:center;justify-content:space-between;gap:8px}.glph button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:16px}.gla button[aria-expanded=true]{background:var(--gamma);color:#000}html[data-skin=clair] .glp{background:#fff}
 .glh{margin:16px 0 6px;font-size:22px;color:var(--gamma)}.glo{padding:10px 12px;margin:0 0 8px;border:1px solid var(--line);border-radius:10px;background:#0006}.glo p{margin:6px 0 0;font-size:15px;line-height:1.45}.glt{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}.glt b{font-size:16px}.glk{margin-left:auto;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--k);border:1px solid var(--k);border-radius:999px;padding:1px 8px}.gla{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.gla button{font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--gamma);background:none;color:var(--gamma)}html[data-skin=clair] .glo{background:#fff}
@@ -8755,8 +8755,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='2.8.1'
+const APPV='2.8.2'
 const VLOG=[
+['2.8.2','28 déc. 2026','Fiches : la présentation « Qui est-ce ? » est en italique.'],
 ['2.8.1','28 déc. 2026','Classement : rosettes S à F. Avatar « meilleur champion » entouré de la couleur de sa classe.'],
 ['2.8','28 déc. 2026','Classement des champions (mcoc.app, montée en rang) : catégories S à F, note et rang dans les fiches, pastille dans la Liste et Mon roster, tri par note.'],
 ['2.7','28 déc. 2026','Avatar personnalisable (initiales, meilleur champion ou emoji) dans Réglages → Compte. Boutons de l’en-tête bien ronds.'],
