@@ -105,6 +105,11 @@ html.inmenu .ctl,html.inmenu nav.tabs{display:none!important}#mhead{display:flex
 html[data-tsz=s] .band:not(#vmap),html[data-tsz=s] #fs,html[data-tsz=s] #tgpk,html[data-tsz=s] #news{zoom:.9}
 html[data-tsz=l] .band:not(#vmap),html[data-tsz=l] #fs,html[data-tsz=l] #tgpk,html[data-tsz=l] #news{zoom:1.12}
 .thf{font-size:13px;font-weight:700;margin:10px 0 6px;color:var(--ink)}#thg>.thf:first-child{margin-top:0}#thg .thg{grid-template-columns:repeat(4,1fr)}#thg .thg button{position:relative;font-size:12px;line-height:1.15;text-align:center}#thg .thg button.lk{opacity:.5;filter:grayscale(.85)}#thg .lki{position:absolute;top:14px;left:50%;transform:translateX(-50%);font-size:16px;filter:none}
+.thds{display:grid;grid-template-columns:repeat(5,1fr);gap:8px 4px}.thd{background:none;border:0;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;padding:2px;font-size:11px;line-height:1.15;text-align:center}.thd i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;border:2px solid var(--line);box-shadow:inset 0 0 0 2px #0006}.thd[aria-pressed=true] i{border:3px solid var(--hi,#86f04a);box-shadow:0 0 12px color-mix(in srgb,var(--hi,#86f04a) 55%,transparent)}.thd[aria-pressed=true] span{font-weight:800}.thd.lk i{filter:grayscale(.9) brightness(.7)}.thd.lk span{opacity:.55}.thlk{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}.thlk>summary{cursor:pointer;font-weight:700;font-size:14px;padding:4px 0}
+#thun{position:fixed;inset:0;z-index:5700;background:#000c;display:grid;place-items:center;padding:16px}#thun[hidden]{display:none}.thub{position:relative;width:100%;max-width:340px;text-align:center;background:color-mix(in srgb,var(--tg) 35%,#0b0a10);border:2px solid var(--ta);border-radius:22px;padding:28px 18px 18px;overflow:hidden;box-shadow:0 0 40px color-mix(in srgb,var(--ta) 45%,transparent)}.thur{position:absolute;left:50%;top:76px;width:420px;height:420px;margin:-210px 0 0 -210px;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--ta) 35%,transparent) 0 8deg,transparent 8deg 22deg);border-radius:50%;opacity:0;pointer-events:none}.thus{position:relative;width:96px;height:96px;border-radius:50%;margin:0 auto 14px;border:3px solid var(--ta);transform:scale(.2);opacity:0}.thut{position:relative;margin:0;font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:13px;color:var(--ta)}.thun{position:relative;margin:4px 0 6px;font-size:26px;font-weight:900;font-style:italic;text-transform:uppercase;color:#fff;text-shadow:0 0 16px var(--ta)}.thub .nwf{position:relative}.thub .nwf .go{background:var(--ta);border-color:var(--ta);color:#000}.thub .nwf button{border-color:var(--ta)}
+#thun.on .thus{animation:thpop .7s cubic-bezier(.2,1.6,.4,1) .1s forwards}#thun.on .thur{animation:thrays 1.2s ease-out .2s forwards,thspin 14s linear .2s infinite}#thun.on .thub{animation:thin .35s ease-out}
+@keyframes thpop{to{transform:scale(1);opacity:1}}@keyframes thrays{to{opacity:1}}@keyframes thspin{to{transform:rotate(360deg)}}@keyframes thin{from{transform:scale(.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){#thun.on .thus,#thun.on .thur,#thun.on .thub{animation:none;opacity:1;transform:none}}
 .tgcat{margin:6px 0}.tgcat>summary{cursor:pointer;font-weight:800;font-style:italic;text-transform:uppercase;font-size:13px;letter-spacing:.04em;padding:6px 0}.tgcat .chips{margin-top:4px}
 .stats.prog{margin-bottom:12px}
 .efchk{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}#vimm,#vdeb{padding-top:4px}.efx>.efnote:first-child{margin-top:0}.eftool input[type=search]{min-width:0}
@@ -8773,8 +8778,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.6'
+const APPV='3.7'
 const VLOG=[
+['3.7','28 déc. 2026','18 nouveaux thèmes de personnage (Groot, La Chose, Captain America, Thor, Black Widow, Scarlet Witch, Tornade, Gambit, Rogue, Carnage, Moon Knight, Ultron, Dormammu, Hela, Apocalypse, Gamora, Star-Lord, Human Torch). Une animation salue chaque thème débloqué, et le titre brille aux couleurs du thème. Choix des thèmes allégé : pastilles rondes, thèmes à débloquer repliés. Arène et Bronze sont retirés.'],
 ['3.6','28 déc. 2026','24 nouveaux thèmes à débloquer, dans Réglages → Apparence. Classes (Cosmique, Techno, Mutant, Virtuose, Mystique, Science) : avec le trophée Maître de la classe en bronze. Personnages (Iron Man, Loki, Captain Marvel, Black Panther, Cyclope, Jean Grey, Thanos, Venom, Deadpool, Hulk, Doctor Strange, Spider-Man, Wolverine, Ghost Rider, Silver Surfer, Doctor Doom, 4 Fantastiques, Magneto) : avec le champion au rang 4 ou plus. Néon devient MCOC, avec des cases plus visibles.'],
 ['3.5.1','28 déc. 2026','Bandeau du titre descendu un peu, pour ne plus passer sous le haut de l’écran.'],
 ['3.5','28 déc. 2026','Réglages allégés : des rubriques qui se replient (Apparence, Mon profil, Portraits, Sauvegarde, Équipes, Carte, Aide). Nouveau : taille du texte (petit, normal, grand), écran au démarrage, et onglets affichés à cocher dans Mon profil.'],
@@ -9370,7 +9376,7 @@ const THX={
  loki:['Loki','Personnages','#0c2a17','#0e2417','#e0bc4e','#1f7a3a','#2f9a4a',/^Loki\b/],
  capmarvel:['Captain Marvel','Personnages','#0e1a45','#101a3e','#f4c430','#c8202f','#2a5ad0',/^Captain Marvel\b/],
  panther:['Black Panther','Personnages','#160f28','#170f2a','#b48cff','#5b2bbf','#7a4ae0',/^Black Panther\b/],
- cyclops:['Cyclope','Personnages','#0f1c48','#101b40','#ffd23f','#2a4ab0','#d4202a',/^Cyclops\b/],
+ cyclops:['Cyclope','Personnages','#0f1c48','#101b40','#ffd23f','#c8202a','#2a4ab0',/^Cyclops\b/],
  jean:['Jean Grey','Personnages','#401206','#2e1009','#ffb02e','#c8301a','#ff7a1a',/^(Phoenix|Jean Grey|Dark Phoenix)\b/],
  thanos:['Thanos','Personnages','#22133e','#1e1236','#e6b83c','#6a3bb0','#8a5ad0',/^Thanos\b/],
  venom:['Venom','Personnages','#101014','#16161b','#f2f2f2','#3a3a42','#6a6a78',/^Venom\b/],
@@ -9381,31 +9387,58 @@ const THX={
  wolverine:['Wolverine','Personnages','#1a2350','#181d3c','#ffd23f','#2a50b0','#d9a800',/^Wolverine\b/],
  ghost:['Ghost Rider','Personnages','#1c0d05','#1c1008','#ff8a1a','#b0300a','#ff6a00',/Ghost Rider\b/],
  surfer:['Silver Surfer','Personnages','#16253a','#172434','#cfe6ff','#3f6f9e','#4a86c0',/^Silver Surfer\b/],
- doom:['Doctor Doom','Personnages','#0f1f12','#122015','#8fd46a','#2f5a38','#6f7a80',/^Doctor Doom\b/],
+ doom:['Doctor Doom','Personnages','#0f1f12','#122015','#8fd46a','#6f7a86','#2f7a40',/^Doctor Doom\b/],
  ff4:['4 Fantastiques','Personnages','#0d1e55','#0f1a40','#eef4ff','#1e5bd6','#2a66e0',[/^Mister Fantastic\b/,/^(Invisible Woman|Femme Invisible)\b/,/^Human Torch\b/,/^(Thing|La Chose)\b/]],
+ groot:['Groot','Personnages','#2a1f10','#1f170d','#a8e04a','#e07a22','#4f9a22',/^(King )?Groot\b/],
+ thing:['La Chose','Personnages','#3a1a08','#26130a','#ffb060','#1e5bd6','#e8741a',/^(Thing|La Chose)\b/],
+ capam:['Captain America','Personnages','#0f1d4a','#101a3c','#f4f6ff','#c8202f','#d42030',/^Captain America\b/],
+ thor:['Thor','Personnages','#0d1430','#111a38','#d8e4f2','#b01c22','#c8202f',/^Thor\b/],
+ widow:['Black Widow','Personnages','#0d0607','#170a0c','#ff3040','#8a0f18','#d81f2e',/^Black Widow\b/],
+ scarlet:['Scarlet Witch','Personnages','#2a0614','#230a14','#ff5c9a','#b0103a','#e0285a',/^Scarlet Witch\b/],
+ storm:['Tornade','Personnages','#161a24','#1a1f2c','#f2f6ff','#4a6a9a','#5a7eb0',/^(Storm|Tornade)\b/],
+ gambit:['Gambit','Personnages','#24101e','#21101c','#ff5ac8','#6a3a1e','#c83a9a',/^Gambit\b/],
+ rogue:['Rogue','Personnages','#0f2214','#13221a','#ffd23f','#2a7a3a','#d9a800',/^Rogue\b/],
+ carnage:['Carnage','Personnages','#1a0405','#200809','#ff2a2a','#5a0a0a','#d81818',/^Carnage\b/],
+ moon:['Moon Knight','Personnages','#070d1c','#0f1628','#f4f6fa','#3a4a6a','#5a6e90',/^Moon Knight\b/],
+ ultron:['Ultron','Personnages','#15171c','#1b1d22','#ff3a3a','#6a7280','#c8202f',/^Ultron\b/],
+ dormammu:['Dormammu','Personnages','#1a0820','#1c0a22','#ff8a1a','#7a2ab0','#ff6a00',/^Dormammu\b/],
+ hela:['Hela','Personnages','#070f09','#0f1a12','#6fe08a','#1a3a22','#2f8a4a',/^Hela\b/],
+ apoc:['Apocalypse','Personnages','#121a2c','#161e30','#9fb4d8','#3a5a9a','#4a6ab0',/^Apocalypse\b/],
+ gamora:['Gamora','Personnages','#0e2416','#13241a','#ff5ab0','#2a8a4a','#c83a8a',/^Gamora\b/],
+ starlord:['Star-Lord','Personnages','#2a1008','#24120a','#f2c14e','#a8321a','#d4a017',/^Star-Lord\b/],
+ torch:['Human Torch','Personnages','#3a1406','#2a1208','#ffd23f','#ff6a00','#ff8a1a',/^Human Torch\b/],
  magneto:['Magneto','Personnages','#2a0f40','#220d2c','#ff4a5a','#7a2ab0','#c8202f',/^Magneto\b/]};
-const THG={'ff4':'#1e5bd6','ironman':'#7a1410','loki':'#14522a','capmarvel':'#1a2f7a','panther':'#3a1f6a','cyclops':'#1c3580','jean':'#8a2a10','thanos':'#4a2a80','venom':'#34343e','deadpool':'#7a1014','hulk':'#2a6a1a','strange':'#1f3a8a','spider':'#7a1418','wolverine':'#6a5208','ghost':'#6a2a06','surfer':'#3a5a80','doom':'#1f4a26','magneto':'#6a1030'};
-const THC=[['neon','MCOC','linear-gradient(135deg,#0c0b12 45%,#86f04a 45% 72%,#f0862a 72%)'],['arene','Arène','linear-gradient(135deg,#141133 45%,#6a3be0 45% 72%,#f0c24b 72%)'],['bronze','Bronze','linear-gradient(135deg,#6a4a1c 45%,#4f9a22 45% 72%,#f08a2a 72%)'],['clair','Clair','linear-gradient(135deg,#efedf4 45%,#3f9a1f 45%)']];
+const THG={'groot':'#6a4a1c','thing':'#c8641a','capam':'#1e3f9a','thor':'#1a2a5a','widow':'#3a0a0e','scarlet':'#8a1036','storm':'#4a5266','gambit':'#7a1a5a','rogue':'#1f5a2a','carnage':'#a01010','moon':'#1a2a4a','ultron':'#4a4e58','dormammu':'#5a1a6a','hela':'#1f4a2a','apoc':'#2a4a8a','gamora':'#1f6a3a','starlord':'#8a2a14','torch':'#d8781a','ff4':'#1e5bd6','ironman':'#7a1410','loki':'#14522a','capmarvel':'#1a2f7a','panther':'#3a1f6a','cyclops':'#1c3580','jean':'#8a2a10','thanos':'#4a2a80','venom':'#34343e','deadpool':'#7a1014','hulk':'#2a6a1a','strange':'#1f3a8a','spider':'#7a1418','wolverine':'#6a5208','ghost':'#6a2a06','surfer':'#3a5a80','doom':'#1f4a26','magneto':'#6a1030'};
+const THC=[['neon','MCOC','linear-gradient(135deg,#0c0b12 45%,#86f04a 45% 72%,#f0862a 72%)'],['clair','Clair','linear-gradient(135deg,#efedf4 45%,#3f9a1f 45%)']];
 (()=>{let c='';for(const[k,[n,f,bg,pa,a,b,bt]]of Object.entries(THX)){
   c+=`html[data-skin=${k}]{--bg:${bg};--panel:${pa};--ink:#fff;--mute:color-mix(in srgb,#fff 60%,${a});--line:color-mix(in srgb,${a} 26%,${pa});--gamma:${a};--gold:${a};--map:color-mix(in srgb,${bg} 70%,#000);--box:${pa};--bd:color-mix(in srgb,${a} 38%,${pa});--act1:${b};--act2:color-mix(in srgb,${b} 65%,#000);--actb:${a};--actc:#fff;--hi:${a};--btn1:${bt};--btn2:color-mix(in srgb,${bt} 65%,#000);--btnb:color-mix(in srgb,${bt} 45%,#fff)}
 html[data-skin=${k}] body{background:${bg};background-image:${THG[k]?`linear-gradient(165deg,${THG[k]} 0%,${bg} 55%,color-mix(in srgb,${bg} 60%,#000) 100%)`:`radial-gradient(ellipse 120% 60% at 50% -10%,${b}66,transparent 60%),radial-gradient(ellipse 90% 50% at 50% 110%,${a}22,transparent 60%)`};background-size:100% 100%;background-attachment:fixed}\n`}
+  c+=`html[data-skin]:not([data-skin=clair]) .top h1{text-shadow:0 0 18px color-mix(in srgb,var(--hi) 35%,transparent)}html[data-skin]:not([data-skin=clair]) .top h1 span{text-shadow:0 0 12px var(--hi),0 0 28px color-mix(in srgb,var(--hi) 60%,transparent)}`;
   const st=document.createElement('style');st.textContent=c;document.head.appendChild(st)})();
 const thSw=k=>{const t=THX[k];return t?`linear-gradient(135deg,${THG[k]||t[2]} 40%,${t[5]} 40% 70%,${t[4]} 70%)`:(THC.find(x=>x[0]===k)||[])[2]};
 function thCond(k){const t=THX[k];if(!t)return '';return t[1]==='Classes'?`Débloqué avec le trophée Maître ${t[8]} (bronze : 10 champions ${t[8]} R4 ou plus).`:(Array.isArray(t[7])?`Débloqué avec les quatre membres au rang 4 ou plus (Mister Fantastic, Femme Invisible, Human Torch et La Chose, une version de chacun).`:`Débloqué avec ${t[0]} (ou une de ses versions) au rang 4 ou plus.`)}
 function thMeets(k){const t=THX[k];if(!t)return true;const r=FB.viewing&&FB.mine?FB.mine.ros:ros;
   if(t[1]==='Classes')return Object.entries(r).filter(([id,v])=>v[0]>=4&&classOf(id)===t[8]).length>=10;
   const hit=re=>Object.entries(r).some(([id,v])=>{const n=N.get(id);return v[0]>=4&&n&&(re.test(n.en||'')||re.test(n.name||''))});return Array.isArray(t[7])?t[7].every(hit):hit(t[7])}
-const thOpen=k=>!THX[k]||STATS.f.includes('th:'+k)||(typeof THPREVIEW!=='undefined');
-function thCheck(quiet){if(FB.viewing)return;const nw=[];for(const k in THX)if(!STATS.f.includes('th:'+k)&&thMeets(k)){STATS.f.push('th:'+k);nw.push(THX[k][0])}
-  if(nw.length){store.set('stats',STATS);if(!quiet)gNote(nw.length===1?`Nouveau thème débloqué : ${nw[0]} !`:`Nouveaux thèmes débloqués : ${nw.join(', ')} !`);try{renderThg()}catch(e){}}}
+const thValid=k=>THC.some(x=>x[0]===k)||!!THX[k];const thOpen=k=>(!THX[k]&&thValid(k))||STATS.f.includes('th:'+k)||(typeof THPREVIEW!=='undefined');
+function thCheck(quiet){if(FB.viewing)return;const nw=[],nwk=[];for(const k in THX)if(!STATS.f.includes('th:'+k)&&thMeets(k)){STATS.f.push('th:'+k);nw.push(THX[k][0]);nwk.push(k)}
+  if(nw.length){store.set('stats',STATS);if(!quiet)thUnlockShow(nwk);try{renderThg()}catch(e){}}}
+
+function thUnlockShow(L){const k=L[0],t=THX[k];if(!t)return;let m=$('#thun');if(!m){m=document.createElement('div');m.id='thun';document.body.appendChild(m)}
+  m.style.setProperty('--ta',t[4]);m.style.setProperty('--tb',t[5]);m.style.setProperty('--tg',THG[k]||t[2]);
+  m.innerHTML=`<div class="thub" role="dialog" aria-modal="true" aria-label="Nouveau thème débloqué"><div class="thur"></div><div class="thus" style="background:${thSw(k)}"></div><p class="thut">Nouveau thème débloqué !</p><p class="thun">${esc(t[0])}</p>${L.length>1?`<p class="small">et ${L.length-1} autre${L.length>2?'s':''} : ${esc(L.slice(1).map(x=>THX[x][0]).join(', '))}</p>`:''}<div class="nwf" style="justify-content:center"><button data-thul>Plus tard</button><button class="go" data-thuy="${k}">L’essayer</button></div></div>`;
+  m.hidden=false;m.classList.remove('on');void m.offsetWidth;m.classList.add('on')}
+document.addEventListener('click',e=>{const y=e.target.closest('[data-thuy]');if(y){setSkin(y.dataset.thuy);try{sumSet();renderThg()}catch(x){}$('#thun').hidden=true;return}if(e.target.closest('[data-thul]')||e.target.id==='thun')$('#thun').hidden=true});
 function renderThg(){const el=$('#thg');if(!el)return;const cur=store.get('skin','neon');
-  const tile=(k,n,sw)=>{const o=thOpen(k);return `<button data-skin="${k}" aria-pressed="${k===cur}"${o?'':' class="lk" aria-disabled="true"'} title="${esc(o?n:thCond(k))}"><i style="background:${sw}"></i>${o?'':'<b class="lki">🔒</b>'}${esc(n)}</button>`};
-  const fam=(t,L)=>`<div class="thf">${t}${L.length&&t!=='Classiques'?` <span class="small">${L.filter(([k])=>thOpen(k)).length} / ${L.length}</span>`:''}</div><div class="thg">${L.map(([k,n,sw])=>tile(k,n,sw)).join('')}</div>`;
-  const E=f=>Object.entries(THX).filter(([,t])=>t[1]===f).map(([k,t])=>[k,t[0],thSw(k)]);
-  el.outerHTML=`<div id="thg">${fam('Classiques',THC)}${fam('Classes',E('Classes'))}${fam('Personnages',E('Personnages'))}<p class="small" id="thmsg" style="margin:6px 0 0"></p></div>`}
+  const dot=(k,n,sw)=>{const o=thOpen(k);return `<button class="thd${o?'':' lk'}" data-skin="${k}" aria-pressed="${k===cur}"${o?'':' aria-disabled="true"'} title="${esc(o?n:thCond(k))}"><i style="background:${sw}">${o?'':'🔒'}</i><span>${esc(n)}</span></button>`};
+  const E=f=>Object.entries(THX).filter(([,t])=>t[1]===f).map(([k,t])=>[k,t[0],thSw(k)]).sort((a,b)=>a[1].localeCompare(b[1],'fr'));
+  const fams=[['Classiques',THC],['Classes',E('Classes')],['Personnages',E('Personnages')]];
+  const open=fams.map(([f,L])=>[f,L.filter(([k])=>thOpen(k))]).filter(([,L])=>L.length),lock=fams.flatMap(([,L])=>L.filter(([k])=>!thOpen(k))),nT=fams.reduce((a,[,L])=>a+L.length,0);
+  el.outerHTML=`<div id="thg">${open.map(([f,L])=>`<div class="thf">${f}</div><div class="thds">${L.map(x=>dot(...x)).join('')}</div>`).join('')}
+  ${lock.length?`<details class="thlk"><summary>🔒 À débloquer <span class="small">${lock.length} sur ${nT}</span></summary><p class="small" style="margin:6px 0">Touche un thème pour voir comment le débloquer.</p><div class="thds">${lock.map(x=>dot(...x)).join('')}</div></details>`:''}<p class="small" id="thmsg" style="margin:6px 0 0"></p></div>`}
 setTimeout(()=>{try{renderThg();thCheck(true)}catch(e){}},0);
-function setSkin(k){if(!thOpen(k))k='neon';if(k==='neon')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=k;store.set('skin',k);document.querySelectorAll('#thg [data-skin]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===k))}
-document.addEventListener('click',e=>{const b=e.target.closest('#thg [data-skin]');if(!b)return;if(b.classList.contains('lk')){const m=$('#thmsg');if(m)m.textContent='🔒 '+THX[b.dataset.skin][0]+' : '+thCond(b.dataset.skin);return}setSkin(b.dataset.skin)});
+function setSkin(k){if(!thValid(k)||!thOpen(k))k='neon';if(k==='neon')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=k;store.set('skin',k);document.querySelectorAll('#thg [data-skin]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===k))}
+document.addEventListener('click',e=>{const b=e.target.closest('#thg [data-skin]');if(!b)return;if(b.classList.contains('lk')){const m=$('#thmsg');if(m)m.closest('#thg').querySelector('.thlk')&&(m.closest('#thg').querySelector('.thlk').after(m));if(m)m.textContent='🔒 '+THX[b.dataset.skin][0]+' : '+thCond(b.dataset.skin);return}setSkin(b.dataset.skin)});
 setTimeout(()=>setSkin(store.get('skin','neon')),0);
 
 /* ---- mode paysage : carte plein écran + panneau latéral ---- */
@@ -9634,7 +9667,7 @@ document.addEventListener('change',e=>{const t=e.target;
 document.addEventListener('click',e=>{if(e.target.closest('#thg [data-skin]'))setTimeout(()=>{try{sumSet()}catch(x){}},50)});
 document.addEventListener('click',e=>{const b=e.target.closest('#fsg [data-tsz]');if(b){fsz=b.dataset.tsz;store.set('fsz',fsz);document.documentElement.dataset.tsz=fsz;setPerso();sumSet();if(view==='map'&&typeof draw==='function')draw()}});
 function sumSet(){const S=(k,t)=>{const e=$('#ssum-'+k);if(e)e.textContent=t};
-  const sk=document.documentElement.dataset.skin||'neon';S('app',`${({neon:'MCOC',arene:'Arène',bronze:'Bronze',clair:'Clair'})[sk]||(THX[sk]||[sk])[0]} · texte ${({s:'petit',m:'normal',l:'grand'})[fsz]}`);
+  const sk=document.documentElement.dataset.skin||'neon';S('app',`${({neon:'MCOC',clair:'Clair'})[sk]||(THX[sk]||[sk])[0]} · texte ${({s:'petit',m:'normal',l:'grand'})[fsz]}`);
   S('prof',FB.on&&FB.uid?FB.name:'');const np=[...PH.keys()].filter(id=>N.has(id)&&photo(id)).length;S('ph',`${np} / ${nodes.length}`);
   S('eq',({pi:'Tri par IP',rank:'Tri par rang',name:'Tri par nom'})[tSort]||'');S('ca',hideLinks?'Liens masqués':'');S('aide','Version '+APPV)}
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('#vset details.setsec')){const o=store.get('setOpen',['app']);const k=d.dataset.sk;store.set('setOpen',d.open?[...new Set([...o,k])]:o.filter(x=>x!==k))}},true);

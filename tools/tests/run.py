@@ -141,7 +141,7 @@ def _(b):
 
 @test('Thèmes : portraits et avatar bien cadrés')
 def _(b):
-    for sk in ['neon', 'arene', 'bronze', 'clair']:
+    for sk in ['neon', 'clair', 'cosmique', 'capam']:
         pg = page(b, online=False, skin=sk)
         sz = pg.evaluate("[getComputedStyle(document.getElementById('pbtn')).backgroundSize,...[...document.querySelectorAll('.mini')].slice(0,3).map(e=>getComputedStyle(e).backgroundSize)]")
         ok(all(x == 'cover' for x in sz), f'{sk} : {sz}')
