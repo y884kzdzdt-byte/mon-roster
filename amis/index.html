@@ -112,6 +112,8 @@ html[data-tsz=l] .band:not(#vmap),html[data-tsz=l] #fs,html[data-tsz=l] #tgpk,ht
 @media (prefers-reduced-motion:reduce){#thun.on .thus,#thun.on .thur,#thun.on .thub{animation:none;opacity:1;transform:none}}
 #lnew{display:grid;gap:inherit;width:100%}#lnew[hidden]{display:none}#lnew input,#lnew button{width:100%}#lnew .lnk{width:auto;justify-self:center}
 #pmenu{position:fixed;inset:0;z-index:5500;background:#000a;display:grid;place-items:center;padding:16px}#pmenu[hidden]{display:none}#pmenu .nwb{max-width:360px}#pmenu .nwf button{width:100%}
+.sbar .stop{position:absolute;left:50%;transform:translateX(-50%);top:14px;min-height:34px!important;padding:0 14px;border-radius:17px!important;border:1px solid var(--gamma)!important;color:var(--gamma)!important;font-size:14px!important}.sbar .stop[hidden]{display:none}
+#fstop{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1001;width:52px;height:52px;border-radius:50%;border:2px solid var(--gamma);background:var(--panel,#111);color:var(--gamma);font-size:24px;font-weight:800;box-shadow:0 6px 20px #000a}#fstop[hidden]{display:none}
 .tgcat{margin:6px 0}.tgcat>summary{cursor:pointer;font-weight:800;font-style:italic;text-transform:uppercase;font-size:13px;letter-spacing:.04em;padding:6px 0}.tgcat .chips{margin-top:4px}
 .stats.prog{margin-bottom:12px}
 .efchk{display:flex;flex-direction:column;gap:6px;flex:0 0 auto}#vimm,#vdeb{padding-top:4px}.efx>.efnote:first-child{margin-top:0}.eftool input[type=search]{min-width:0}
@@ -8780,8 +8782,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.8.1'
+const APPV='3.9'
 const VLOG=[
+['3.9','28 déc. 2026','Fiches des champions : un bouton « ↑ Haut » apparaît au centre quand tu descends, pour remonter d’un toucher.'],
 ['3.8.1','28 déc. 2026','Version amis : le rond en haut à gauche ouvre « Mon compte » pour personnaliser son avatar ou se déconnecter.'],
 ['3.8','28 déc. 2026','Une version de l’appli pour les amis : chacun y crée son compte avec la phrase secrète et n’y voit que son propre roster. Rien ne change dans la version famille.'],
 ['3.7','28 déc. 2026','18 nouveaux thèmes de personnage (Groot, La Chose, Captain America, Thor, Black Widow, Scarlet Witch, Tornade, Gambit, Rogue, Carnage, Moon Knight, Ultron, Dormammu, Hela, Apocalypse, Gamora, Star-Lord, Human Torch). Une animation salue chaque thème débloqué, et le titre brille aux couleurs du thème. Choix des thèmes allégé : pastilles rondes, thèmes à débloquer repliés. Arène et Bronze sont retirés.'],
@@ -9187,10 +9190,17 @@ function questHtml(){let own={};try{own=ros||{}}catch(e){}
 function openQuests(){openFs(null);const el=document.getElementById('fs');el.innerHTML=`<div class="fsin">${questHtml()}</div>`}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tago]');if(b){e.stopPropagation();tagGo(b.dataset.tago)}},true);
+
+/* remonter en haut d'une fiche */
+document.addEventListener('scroll',e=>{const t=e.target;if(!(t instanceof Element))return;
+  if(t.id==='sheet'){const b=t.querySelector('[data-stop]');if(b)b.hidden=t.scrollTop<160}
+  if(t.id==='fs'){let b=$('#fstop');if(!b){b=document.createElement('button');b.id='fstop';b.type='button';b.setAttribute('aria-label','Remonter en haut de la fiche');b.textContent='↑';document.body.appendChild(b)}b.hidden=t.scrollTop<300}},true);
+document.addEventListener('click',e=>{if(e.target.closest('[data-stop]')){const sh=$('#sheet');if(sh)sh.scrollTo({top:0,behavior:'smooth'});return}
+  if(e.target.closest('#fstop')){const f=$('#fs');if(f)f.scrollTo({top:0,behavior:'smooth'});return}});
 function openFs(id){try{statAdd('fs',id)}catch(e){}let el=document.getElementById('fs');if(!el){el=document.createElement('div');el.id='fs';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el);
   el.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.fss'))FSOPEN[d.dataset.k]=d.open?1:0},true);el.addEventListener('click',e=>{if(e.target.closest('[data-fsclose]')){closeFs();return}const g=e.target.closest('[data-fsgo]');if(g)openFs(g.dataset.fsgo)})}
   fsId=id;el.innerHTML=id?`<div class="fsin">${fsHtml(id)}</div>`:'';el.classList.add('open');el.scrollTop=0;document.documentElement.style.overflow='hidden'}
-function closeFs(){const el=document.getElementById('fs');if(el)el.classList.remove('open');document.documentElement.style.overflow='';if(!fsNoSel&&fsId&&N.has(fsId)&&fsId!==sel)select(fsId,true);fsId=null;fsNoSel=false}
+function closeFs(){{const b=document.getElementById('fstop');if(b)b.hidden=true}const el=document.getElementById('fs');if(el)el.classList.remove('open');document.documentElement.style.overflow='';if(!fsNoSel&&fsId&&N.has(fsId)&&fsId!==sel)select(fsId,true);fsId=null;fsNoSel=false}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fs]');if(b)openFs(b.dataset.fs)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&fsId)closeFs()});
 
@@ -10100,7 +10110,7 @@ function sheet(){sheetBase();const el=$('#sheet');
   const open=!!sel;el.classList.toggle('open',open);document.body.classList.toggle('sheetopen',open&&innerWidth<=760);
   if(!sel)return;
   const id=sel,t=teams[curTeam],inT=t.m.includes(id);
-  el.insertAdjacentHTML('afterbegin',`<div class="sbar"><span class="grip"></span><button data-big aria-label="Agrandir la fiche">${el.classList.contains('big')?'⌄ Réduire':'⌃ Agrandir'}</button><button data-close aria-label="Fermer la fiche">Fermer ✕</button></div>`);
+  el.insertAdjacentHTML('afterbegin',`<div class="sbar"><span class="grip"></span><button data-big aria-label="Agrandir la fiche">${el.classList.contains('big')?'⌄ Réduire':'⌃ Agrandir'}</button><button data-stop class="stop" aria-label="Remonter en haut de la fiche" hidden>↑ Haut</button><button data-close aria-label="Fermer la fiche">Fermer ✕</button></div>`);
   const who=el.querySelector('.who > div:last-child');
   if(who)who.insertAdjacentHTML('beforeend',`<div class="acts"><button data-fav="${id}" class="${favs.has(id)?'on':''}" aria-pressed="${favs.has(id)}">${favs.has(id)?'★ Favori':'☆ Ajouter aux favoris'}</button>`
     +prioBtns(id)
