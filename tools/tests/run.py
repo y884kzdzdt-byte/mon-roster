@@ -176,7 +176,7 @@ def _(b):
 def _(b):
     pg = page(b, online=False)
     pg.click('.tophd [data-grp="set"]'); pg.wait_for_timeout(300)
-    pg.evaluate("document.querySelectorAll('#vset details.setsec').forEach(d=>d.open=true)")
+    pg.evaluate("document.querySelectorAll('#vset details.setsec,#vset details.setfold').forEach(d=>d.open=true)")
     pg.click('[data-tsz="l"]'); pg.wait_for_timeout(200)
     ok(not pg.evaluate("(document.getElementById('fs')||{classList:{contains:()=>false}}).classList.contains('open')"), 'une fiche s’ouvre toute seule')
     pg.uncheck('[data-hv="map"]'); pg.uncheck('[data-hv="tro"]'); pg.select_option('#setstart', 'teams'); pg.wait_for_timeout(200)
