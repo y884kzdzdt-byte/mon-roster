@@ -127,6 +127,7 @@ html[data-tsz=l] .band:not(#vmap),html[data-tsz=l] #fs,html[data-tsz=l] #tgpk,ht
 #pmenu{position:fixed;inset:0;z-index:5500;background:#000a;display:grid;place-items:center;padding:16px}#pmenu[hidden]{display:none}#pmenu .nwb{max-width:360px}#pmenu .nwf button{width:100%}
 .sbar .stop{position:absolute;left:50%;transform:translateX(-50%);top:14px;min-height:34px!important;padding:0 14px;border-radius:17px!important;border:1px solid var(--gamma)!important;color:var(--gamma)!important;font-size:14px!important}.sbar .stop[hidden]{display:none}
 #fstop{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1001;width:52px;height:52px;border-radius:50%;border:2px solid var(--gamma);background:var(--panel,#111);color:var(--gamma);font-size:24px;font-weight:800;box-shadow:0 6px 20px #000a}#fstop[hidden]{display:none}
+html.ro #vros .rtools,html.ro #vteams .srow,html.ro #vteams [data-tnew],html.ro #vteams [data-tadd],html.ro #vteams .slot .x,html.ro #vteams [data-buse],html.ro #vprio .srow,html.ro #vprio [data-pdel],html.ro #vros .star,html.ro #vprio .tgp{display:none!important}html.ro #vteams #tname{pointer-events:none}
 #zfs{display:grid;place-items:center}html.mapfs #vmap .mapbox{position:fixed;inset:0;z-index:24;margin:0;border-radius:0;border:0}html.mapfs #vmap .wrap{height:100vh;height:100dvh;display:flex;margin-right:calc(env(safe-area-inset-right) + 62px)}html.mapfs #map{margin:auto;flex:none}html.mapfs body{overflow:hidden}html.mapfs #vmap .zoom{top:calc(env(safe-area-inset-top) + 10px);right:calc(env(safe-area-inset-right) + 10px)}html.mapfs #totop,html.mapfs #vmap .sidet{display:none!important}
 .nwp{margin:6px 0 0;line-height:1.4}.nwp+.nwp{padding-top:6px;border-top:1px solid color-mix(in srgb,var(--ink,#fff) 10%,transparent)}.nwp b{color:var(--gamma)}
 .ucb{margin:0 0 8px;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--bd,var(--line));background:none;color:var(--ink);font:600 13px inherit;font-family:inherit;white-space:nowrap}.ucx{width:20px;height:20px;border-radius:5px;border:2px solid var(--gamma);display:grid;place-items:center;color:var(--bg,#111);font-size:13px;font-weight:900;line-height:1}.ucb[aria-checked=true] .ucx{background:var(--gamma)}
@@ -8816,8 +8817,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.22'
+const APPV='3.22.1'
 const VLOG=[
+['3.22.1','29 déc. 2026','Joueurs : quand tu regardes le roster d’un autre joueur, tout est en lecture seule. Impossible d’ajouter ou retirer un champion, de changer un rang, une équipe, une priorité ou un favori.'],
 ['3.22','29 déc. 2026','Carte : bouton plein écran sous ◎. La carte prend tout l’écran et la bulle s’étire en rectangle : portraits plus gros, moins de dézoom. Avec « Grouper », les classes se rangent en 6 cases rectangulaires. Le même bouton la remet en place. Boutons : colonne à part en plein écran, aucun portrait dessous. Portraits : écart minimum garanti en plein écran. Réglages : explication du décor en deux lignes.'],
 ['3.21.1','29 déc. 2026','Mon roster : la classe n’est plus écrite sous chaque champion, la couleur du contour suffit. Explorer › Liste : plusieurs classes à la fois, combinables avec Favoris. Quoi de neuf : un paragraphe par sujet.'],
 ['3.21','29 déc. 2026','Progression : bouton 7 / 30 jours à côté du titre. Mon roster : recherche dans ton roster, plusieurs rangs et plusieurs classes à la fois, bouton Tags à côté des recherches. Carte : les types de liens passent au-dessus, en ligne qui défile. Recherche : la touche Rechercher garde les résultats, une croix efface. Équipes : bouton ＋ pour créer une équipe, « Pour le plaisir » devient « Équipes libres ». Meilleures équipes : case « Un seul champion par classe », et elles respectent les tags choisis, comme les Recommandations et Tous les champions. Tags : les 6 classes deviennent des tags. Tri : par classe et par classement (S, A, B…).'],
@@ -9301,6 +9303,12 @@ svg.addEventListener('click',e=>{const g=e.target.closest('.n');if(g)select(g.da
 svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.n');if(g){e.preventDefault();select(g.dataset.id)}});
 $('#legend').addEventListener('click',e=>{const t=e.target.closest('[data-mt]');if(t){const k=t.dataset.mt;MTH.has(k)?MTH.delete(k):MTH.add(k);store.set('hiddenMt',[...MTH]);legend();draw();return}const b=e.target.closest('[data-cat]');if(!b)return;const c=b.dataset.cat;hidden.has(c)?hidden.delete(c):hidden.add(c);store.set('hiddenCats',[...hidden]);legend();draw();sheet()});
 $('#zin').onclick=()=>setZoom(zoom*1.3);$('#zout').onclick=()=>setZoom(zoom/1.3);$('#zfit').onclick=fit;
+
+/* ---- lecture seule quand on regarde le roster d'un autre joueur ---- */
+const ROSEL='#vros [data-radd],#vros [data-rr],#vros button[data-ra],#vros [data-ptog],#vros [data-rfav],#vros [data-rteam],#vros [data-rdel],#vros [data-red],#vros #rq,#vros #rpi,#vros #rtsel,#vteams [data-tnew],#vteams [data-tadd],#vteams [data-tdel],#vteams [data-tpick],#vteams [data-buse],#vteams #tq,#vteams #tname,#vprio [data-padd],#vprio [data-pdel],#vprio [data-pto],#vprio [data-pi],#vprio [data-pck],#vprio [data-pnote],#vprio #pq,[data-rosadd],[data-fav]';
+function roNote(){try{gNote('Lecture seule : tu regardes le roster d’un autre joueur. Touche ton rond en haut à gauche pour revenir au tien.')}catch(e){}}
+for(const ev of ['click','pointerdown','focusin','change','input','dragstart'])document.addEventListener(ev,e=>{if(!FB.viewing)return;const t=e.target.closest&&e.target.closest(ROSEL);if(!t)return;
+  e.preventDefault();e.stopImmediatePropagation();if(ev==='focusin'&&t.blur)t.blur();if(ev==='click'||ev==='focusin')roNote()},true);
 let RECT0=null;
 function relaxNodes(md,W,H,m){const cs=md,it=60;for(let k=0;k<it;k++){const G=new Map(),key=(x,y)=>x+','+y;let moved=0;
     for(const n of nodes){const gx=Math.floor(n.x/cs),gy=Math.floor(n.y/cs),kk=key(gx,gy);(G.get(kk)||G.set(kk,[]).get(kk)).push(n)}
@@ -9529,8 +9537,8 @@ document.addEventListener('click',e=>{if(!FB.amis)return;const pb=e.target.close
   if(e.target.closest('[data-pmout]')){$('#pmenu').hidden=true;if(FB.logout)FB.logout()}});
 function viewPlayer(uid){if(uid&&!FB.viewing)try{statAdd('f','duo')}catch(e){}const okId=i=>typeof i==='string'&&N.has(i);
   if(!FB.viewing)FB.mine={ros,teams,prio,favs,curTeam};
-  if(!uid){const m=FB.mine;if(m){({ros,teams,prio,favs,curTeam}=m)}FB.viewing=null;FB.mine=null}
-  else{const pl=FB.players.find(x=>x.uid===uid);const p=(pl&&pl.p)||{};FB.viewing=uid;
+  if(!uid){const m=FB.mine;if(m){({ros,teams,prio,favs,curTeam}=m)}FB.viewing=null;FB.mine=null;document.documentElement.classList.remove('ro')}
+  else{const pl=FB.players.find(x=>x.uid===uid);const p=(pl&&pl.p)||{};FB.viewing=uid;document.documentElement.classList.add('ro');rosEd=null;
     ros=fillPi(cleanRos(p.ros||{}));teams=padTeams((p.teams||[]).slice(0,NTMAX).map(t=>({name:String(t.name||'').slice(0,40),g:t.g,m:(t.m||[]).filter(okId).slice(0,5)})));prio=normPrio(p.prio||[]);favs=new Set((p.favs||[]).filter(okId));curTeam=0}
   drawBar();render();if(typeof sheet==='function')sheet()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-fbout]')&&FB.logout)FB.logout();if(e.target.closest('[data-fbname]')&&FB.rename){const n=prompt(FB.amis?'Ton pseudo :':'Ton pseudo (visible par les autres joueurs) :',FB.name);if(n)FB.rename(n).then(()=>{drawBar();renderSet()})}});
