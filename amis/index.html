@@ -8803,8 +8803,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.19.1'
+const APPV='3.19.2'
 const VLOG=[
+['3.19.2','29 déc. 2026','Progression : le point du jour est recalculé à partir de ton roster actuel à chaque affichage. Une copie plus ancienne venue du compte ne peut plus cacher une montée faite dans la journée.'],
 ['3.19.1','29 déc. 2026','Glossaire : une barre alphabétique à gauche pour sauter à une lettre (fais glisser le doigt dessus). Partout, une petite flèche ↑ en bas à droite ramène en haut de la page.'],
 ['3.19','29 déc. 2026','Glossaire : sous chaque terme, « Qui l’a ? » montre les champions qui possèdent l’effet dans leur kit (240 termes), les tiens en premier. Dans toutes les listes du glossaire, tes champions passent désormais en tête.'],
 ['3.18.2','29 déc. 2026','Réglages › Apparence : Filigrane, Motif de fond et Intensité regroupés sous « Décor », qui se replie. L’intensité n’apparaît que si le motif est affiché.'],
@@ -9399,7 +9400,7 @@ async function loadPrefs(force){try{const d=await remoteDoc();
     recent=(d.recent||[]).filter(okId).slice(0,12);
     if(FB.viewing&&FB.mine){FB.mine={ros:Rs,teams:T,prio:Pr,favs:Fv,curTeam:C}}else{ros=Rs;teams=T;curTeam=C;favs=Fv;prio=Pr}
     store.set('ros',Rs);store.set('prio',Pr);if(+d.updV>updV){updV=+d.updV;store.set('updV',updV)}
-    if(Array.isArray(d.hist)){const m=new Map(d.hist.filter(h=>h&&h.d).map(h=>[h.d,h]));for(const h of HIST)if(!m.has(h.d))m.set(h.d,h);HIST=[...m.values()].sort((a,b)=>a.d<b.d?-1:1);store.set('hist',HIST)}
+    if(Array.isArray(d.hist)){const m=new Map(d.hist.filter(h=>h&&h.d).map(h=>[h.d,h]));for(const h of HIST)if(!m.has(h.d))m.set(h.d,h);HIST=[...m.values()].sort((a,b)=>a.d<b.d?-1:1);store.set('hist',HIST);if(!FB.viewing)try{histSnap()}catch(e){}}
     store.set('teams',T);store.set('curTeam',C);store.set('favs',[...Fv]);store.set('recent',recent);store.set('prefsAt',+d.at||Date.now());store.set('baseAt',+d.at||0);store.set('synced',true);prefsReady=true;
     if(!FB.viewing&&applyUpd())setTimeout(savePrefs,0);try{thCheck(true);renderThg()}catch(e){}render();if(typeof sheet==='function')sheet()}
   else{prefsReady=true;store.set('synced',true);savePrefs()}}
@@ -9642,7 +9643,7 @@ function histFix1(){try{if(FB.viewing||store.get('histFix1',false)||!HIST.length
   const h=HIST[0],dip=Object.entries(OLD).reduce((a,[id,o])=>a+(ros[id][2]-o[2]),0);
   HIST.unshift({d:'2026-12-27',n:h.n,ip:h.ip-dip,r5:h.r5-1,r4:h.r4,as:h.as,est:1});store.set('hist',HIST);store.set('histFix1',true);try{pushPrefs()}catch(e){}try{if(view==='stat')renderStat()}catch(e){}}catch(e){}}
 setTimeout(histFix1,3600);setTimeout(histFix1,9000);
-function progHtml(){const H=FB.viewing?(((FB.players.find(x=>x.uid===FB.viewing)||{}).p||{}).hist||[]):HIST;if(!H.length)return '';
+function progHtml(){if(!FB.viewing&&(!FB.on||prefsReady))try{histSnap()}catch(e){}const H=FB.viewing?(((FB.players.find(x=>x.uid===FB.viewing)||{}).p||{}).hist||[]):HIST;if(!H.length)return '';
   const last=H[H.length-1],ago=k=>{const t=new Date(last.d+'T12:00');t.setDate(t.getDate()-k);const ds=locD(t);let b=H[0];for(const h of H)if(h.d<=ds)b=h;return b};
   const dl=(a,b,f)=>{const x=f(a)-f(b);return x>0?`<b style="color:#7be04a">+${fmt(x)}</b>`:x<0?`<b style="color:#ff6b5b">${fmt(x)}</b>`:'<span class="small">=</span>'};
   const w7=ago(7),w30=ago(30);
