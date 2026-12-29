@@ -8801,8 +8801,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.18'
+const APPV='3.18.1'
 const VLOG=[
+['3.18.1','29 déc. 2026','Correctif : l’écran « Chargement de ton roster… » ne reste plus bloqué. L’appli ne recharge plus ton compte quand tu reviens dessus, et si le réseau coince, un bouton « Recharger l’appli » apparaît.'],
 ['3.18','29 déc. 2026','Réglages réorganisés. Apparence : Thème (avec « Thème du jour » au hasard parmi tes thèmes débloqués), Filigrane et Motif de fond côte à côte, Intensité du motif. Nouvelle rubrique Affichage : taille du texte, listes compactes, pictos des conseils, contraste renforcé, animations réduites, forme des portraits.'],
 ['3.17','29 déc. 2026','Thèmes de classe : un motif de fond propre à chaque classe (Cosmique étoiles, Techno circuits, Mutant hélice d’ADN, Science molécules, Mystique cercles et pentagrammes, Virtuose volées de flèches, shurikens, cibles et coups d’épée). Il ne passe jamais sur le visage en filigrane. Réglages › Apparence › Motif de fond pour le masquer.'],
 ['3.16.3','29 déc. 2026','Réglages › Apparence : « Thème » se déplie avec une flèche (Classiques, Classes, Personnages et À débloquer se replient chacun), le Filigrane vient juste après, puis « Taille du texte » se déplie aussi.'],
@@ -9426,10 +9427,12 @@ if(FB.on)(async()=>{const V='13.5.1',U=m=>`https://www.gstatic.com/firebasejs/${
   FB.setAv=async av=>{FB.av=av;try{await F.setDoc(ref(FB.uid),{av},{merge:true})}catch(e){}loadPlayers()};
   FB.rename=async n=>{n=String(n||'').trim().slice(0,30);if(!n||!FB.uid)return;FB.name=n;try{await F.setDoc(ref(FB.uid),{name:n},{merge:true})}catch(e){}loadPlayers()};
   async function loadPlayers(){if(FB.amis){FB.players=[];drawBar();return}try{const q=await F.getDocs(F.collection(fs,'players'));FB.players=q.docs.map(d=>({uid:d.id,name:(d.data().name||'Joueur').slice(0,30),p:d.data().p||null,av:d.data().av||null}))}catch(e){}drawBar()}
-  A.onAuthStateChanged(auth,async u=>{if(!u){FB.uid=null;lg.hidden=false;showForm(true);if(lg.querySelector('#lnew')&&!lg.querySelector('#lnew').hidden)return;msg('Connecte-toi avec ton e-mail et ton mot de passe.');return}
-    FB.uid=u.uid;msg('Chargement de ton roster…');showForm(false);
+  const TO=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+  const stuck=()=>{if(lg.hidden||lg.querySelector('#lrel'))return;const b=document.createElement('button');b.type='button';b.id='lrel';b.textContent='Recharger l’appli';b.addEventListener('click',()=>location.reload());lg.querySelector('form').appendChild(b);msg('Le chargement est bloqué (réseau instable ?). Touche « Recharger l’appli » : ton roster est en sécurité dans ton compte.')};
+  A.onAuthStateChanged(auth,async u=>{if(u&&FB.loadedUid===u.uid)return;if(!u){FB.uid=null;FB.loadedUid=null;lg.hidden=false;showForm(true);if(lg.querySelector('#lnew')&&!lg.querySelector('#lnew').hidden)return;msg('Connecte-toi avec ton e-mail et ton mot de passe.');return}
+    FB.uid=u.uid;msg('Chargement de ton roster…');showForm(false);const wd=setTimeout(stuck,20000);
     if(store.get('owner',null)!==u.uid){wipeLocal();store.set('owner',u.uid)}
-    let snap=null;for(;;){try{snap=await F.getDoc(ref(u.uid));break}catch(e){msg('Compte non chargé : nouvel essai dans quelques secondes…');await new Promise(r=>setTimeout(r,5000))}}
+    let snap=null;for(;;){try{snap=await TO(F.getDoc(ref(u.uid)),12000);break}catch(e){msg('Compte non chargé : nouvel essai dans quelques secondes…');await new Promise(r=>setTimeout(r,5000))}}
     let d=snap&&snap.exists()?snap.data():null;
     if(FB.amis&&!d){if(pendInv){try{await F.setDoc(ref(u.uid),{name:pendName||'Joueur',invite:pendInv});d={name:pendName||'Joueur'};pendInv=null}catch(e){pendInv=null;try{await A.deleteUser(u)}catch(x){try{await A.signOut(auth)}catch(y){}}lg.hidden=false;showForm(true);if(lg.querySelector('#linv'))lg.querySelector('#linv').click();msg('Phrase secrète incorrecte : vérifie-la auprès de la personne qui t’a invité.');return}}
       else{try{await A.signOut(auth)}catch(e){}lg.hidden=false;showForm(true);msg('Ce compte n’a pas encore été activé avec la phrase secrète. Touche « Je suis invité ».');return}}
@@ -9440,7 +9443,7 @@ if(FB.on)(async()=>{const V='13.5.1',U=m=>`https://www.gstatic.com/firebasejs/${
     prefsCol={get:async()=>{const x=await F.getDoc(ref(u.uid));const p=x.exists()?x.data().p:null;return{docs:p?[{id:'p',data:()=>p}]:[],metadata:{fromCache:false}}},
       doc:id=>({set:o=>id==='p'?F.setDoc(ref(u.uid),{p:JSON.parse(JSON.stringify(o)),name:FB.name},{merge:true}):Promise.resolve()}),
       setSt:st=>F.setDoc(ref(u.uid),{p:{st:JSON.parse(JSON.stringify(st))}},{merge:true})};
-    await loadPrefs();lg.hidden=true;await loadPlayers();if(FB.isNew)setTimeout(()=>{const n=prompt(FB.amis?'Bienvenue ! Choisis ton pseudo :':'Bienvenue ! Choisis ton pseudo (visible par les autres joueurs) :','');if(n)FB.rename(n).then(()=>{drawBar();try{renderSet()}catch(e){}})},1200);render();if(typeof sheet==='function')sheet();if(!store.get('tutoDone',false))setTimeout(tutoStart,600);else setTimeout(()=>newsShow(false),800)});
+    try{await TO(loadPrefs(),15000)}catch(e){stuck();return}clearTimeout(wd);FB.loadedUid=u.uid;lg.hidden=true;{const b=lg.querySelector('#lrel');if(b)b.remove()}await loadPlayers();if(FB.isNew)setTimeout(()=>{const n=prompt(FB.amis?'Bienvenue ! Choisis ton pseudo :':'Bienvenue ! Choisis ton pseudo (visible par les autres joueurs) :','');if(n)FB.rename(n).then(()=>{drawBar();try{renderSet()}catch(e){}})},1200);render();if(typeof sheet==='function')sheet();if(!store.get('tutoDone',false))setTimeout(tutoStart,600);else setTimeout(()=>newsShow(false),800)});
 })();
 function drawBar(){const pb=$('#pbtn'),b=$('#pbar');if(!pb)return;
   if(!FB.on||!FB.uid){pb.className='pbtn';b.hidden=true;return}
