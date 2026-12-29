@@ -127,6 +127,7 @@ html[data-tsz=l] .band:not(#vmap),html[data-tsz=l] #fs,html[data-tsz=l] #tgpk,ht
 #pmenu{position:fixed;inset:0;z-index:5500;background:#000a;display:grid;place-items:center;padding:16px}#pmenu[hidden]{display:none}#pmenu .nwb{max-width:360px}#pmenu .nwf button{width:100%}
 .sbar .stop{position:absolute;left:50%;transform:translateX(-50%);top:14px;min-height:34px!important;padding:0 14px;border-radius:17px!important;border:1px solid var(--gamma)!important;color:var(--gamma)!important;font-size:14px!important}.sbar .stop[hidden]{display:none}
 #fstop{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1001;width:52px;height:52px;border-radius:50%;border:2px solid var(--gamma);background:var(--panel,#111);color:var(--gamma);font-size:24px;font-weight:800;box-shadow:0 6px 20px #000a}#fstop[hidden]{display:none}
+#zfs{display:grid;place-items:center}html.mapfs #vmap .mapbox{position:fixed;inset:0;z-index:24;margin:0;border-radius:0;border:0}html.mapfs #vmap .wrap{height:100vh;height:100dvh;display:flex;margin-right:calc(env(safe-area-inset-right) + 62px)}html.mapfs #map{margin:auto;flex:none}html.mapfs body{overflow:hidden}html.mapfs #vmap .zoom{top:calc(env(safe-area-inset-top) + 10px);right:calc(env(safe-area-inset-right) + 10px)}html.mapfs #totop,html.mapfs #vmap .sidet{display:none!important}
 .nwp{margin:6px 0 0;line-height:1.4}.nwp+.nwp{padding-top:6px;border-top:1px solid color-mix(in srgb,var(--ink,#fff) 10%,transparent)}.nwp b{color:var(--gamma)}
 .ucb{margin:0 0 8px;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--bd,var(--line));background:none;color:var(--ink);font:600 13px inherit;font-family:inherit;white-space:nowrap}.ucx{width:20px;height:20px;border-radius:5px;border:2px solid var(--gamma);display:grid;place-items:center;color:var(--bg,#111);font-size:13px;font-weight:900;line-height:1}.ucb[aria-checked=true] .ucx{background:var(--gamma)}
 html:not(.land) #vmap>.legend{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 max(4vw,14px);margin:0 0 8px;gap:6px}html:not(.land) #vmap>.legend::-webkit-scrollbar{display:none}html:not(.land) #vmap>.legend button{flex:none;min-height:34px;padding:0 11px;font-size:13px}html:not(.land) #vmap>.legend .lgsep{flex:0 0 1px;align-self:stretch;height:auto;background:var(--bd,#444);margin:4px 2px}
@@ -201,6 +202,7 @@ html:not(.land) #vmap>.legend{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:n
       <button id="zin" aria-label="Zoomer">+</button>
       <button id="zout" aria-label="Dézoomer">−</button>
       <button id="zfit" aria-label="Tout voir">◎</button>
+      <button id="zfs" aria-label="Plein écran" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
     </div>
   </div>
   <p class="small" style="padding:6px max(4vw,14px) 0;margin:0">Touche un champion pour l’agrandir et voir ses liens. Pince ou utilise + et − pour zoomer, glisse pour te déplacer. La couleur du cercle indique la classe du champion.</p>
@@ -405,7 +407,7 @@ html,body{touch-action:pan-x pan-y}
 .setrow input[type=checkbox]{width:24px;height:24px;flex:none}
 .setrow>span{flex:1 1 0;min-width:0}
 </style>
-<details class="setsec" data-sk="app" open><summary><b>Apparence</b><span class="ssum" id="ssum-app"></span></summary><div class="sbody"><details class="setfold" data-fk="th"><summary>Thème <span class="sfv" id="thcur"></span></summary><button class="sw" data-sw="thDay" role="switch" aria-checked="false"><span><b>Thème du jour</b><small>Chaque jour, un de tes thèmes débloqués au hasard.</small></span><i></i></button><div class="thg" id="thg"><button data-skin="neon"><i style="background:linear-gradient(135deg,#0c0b12 45%,#86f04a 45% 72%,#f0862a 72%)"></i>Néon</button><button data-skin="arene"><i style="background:linear-gradient(135deg,#141133 45%,#6a3be0 45% 72%,#f0c24b 72%)"></i>Arène</button><button data-skin="bronze"><i style="background:linear-gradient(135deg,#6a4a1c 45%,#4f9a22 45% 72%,#f08a2a 72%)"></i>Bronze</button><button data-skin="clair"><i style="background:linear-gradient(135deg,#efedf4 55%,#2f8f12 55%)"></i>Clair</button></div><p class="small" style="margin:6px 0 0">Enregistré sur cet appareil.</p></details><details class="setfold" data-fk="dec"><summary>Décor <span class="sfv" id="deccur"></span></summary><div class="tg2"><div><div class="setlab">Filigrane</div><div class="fsg wmg sm2" id="wmg"><button data-wmo="1"><i class="dci"><u></u></i><span>Affiché</span></button><button data-wmo="0"><i class="dci"></i><span>Masqué</span></button></div></div><div><div class="setlab">Motif de fond</div><div class="fsg wmg sm2" id="bgmg"><button data-bgm="1"><i class="dci bgmi"></i><span>Affiché</span></button><button data-bgm="0"><i class="dci"></i><span>Masqué</span></button></div></div></div><div id="bgiw"><div class="setlab">Intensité du motif</div><div class="fsg" id="bgig"><button data-bgi="d">Discret</button><button data-bgi="n">Normal</button><button data-bgi="m">Marqué</button></div></div><p class="small" id="wmnote" style="margin:6px 0 0">Filigrane : le personnage du thème (pour une classe, ton meilleur champion), avec ton pack de portraits. Motif : seulement pour les thèmes de classe, jamais sur le visage.</p></details></div></details>
+<details class="setsec" data-sk="app" open><summary><b>Apparence</b><span class="ssum" id="ssum-app"></span></summary><div class="sbody"><details class="setfold" data-fk="th"><summary>Thème <span class="sfv" id="thcur"></span></summary><button class="sw" data-sw="thDay" role="switch" aria-checked="false"><span><b>Thème du jour</b><small>Chaque jour, un de tes thèmes débloqués au hasard.</small></span><i></i></button><div class="thg" id="thg"><button data-skin="neon"><i style="background:linear-gradient(135deg,#0c0b12 45%,#86f04a 45% 72%,#f0862a 72%)"></i>Néon</button><button data-skin="arene"><i style="background:linear-gradient(135deg,#141133 45%,#6a3be0 45% 72%,#f0c24b 72%)"></i>Arène</button><button data-skin="bronze"><i style="background:linear-gradient(135deg,#6a4a1c 45%,#4f9a22 45% 72%,#f08a2a 72%)"></i>Bronze</button><button data-skin="clair"><i style="background:linear-gradient(135deg,#efedf4 55%,#2f8f12 55%)"></i>Clair</button></div><p class="small" style="margin:6px 0 0">Enregistré sur cet appareil.</p></details><details class="setfold" data-fk="dec"><summary>Décor <span class="sfv" id="deccur"></span></summary><div class="tg2"><div><div class="setlab">Filigrane</div><div class="fsg wmg sm2" id="wmg"><button data-wmo="1"><i class="dci"><u></u></i><span>Affiché</span></button><button data-wmo="0"><i class="dci"></i><span>Masqué</span></button></div></div><div><div class="setlab">Motif de fond</div><div class="fsg wmg sm2" id="bgmg"><button data-bgm="1"><i class="dci bgmi"></i><span>Affiché</span></button><button data-bgm="0"><i class="dci"></i><span>Masqué</span></button></div></div></div><div id="bgiw"><div class="setlab">Intensité du motif</div><div class="fsg" id="bgig"><button data-bgi="d">Discret</button><button data-bgi="n">Normal</button><button data-bgi="m">Marqué</button></div></div><p class="small" id="wmnote" style="margin:6px 0 0">Filigrane : le personnage du thème ou ton meilleur champion pour une classe.</p><p class="small" style="margin:4px 0 0">Motif : seulement pour les thèmes de classe, jamais sur le visage.</p></details></div></details>
 <details class="setsec" data-sk="aff"><summary><b>Affichage</b><span class="ssum" id="ssum-aff"></span></summary><div class="sbody"><div class="setlab" style="margin-top:0">Taille du texte</div><div class="fsg" id="fsg"><button data-tsz="s" style="font-size:14px">A<span>Petit</span></button><button data-tsz="m" style="font-size:18px">A<span>Normal</span></button><button data-tsz="l" style="font-size:22px">A<span>Grand</span></button></div><div class="setlab">Lecture et listes</div><div class="swl"><button class="sw" data-sw="dense" role="switch" aria-checked="false"><span><b>Listes compactes</b><small>Lignes moins hautes : plus de champions à l’écran.</small></span><i></i></button><button class="sw" data-sw="bdl" role="switch" aria-checked="true"><span><b>Pictos des conseils</b><small>Symboles mcoc.app sous les noms dans la Liste.</small></span><i></i></button><button class="sw" data-sw="hc" role="switch" aria-checked="false"><span><b>Contraste renforcé</b><small>Cadres opaques et textes plus clairs, pour lire en plein soleil.</small></span><i></i></button><button class="sw" data-sw="ra" role="switch" aria-checked="false"><span><b>Animations réduites</b><small>Sans lueurs ni transitions, un peu plus économe.</small></span><i></i></button></div><div class="setlab">Forme des portraits</div><div class="fsg" id="pshg"><button data-psh="ro"><i class="psi"></i>Ronds</button><button data-psh="sq"><i class="psi sq"></i>Carrés arrondis</button></div></div></details><details class="setsec" data-sk="prof"><summary><b>Mon profil</b><span class="ssum" id="ssum-prof"></span></summary><div class="sbody"><p class="small" id="setacc" style="margin:0"></p><div class="setlab">Écran au démarrage</div><label class="setrow"><span>L’appli s’ouvre sur</span><select id="setstart"></select></label>
 <div class="setlab">Onglets affichés</div><p class="small" style="margin:0 0 4px">Décoche ce que tu n’utilises pas : l’onglet disparaît de l’appli. Les Réglages restent toujours là.</p><div id="sethv"></div></div></details>
 <details class="setsec" data-sk="ph"><summary><b>Packs</b><span class="ssum" id="ssum-ph"></span></summary><div class="sbody"><p class="small" id="setph" style="margin:0"></p><p class="small" id="setab" style="margin:0 0 8px"></p>
@@ -8814,8 +8816,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.21.1'
+const APPV='3.22'
 const VLOG=[
+['3.22','29 déc. 2026','Carte : bouton plein écran sous ◎. La carte prend tout l’écran et la bulle s’étire en rectangle : portraits plus gros, moins de dézoom. Avec « Grouper », les classes se rangent en 6 cases rectangulaires. Le même bouton la remet en place. Boutons : colonne à part en plein écran, aucun portrait dessous. Portraits : écart minimum garanti en plein écran. Réglages : explication du décor en deux lignes.'],
 ['3.21.1','29 déc. 2026','Mon roster : la classe n’est plus écrite sous chaque champion, la couleur du contour suffit. Explorer › Liste : plusieurs classes à la fois, combinables avec Favoris. Quoi de neuf : un paragraphe par sujet.'],
 ['3.21','29 déc. 2026','Progression : bouton 7 / 30 jours à côté du titre. Mon roster : recherche dans ton roster, plusieurs rangs et plusieurs classes à la fois, bouton Tags à côté des recherches. Carte : les types de liens passent au-dessus, en ligne qui défile. Recherche : la touche Rechercher garde les résultats, une croix efface. Équipes : bouton ＋ pour créer une équipe, « Pour le plaisir » devient « Équipes libres ». Meilleures équipes : case « Un seul champion par classe », et elles respectent les tags choisis, comme les Recommandations et Tous les champions. Tags : les 6 classes deviennent des tags. Tri : par classe et par classement (S, A, B…).'],
 ['3.20.1','29 déc. 2026','Mon roster : correction, les boutons Priorité, Favori, Équipes et la case IP marchent de nouveau quand « Animations réduites » est activé. Petite croix pour refermer un champion.'],
@@ -9050,6 +9053,16 @@ function layoutCls(){
 }
 /* disposition « camembert » : un disque partagé en 6 parts, une par classe (dans le sens horaire depuis le haut) */
 const PIEO=['Cosmique','Mystique','Mutant','Virtuose','Techno','Science'];let PIE=null;
+function layoutGrid(A){const D=2*R+18,deg=id=>(ADJ.get(id)||[]).length,port=A>=1,NC=port?2:3,NR=port?3:2;
+  const groups=PIEO.map(k=>nodes.filter(n=>classOf(n.id)===k).sort((a,b)=>deg(b.id)-deg(a.id))),other=nodes.filter(n=>!PIEO.includes(classOf(n.id)));
+  const g=Math.max(...groups.map(x=>x.length)),ca=(A*NC/NR)||1.4;let cols=Math.max(3,Math.ceil(Math.sqrt(g/ca))),rows=Math.ceil(g/cols);
+  const LH=130,P=40,cw=cols*D+D/2+P*2,ch=rows*D*.88+LH+P*2,cells=[];
+  groups.forEach((L,gi)=>{const cx0=(gi%NC)*cw,cy0=Math.floor(gi/NC)*ch;cells.push({c:PIEO[gi],x:cx0+12,y:cy0+12,w:cw-24,h:ch-24});
+    const cc=Math.min(cols,Math.max(1,Math.ceil(Math.sqrt(L.length*(cw/ch))))),off=(cols-cc)*D/2;
+    L.forEach((n,i)=>{const r=Math.floor(i/cc),k=i%cc;n.x=cx0+P+D/2+off+k*D+(r%2?D/2:0);n.y=cy0+LH+P+D/2+r*D*.88})});
+  let H=NR*ch;if(other.length){const oc=Math.max(1,Math.floor(NC*cw/D)-1);cells.push({c:'',x:12,y:H+12,w:NC*cw-24,h:Math.ceil(other.length/oc)*D+LH});
+    other.forEach((n,i)=>{n.x=P+D/2+(i%oc)*D;n.y=H+LH+D/2+Math.floor(i/oc)*D});H+=Math.ceil(other.length/oc)*D+LH+24}
+  PIE={grid:cells};return{W:NC*cw,H}}
 function layoutPie(){
   const D=2*R+40,c=D/1.75,n=nodes.length,ga=Math.PI*(3-Math.sqrt(5)),TAU=Math.PI*2;
   const pts=[];for(let i=0;i<n;i++)pts.push({r:c*Math.sqrt(i+.5),a:(((i*ga+Math.PI/2)%TAU)+TAU)%TAU});
@@ -9073,7 +9086,7 @@ const POS={"n":371,"box":{"W":2797,"H":2520},"p":{"abomination":[2379,1220],"abo
 let grpCls=store.get('grpCls',false);
 const usePos=P=>{if(P.n===nodes.length&&nodes.every(n=>P.p[n.id])){for(const n of nodes){n.x=P.p[n.id][0];n.y=P.p[n.id][1]}return P.box}return null};
 let box=usePos(POS)||layout();
-function setGrp(on){grpCls=on;store.set('grpCls',on);box=on?layoutPie():(usePos(POS)||layout());if(svg)svg.setAttribute('viewBox',`0 0 ${box.W} ${box.H}`);draw();try{renderMcls();fit()}catch(e){}}
+function setGrp(on){try{if(RECT0){nodes.forEach((n,i)=>{n.x=RECT0.p[i][0];n.y=RECT0.p[i][1]});box=RECT0.box;if(RECT0.pie!==undefined)PIE=RECT0.pie;RECT0=null}}catch(e){}grpCls=on;store.set('grpCls',on);box=on?layoutPie():(usePos(POS)||layout());if(svg)svg.setAttribute('viewBox',`0 0 ${box.W} ${box.H}`);draw();try{renderMcls();fit();if(document.documentElement.classList.contains('mapfs')){mapRect(true);fit()}}catch(e){}}
 
 /* ---- state ---- */
 let MTH=new Set(store.get('hiddenMt',[])),hidden=new Set(store.get('hiddenCats',[])),sel=null,query='',zoom=1;
@@ -9117,7 +9130,9 @@ function draw(){
     svg.innerHTML=`<defs><clipPath id="cp"><circle r="${R}"/></clipPath></defs><g class="zg"></g><g class="lg"></g><g class="ng"></g>`;
     LG=svg.querySelector('.lg');NG=svg.querySelector('.ng');buildNodes()}
   else for(const n of nodes){const o=NEL.get(n.id),p=purl(n.id);if(o&&o.p!==p){o.g.innerHTML=nodeInner(n,p);o.hr=o.g.querySelector('.hr');o.hy=o.g.querySelector('.hy');o.c=o.g.querySelector('.rg');o.sh=o.g.querySelector('.sh');o.t=o.g.querySelector('.nm');o.p=p}}
-  {const zg=svg.querySelector('.zg');let z='';if(grpCls&&PIE){const{cx,cy,rmax,lab}=PIE;
+  {const zg=svg.querySelector('.zg');let z='';if(grpCls&&PIE&&PIE.grid){for(const q of PIE.grid){const col=CCOL[q.c]||'#9a93b8',dim=q.c&&MC.size&&!MC.has(q.c);
+      z+=`<rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" rx="36" fill="${col}" fill-opacity="${dim?.02:.09}" stroke="${col}" stroke-opacity="${dim?.1:.35}" stroke-width="5"/><text x="${q.x+q.w/2}" y="${q.y+96}" text-anchor="middle" font-size="84" font-weight="800" fill="${col}" fill-opacity="${dim?.25:.95}" font-family="'Saira Condensed',sans-serif" letter-spacing="2">${(q.c||'Autres').toUpperCase()}</text>`}}
+    else if(grpCls&&PIE){const{cx,cy,rmax,lab}=PIE;
     for(const b of PIE.bounds)z+=`<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(b)*rmax}" y2="${cy+Math.sin(b)*rmax}" stroke="#ffffff" stroke-opacity=".18" stroke-width="6" stroke-dasharray="4 14" stroke-linecap="round"/>`;
     PIE.mids.forEach(([c],i)=>{const a0=PIE.bounds[i],a1=PIE.bounds[(i+1)%PIE.bounds.length]+(i+1===PIE.bounds.length?Math.PI*2:0),big=a1-a0>Math.PI?1:0;
       z+=`<path d="M${cx},${cy} L${cx+Math.cos(a0)*rmax},${cy+Math.sin(a0)*rmax} A${rmax},${rmax} 0 ${big} 1 ${cx+Math.cos(a1)*rmax},${cy+Math.sin(a1)*rmax} Z" fill="${CCOL[c]}" fill-opacity="${MC.size&&!MC.has(c)?.02:.09}"/>`});
@@ -9286,6 +9301,31 @@ svg.addEventListener('click',e=>{const g=e.target.closest('.n');if(g)select(g.da
 svg.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest('.n');if(g){e.preventDefault();select(g.dataset.id)}});
 $('#legend').addEventListener('click',e=>{const t=e.target.closest('[data-mt]');if(t){const k=t.dataset.mt;MTH.has(k)?MTH.delete(k):MTH.add(k);store.set('hiddenMt',[...MTH]);legend();draw();return}const b=e.target.closest('[data-cat]');if(!b)return;const c=b.dataset.cat;hidden.has(c)?hidden.delete(c):hidden.add(c);store.set('hiddenCats',[...hidden]);legend();draw();sheet()});
 $('#zin').onclick=()=>setZoom(zoom*1.3);$('#zout').onclick=()=>setZoom(zoom/1.3);$('#zfit').onclick=fit;
+let RECT0=null;
+function relaxNodes(md,W,H,m){const cs=md,it=60;for(let k=0;k<it;k++){const G=new Map(),key=(x,y)=>x+','+y;let moved=0;
+    for(const n of nodes){const gx=Math.floor(n.x/cs),gy=Math.floor(n.y/cs),kk=key(gx,gy);(G.get(kk)||G.set(kk,[]).get(kk)).push(n)}
+    for(const n of nodes){const gx=Math.floor(n.x/cs),gy=Math.floor(n.y/cs);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const L=G.get(key(gx+dx,gy+dy));if(!L)continue;
+      for(const o of L){if(o===n||o.id<n.id)continue;let vx=o.x-n.x,vy=o.y-n.y,d=Math.hypot(vx,vy);if(d>=md)continue;if(d<.01){vx=Math.random()-.5;vy=Math.random()-.5;d=Math.hypot(vx,vy)}
+        const p=(md-d)/2/d;n.x-=vx*p;n.y-=vy*p;o.x+=vx*p;o.y+=vy*p;moved++}}}
+    for(const n of nodes){n.x=Math.min(W-m,Math.max(m,n.x));n.y=Math.min(H-m,Math.max(m,n.y))}
+    if(!moved)break}}
+function mapRect(on){try{
+  if(on&&!RECT0&&grpCls){const A=(wrap.clientHeight||800)/(wrap.clientWidth||390);RECT0={p:nodes.map(n=>[n.x,n.y]),box,pie:PIE};box=layoutGrid(A)}
+  else if(on&&!RECT0&&!grpCls){const W0=wrap.clientWidth||390,H0=wrap.clientHeight||800,A=H0/W0;
+    let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const n of nodes){x0=Math.min(x0,n.x);x1=Math.max(x1,n.x);y0=Math.min(y0,n.y);y1=Math.max(y1,n.y)}
+    const cx=(x0+x1)/2,cy=(y0+y1)/2;const ds=nodes.map(n=>Math.hypot(n.x-cx,n.y-cy)).sort((p,q)=>p-q);const r=Math.max(1,ds[Math.floor(ds.length*.95)]||1);
+    RECT0={p:nodes.map(n=>[n.x,n.y]),box};
+    const a=r*Math.sqrt(Math.PI/(4*A)),b=a*A,m=R+40,S2=2*Math.SQRT2,sq=v=>Math.sqrt(Math.max(0,v));
+    for(const n of nodes){let u=(n.x-cx)/r,v=(n.y-cy)/r;const d=Math.hypot(u,v);if(d>.999){u*=.999/d;v*=.999/d}
+      const X=.5*sq(2+u*u-v*v+S2*u)-.5*sq(2+u*u-v*v-S2*u),Y=.5*sq(2-u*u+v*v+S2*v)-.5*sq(2-u*u+v*v-S2*v);
+      n.x=m+a+X*a;n.y=m+b+Y*b}
+    box={W:2*a+2*m,H:2*b+2*m};relaxNodes(2*R+14,box.W,box.H,R+8)}
+  else if(!on&&RECT0){nodes.forEach((n,i)=>{n.x=RECT0.p[i][0];n.y=RECT0.p[i][1]});box=RECT0.box;if(RECT0.pie!==undefined)PIE=RECT0.pie;RECT0=null}
+  else return;
+  svg.setAttribute('viewBox',`0 0 ${box.W} ${box.H}`);draw()}catch(e){}}
+$('#zfs').onclick=()=>{const on=!document.documentElement.classList.contains('mapfs');document.documentElement.classList.toggle('mapfs',on);const b=$('#zfs');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Quitter le plein écran':'Plein écran');b.innerHTML=on?'<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5\"/></svg>':'<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5\"/></svg>';try{if(on&&document.fullscreenEnabled&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}setTimeout(()=>{try{mapRect(on);fit()}catch(e){}},80)};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.documentElement.classList.contains('mapfs'))$('#zfs').click()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.documentElement.classList.contains('mapfs')&&!document.fullscreenElement)$('#zfs').click()});
 
 let pinch=null;
 wrap.addEventListener('touchstart',e=>{if(e.touches.length===2){const[a,b]=e.touches,r=wrap.getBoundingClientRect();pinch={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),z:zoom,cx:(a.clientX+b.clientX)/2-r.left,cy:(a.clientY+b.clientY)/2-r.top}}},{passive:true});
