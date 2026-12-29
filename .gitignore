@@ -4,3 +4,4 @@ __pycache__/
 firestore-amis.rules
 Capacites*.json
 Reliques*.json
+Pack*.json

@@ -385,7 +385,7 @@ html,body{touch-action:pan-x pan-y}
 <div class="setlab">Onglets affichés</div><p class="small" style="margin:0 0 4px">Décoche ce que tu n’utilises pas : l’onglet disparaît de l’appli. Les Réglages restent toujours là.</p><div id="sethv"></div></div></details>
 <details class="setsec" data-sk="ph"><summary><b>Packs</b><span class="ssum" id="ssum-ph"></span></summary><div class="sbody"><p class="small" id="setph" style="margin:0"></p><p class="small" id="setab" style="margin:0 0 8px"></p>
 <label class="pack">Importer un pack<input type="file" accept=".json,application/json" id="pack"></label>
-<p class="small" id="stats" role="status" style="margin:8px 0 0"></p><p class="small" style="margin:8px 0 0">Choisis « Portraits mcocgg.json », « Capacites mcocgg.json » ou « Reliques mcocgg.json ». Les portraits restent sur ton appareil et dans ton compte ; les capacités et les reliques, sur ton appareil.</p></div></details>
+<p class="small" id="stats" role="status" style="margin:8px 0 0"></p><p class="small" style="margin:8px 0 0">Choisis « Pack general mcocgg.json » pour tout importer d’un coup (portraits, capacités, reliques), ou un pack séparé. Les portraits restent sur ton appareil et dans ton compte ; les capacités et les reliques, sur ton appareil.</p></div></details>
 <details class="setsec" data-sk="ro"><summary><b>Sauvegarde du roster</b><span class="ssum" id="ssum-ro"></span></summary><div class="sbody"><p class="small" style="margin:0 0 8px">Garde une copie de ton roster dans un fichier, pour le restaurer ou le transférer.</p>
 <div class="rbtns"><button data-rexp>⬇ Exporter mon roster</button><button data-rcopy>Copier le texte</button><label class="pack" style="height:42px">⬆ Importer un roster<input type="file" accept=".json,application/json" id="rimp"></label></div>
 <p class="small" id="rmsg" role="status" style="margin:6px 0 0"></p></div></details>
@@ -8789,8 +8789,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.14'
+const APPV='3.14.1'
 const VLOG=[
+['3.14.1','29 déc. 2026','Pack général : un seul fichier, « Pack general mcocgg.json », importe d’un coup les portraits, le détail des capacités et les images des reliques (Réglages › Packs).'],
 ['3.14','29 déc. 2026','Reliques conseillées : chaque relique de stats montre ses deux stats en français avec leurs pastilles de couleur. Avec le pack « Reliques mcocgg.json » (Réglages › Packs), les fiches affichent aussi l’image de chaque relique.'],
 ['3.13.1','29 déc. 2026','Fiches : « Stats à privilégier » reprend les noms du jeu en français (Taux de coup critique, Pénétration de blocage, Adrénaline, Dégâts spéciaux…), avec une pastille de couleur par stat.'],
 ['3.13','29 déc. 2026','Pack de capacités : importe le fichier « Capacites mcocgg.json » dans Réglages › Packs et le détail des capacités de chaque champion s’affiche dans sa fiche, même hors connexion. Le fichier reste sur ton appareil.'],
@@ -9268,7 +9269,12 @@ function abStat(){const e=$('#setab');if(!e)return;const n=Object.keys(ABFR).len
 setTimeout(()=>{try{abStat()}catch(e){}},500);
 $('#pack').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;
-  f.text().then(t=>{if(t.includes('"roster-synergies"')){importRos(t);return}if(t.includes('"capacites-mcoc"')){importAb(t);return}if(t.includes('"reliques-mcoc"')){importRel(t);return}const ph=JSON.parse(t).photos;if(!ph||typeof ph!=='object')throw 0;let n=0;
+  f.text().then(t=>{if(t.includes('"roster-synergies"')){importRos(t);return}
+    if(t.includes('"pack-mcoc"')){let d;try{d=JSON.parse(t)}catch(x){d=null}if(!d||d.type!=='pack-mcoc')throw 0;const res=[];
+      if(d.photos&&typeof d.photos==='object'){let n=0;for(const[k,v]of Object.entries(d.photos))if(/^[a-z0-9-]+$/.test(k)&&typeof v==='string'&&v.startsWith('data:image/')){setPhoto(k,v);n++}res.push(`${n} portraits`);draw();sheet()}
+      if(d.abfr){importAb(JSON.stringify({type:'capacites-mcoc',abfr:d.abfr}));res.push(`${Object.keys(ABFR).length} fiches de capacités`)}
+      if(d.img&&d.rel){importRel(JSON.stringify({type:'reliques-mcoc',img:d.img,rel:d.rel}));res.push(`${Object.keys(RELPH).length} reliques`)}
+      $('#stats').textContent=res.length?`Pack général importé : ${res.join(', ')}. Tout reste sur cet appareil.`:'Ce pack général est vide.';try{abStat()}catch(x){}setTimeout(wmApply,800);return}if(t.includes('"capacites-mcoc"')){importAb(t);return}if(t.includes('"reliques-mcoc"')){importRel(t);return}const ph=JSON.parse(t).photos;if(!ph||typeof ph!=='object')throw 0;let n=0;
     for(const[k,v]of Object.entries(ph))if(/^[a-z0-9-]+$/.test(k)&&typeof v==='string'&&v.startsWith('data:image/')){setPhoto(k,v);n++}
     if(!col)$('#stats').textContent=`${n} portraits importés.`;draw();sheet();setTimeout(wmApply,800)})
   .catch(()=>{$('#stats').textContent='Ce fichier n’est pas un pack de portraits valide.'});
