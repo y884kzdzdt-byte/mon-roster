@@ -151,7 +151,7 @@ html[data-tsz=l] .band:not(#vmap),html[data-tsz=l] #fs,html[data-tsz=l] #tgpk,ht
   </div>
 </header>
 
-<nav class="tabs" aria-label="Vues"><button data-grp="carte" aria-pressed="true">Carte</button><button data-grp="champ" aria-pressed="false">Mes champions</button><button data-grp="eff" aria-pressed="false">Effets</button></nav>
+<nav class="tabs" aria-label="Vues"><button data-grp="carte" aria-pressed="true">Explorer</button><button data-grp="champ" aria-pressed="false">Mes champions</button><button data-grp="eff" aria-pressed="false">Effets</button></nav>
 <div id="pbar" class="band" hidden></div>
 <nav class="subtabs" aria-label="Sous-vues"></nav>
 <div id="mhead" hidden></div>
@@ -270,11 +270,13 @@ h3.sec{font-size:24px;margin:22px 0 8px}
 }
 </style>
 <section class="band" id="vlist" hidden></section>
+<section class="band" id="vrel" hidden></section>
 <section class="band" id="vteams" hidden></section>
 <style>
 @media (max-width:560px){.tabs button{max-width:none;font-size:14px}}
 .subtabs{display:flex;gap:4px;margin:-4px max(4vw,14px) 12px;padding:4px;background:#050507;border:1px solid var(--line);border-radius:12px}
-.subtabs[hidden]{display:none}
+.subtabs[hidden]{display:none}.subtabs:has(.subrow){flex-direction:column;gap:4px}.subrow{display:flex;gap:4px}.subrow.sub2{padding-top:4px;border-top:1px solid var(--line)}.subrow.sub2 button{min-height:34px;font-size:14px}
+.relc{list-style:none;margin:0;padding:0}.relc>li{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 8px;overflow:hidden}.relh{display:flex;align-items:center;gap:6px;width:100%;padding:9px 10px;background:none;border:0;color:inherit;text-align:left;cursor:pointer;font:inherit}.relh>span{flex:1;display:flex;flex-direction:column;line-height:1.25;margin-left:4px}.relh small{color:var(--mute);font-size:11.5px}.relh .rimg{flex-basis:56px;height:56px}.relh .sfm.bc{flex-basis:66px}.reln{font-size:12px;color:var(--gamma);white-space:nowrap}.relb{padding:4px 10px 10px;border-top:1px solid var(--line)}.relch{display:flex;align-items:center;gap:8px;width:100%;padding:6px 2px;background:none;border:0;color:inherit;text-align:left;cursor:pointer;font:inherit;border-bottom:1px solid #ffffff10}.relch:last-child{border-bottom:0}.relav{flex:0 0 38px;height:38px;border-radius:50%;background:#333 center/cover;border:2px solid var(--cc,#666);display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff}.relch b{flex:1}.relf{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}.relf button{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 10px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:inherit;font:inherit;font-size:13px;cursor:pointer}.relfs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:0}.relfs button{flex:0 0 auto}.relf button[aria-pressed=true]{border-color:var(--gamma);color:var(--gamma);box-shadow:inset 0 0 0 1px var(--gamma)}.relq{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:inherit;padding:0 12px;font:inherit;font-size:16px}
 .subtabs button{flex:1 1 0;min-height:40px;border:0;border-radius:9px;background:none;color:var(--mute);font-weight:700;font-size:15px;cursor:pointer}
 .subtabs button[aria-pressed=true]{background:var(--panel);color:var(--gamma);box-shadow:inset 0 0 0 1px var(--gamma)}
 html,body{touch-action:pan-x pan-y}
@@ -8789,8 +8791,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.14.1'
+const APPV='3.15'
 const VLOG=[
+['3.15','29 déc. 2026','L’onglet Carte devient « Explorer » : Champions (Carte ou Liste) et un nouvel onglet Reliques. Toutes les reliques, avec recherche et filtres par type et par stat, et pour chacune « 7 champions · 5 au roster ». Touche une relique pour voir les champions à qui l’associer, les tiens en premier avec rang et IP.'],
 ['3.14.1','29 déc. 2026','Pack général : un seul fichier, « Pack general mcocgg.json », importe d’un coup les portraits, le détail des capacités et les images des reliques (Réglages › Packs).'],
 ['3.14','29 déc. 2026','Reliques conseillées : chaque relique de stats montre ses deux stats en français avec leurs pastilles de couleur. Avec le pack « Reliques mcocgg.json » (Réglages › Packs), les fiches affichent aussi l’image de chaque relique.'],
 ['3.13.1','29 déc. 2026','Fiches : « Stats à privilégier » reprend les noms du jeu en français (Taux de coup critique, Pénétration de blocage, Adrénaline, Dégâts spéciaux…), avec une pastille de couleur par stat.'],
@@ -9750,9 +9753,9 @@ function pick(id){$('#res').hidden=true;$('#q').blur();
   else select(id,false,true)}
 
 /* ---- vues ---- */
-const GRPS={carte:[['map','Carte'],['list','Liste']],champ:[['ros','Mon roster'],['teams','Équipes'],['prio','Priorités d’upgrade'],['stat','Progression']],eff:[['imm','Immunités'],['deb','Débuffs infligés']],glo:[['glo','Index'],['tag','Tags']],tro:[['tro','Trophées']],set:[['set','Réglages']]};
+const GRPS={carte:[['map','Carte'],['list','Liste'],['rel','Reliques']],champ:[['ros','Mon roster'],['teams','Équipes'],['prio','Priorités d’upgrade'],['stat','Progression']],eff:[['imm','Immunités'],['deb','Débuffs infligés']],glo:[['glo','Index'],['tag','Tags']],tro:[['tro','Trophées']],set:[['set','Réglages']]};
 /* ---- personnalisation : taille du texte, écran de démarrage, onglets ---- */
-const HVL=[['map','Carte'],['list','Liste'],['teams','Équipes'],['ros','Mon roster'],['prio','Priorités d’upgrade'],['stat','Progression'],['imm','Immunités'],['deb','Débuffs'],['tro','Trophées'],['glo','Glossaire']];
+const HVL=[['map','Carte'],['list','Liste'],['rel','Reliques'],['teams','Équipes'],['ros','Mon roster'],['prio','Priorités d’upgrade'],['stat','Progression'],['imm','Immunités'],['deb','Débuffs'],['tro','Trophées'],['glo','Glossaire']];
 let hideV=(store.get('hideV',[])||[]).filter(x=>HVL.some(([k])=>k===x)),startV=store.get('startV','last'),fsz=store.get('fsz','m');
 document.documentElement.dataset.tsz=fsz;
 const hidOf=x=>hideV.includes(x)||(x==='tag'&&hideV.includes('glo'));
@@ -9776,24 +9779,54 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches(
 setTimeout(()=>{const o=store.get('setOpen',['app']);for(const d of document.querySelectorAll('#vset details.setsec'))d.open=o.includes(d.dataset.sk);applyHide()},0);
 
 const grpOf=v=>Object.keys(GRPS).find(g=>GRPS[g].some(([x])=>x===v))||'carte';
-let lastSub=store.get('lastSub',{})||{};
+let lastSub=store.get('lastSub',{})||{};let lastCh=store.get('lastCh','map');
 const MENUS=['tro','glo','set'];let backV=store.get('backV','map');
 function setView(v){if(hidOf(v))v=firstVis();setTimeout(()=>{try{drawBar()}catch(e){}},0);store.set('view',v);if(v!==view&&innerWidth<=760&&sel){sel=null}view=v;const g=grpOf(v);lastSub[g]=v;store.set('lastSub',lastSub);
   for(const b of document.querySelectorAll('[data-grp]'))b.setAttribute('aria-pressed',b.dataset.grp===g);
-  const VG=visG(g);const st=$('.subtabs');st.hidden=VG.length<2;st.innerHTML=VG.length<2?'':VG.map(([x,l])=>`<button data-view="${x}" aria-pressed="${x===v}">${l}</button>`).join('');
-  $('#vmap').hidden=v!=='map';$('#vlist').hidden=v!=='list';$('#vteams').hidden=v!=='teams';$('#vros').hidden=v!=='ros';$('#vprio').hidden=v!=='prio';$('#vstat').hidden=v!=='stat';$('#vset').hidden=v!=='set';$('#vimm').hidden=v!=='imm';$('#vdeb').hidden=v!=='deb';$('#vtag').hidden=v!=='tag';$('#vglo').hidden=v!=='glo';$('#vtro').hidden=v!=='tro';
+  const VG=visG(g);const st=$('.subtabs');
+  if(g==='carte'){const CH=VG.filter(([x])=>x!=='rel'),hasR=VG.some(([x])=>x==='rel');if(v!=='rel'){lastCh=v;store.set('lastCh',v)}
+    const r1=hasR&&CH.length?`<div class="subrow"><button data-view="${CH.some(([x])=>x===lastCh)?lastCh:CH[0][0]}" aria-pressed="${v!=='rel'}">Champions</button><button data-view="rel" aria-pressed="${v==='rel'}">Reliques</button></div>`:'';
+    const r2=v!=='rel'&&CH.length>1?`<div class="subrow sub2">${CH.map(([x,l])=>`<button data-view="${x}" aria-pressed="${x===v}">${l}</button>`).join('')}</div>`:'';
+    st.innerHTML=r1+r2;st.hidden=!(r1||r2);st.classList.toggle('two',!!(r1&&r2))}
+  else{st.classList.remove('two');st.hidden=VG.length<2;st.innerHTML=VG.length<2?'':VG.map(([x,l])=>`<button data-view="${x}" aria-pressed="${x===v}">${l}</button>`).join('')}
+  $('#vmap').hidden=v!=='map';$('#vlist').hidden=v!=='list';$('#vrel').hidden=v!=='rel';$('#vteams').hidden=v!=='teams';$('#vros').hidden=v!=='ros';$('#vprio').hidden=v!=='prio';$('#vstat').hidden=v!=='stat';$('#vset').hidden=v!=='set';$('#vimm').hidden=v!=='imm';$('#vdeb').hidden=v!=='deb';$('#vtag').hidden=v!=='tag';$('#vglo').hidden=v!=='glo';$('#vtro').hidden=v!=='tro';
   {const isM=MENUS.includes(g);if(!isM){backV=v;store.set('backV',v)}document.documentElement.classList.toggle('inmenu',isM);const mh=$('#mhead');mh.hidden=true;for(const b of document.querySelectorAll('.setb[data-grp]')){const on=isM&&b.dataset.grp===g;b.setAttribute('aria-label',on?'Fermer':({tro:'Trophées',glo:'Glossaire',set:'Réglages'})[b.dataset.grp]||'');b.title=b.getAttribute('aria-label')}
    if(false){const bl=(GRPS[grpOf(backV)]||[]).find(x=>x[0]===backV),gl={carte:'Carte',champ:'Mes champions',eff:'Effets'}[grpOf(backV)]||'';mh.innerHTML=`<button data-mback aria-label="Revenir à l’écran précédent">‹ Retour</button><span class="small">${esc(gl)}${bl&&GRPS[grpOf(backV)].length>1?' · '+esc(bl[1]):''}</span>`}}
   if(v==='map'){draw();setZoom(zoom)}render()}
 {const vs=$('#vers summary');if(vs)vs.textContent=`Version ${APPV} · Nouveautés`;const vl=$('#vlog');if(vl)vl.innerHTML=VLOG.map(([v,d,t])=>`<li><b>${v}</b> · ${d} — ${esc(t)}</li>`).join('')}
 renderMcls();
-{const v0=startV!=='last'&&!hidOf(startV)?startV:store.get('view','map');setTimeout(()=>setView(['list','teams','ros','prio','stat','set','imm','deb','tag','glo','tro'].includes(v0)?v0:'map'),0)}
+{const v0=startV!=='last'&&!hidOf(startV)?startV:store.get('view','map');setTimeout(()=>setView(['list','rel','teams','ros','prio','stat','set','imm','deb','tag','glo','tro'].includes(v0)?v0:'map'),0)}
 for(const ev of ['gesturestart','gesturechange'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
 document.addEventListener('dblclick',e=>{if(!e.target.closest('.wrap'))e.preventDefault()},{passive:false});
 document.addEventListener('click',e=>{if(e.target.closest('[data-mback]')){setView(backV||'map');return}const b=e.target.closest('.tabs [data-grp],.setb');if(b){const g=b.dataset.grp;if(MENUS.includes(g)&&grpOf(view)===g){setView(backV||'map');return}setView(lastSub[g]&&grpOf(lastSub[g])===g&&!hidOf(lastSub[g])?lastSub[g]:(visG(g)[0]||GRPS[g][0])[0])}});
 document.querySelector('.subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)setView(b.dataset.view)});
-function render(){if(view==='list')renderList();if(view==='teams')renderTeams();if(view==='ros')renderRos();if(view==='prio')renderPrio();if(view==='stat')renderStat();if(view==='set')renderSet();if(view==='imm'||view==='deb'||view==='tag')renderEff(view);if(view==='glo')renderGlo();if(view==='tro')renderTro();sheet()}
+function render(){if(view==='list')renderList();if(view==='rel')renderRel();if(view==='teams')renderTeams();if(view==='ros')renderRos();if(view==='prio')renderPrio();if(view==='stat')renderStat();if(view==='set')renderSet();if(view==='imm'||view==='deb'||view==='tag')renderEff(view);if(view==='glo')renderGlo();if(view==='tro')renderTro();sheet()}
 
+const RELN=["Ant-Man Battlecast", "Armoured Cosmic Relic of Blocking", "Armoured Cosmic Relic of Ferocity", "Armoured Cosmic Relic of Finesse", "Armoured Cosmic Relic of Insulation", "Armoured Cosmic Relic of Talent", "Armoured Mutant Relic of Blocking", "Armoured Mutant Relic of Ferocity", "Armoured Mutant Relic of Insulation", "Armoured Mutant Relic of Penetration", "Armoured Mutant Relic of Toughness", "Armoured Mystic Relic of Blocking", "Armoured Mystic Relic of Blunting", "Armoured Mystic Relic of Ferocity", "Armoured Mystic Relic of Impact", "Armoured Mystic Relic of Talent", "Black Panther Battlecast", "Black Widow Battlecast", "Captain America (WWII) Battlecast", "Conductive Mutant Relic of Ferocity", "Conductive Mutant Relic of Impact", "Conductive Mutant Relic of Insulation", "Conductive Mutant Relic of Protection", "Conductive Mutant Relic of Toughness", "Conductive Mystic Relic of Blocking", "Conductive Mystic Relic of Blunting", "Conductive Mystic Relic of Ferocity", "Conductive Mystic Relic of Impact", "Conductive Mystic Relic of Talent", "Cruel Skill Relic of Conduction", "Cruel Skill Relic of Finesse", "Cruel Skill Relic of Impact", "Cruel Skill Relic of Protection", "Cruel Skill Relic of Toughness", "Cruel Tech Relic of Finesse", "Cruel Tech Relic of Insulation", "Cruel Tech Relic of Protection", "Cruel Tech Relic of Talent", "Cruel Tech Relic of Toughness", "Expert Mutant Relic of Blocking", "Expert Mutant Relic of Ferocity", "Expert Mutant Relic of Insulation", "Expert Mutant Relic of Penetration", "Expert Mutant Relic of Toughness", "Gambit Battlecast", "Gamora Battlecast", "Ghost Rider Battlecast", "Green Goblin Battlecast", "H.E.R.B.I.E. (Stellar-Nullifier)", "Hulk Battlecast", "Hulkbuster Battlecast", "Impactful Science Relic of Blocking", "Impactful Science Relic of Blunting", "Impactful Science Relic of Conduction", "Impactful Science Relic of Protection", "Impactful Science Relic of Toughness", "Impactful Tech Relic of Blunting", "Impactful Tech Relic of Conduction", "Impactful Tech Relic of Penetration", "Impactful Tech Relic of Protection", "Impactful Tech Relic of Toughness", "Insulated Mystic Relic of Blunting", "Insulated Mystic Relic of Ferocity", "Insulated Mystic Relic of Finesse", "Insulated Mystic Relic of Protection", "Insulated Mystic Relic of Toughness", "Insulated Science Relic of Blocking", "Insulated Science Relic of Blunting", "Insulated Science Relic of Conduction", "Insulated Science Relic of Protection", "Insulated Science Relic of Toughness", "Insulated Skill Relic of Conduction", "Insulated Skill Relic of Finesse", "Insulated Skill Relic of Impact", "Insulated Skill Relic of Protection", "Insulated Skill Relic of Toughness", "Insulated Tech Relic of Blunting", "Insulated Tech Relic of Conduction", "Insulated Tech Relic of Penetration", "Insulated Tech Relic of Protection", "Insulated Tech Relic of Toughness", "Iron Fist Battlecast", "Juggernaut Battlecast", "Mister Sinister Battlecast", "Ms. Marvel Battlecast", "Piercing Cosmic Relic of Blocking", "Piercing Cosmic Relic of Ferocity", "Piercing Cosmic Relic of Finesse", "Piercing Cosmic Relic of Insulation", "Piercing Cosmic Relic of Talent", "Precise Skill Relic of Blunting", "Precise Skill Relic of Ferocity", "Precise Skill Relic of Insulation", "Precise Skill Relic of Protection", "Precise Skill Relic of Talent", "Scarlet Witch Battlecast", "Sentinel Battlecast", "Shielded Cosmic Relic of Conduction", "Shielded Cosmic Relic of Ferocity", "Shielded Cosmic Relic of Impact", "Shielded Cosmic Relic of Penetration", "Shielded Cosmic Relic of Protection", "Shielded Mystic Relic of Blunting", "Shielded Mystic Relic of Ferocity", "Shielded Mystic Relic of Finesse", "Shielded Mystic Relic of Insulation", "Shielded Mystic Relic of Protection", "Shielded Science Relic of Blunting", "Shielded Science Relic of Ferocity", "Shielded Science Relic of Finesse", "Shielded Science Relic of Insulation", "Shielded Science Relic of Protection", "Spider-Man 2099 Battlecast", "Storm Battlecast", "Sturdy Cosmic Relic of Conduction", "Sturdy Cosmic Relic of Ferocity", "Sturdy Cosmic Relic of Impact", "Sturdy Cosmic Relic of Penetration", "Sturdy Cosmic Relic of Protection", "Sturdy Mutant Relic of Ferocity", "Sturdy Mutant Relic of Impact", "Sturdy Mutant Relic of Insulation", "Sturdy Mutant Relic of Protection", "Sturdy Mutant Relic of Toughness", "Sturdy Tech Relic of Finesse", "Sturdy Tech Relic of Insulation", "Sturdy Tech Relic of Protection", "Sturdy Tech Relic of Talent", "Sturdy Tech Relic of Toughness", "The Cosmic Egg", "Thor Battlecast", "Tough Science Relic of Blunting", "Tough Science Relic of Ferocity", "Tough Science Relic of Finesse", "Tough Science Relic of Insulation", "Tough Science Relic of Protection", "Tough Skill Relic of Blunting", "Tough Skill Relic of Ferocity", "Tough Skill Relic of Insulation", "Tough Skill Relic of Protection", "Tough Skill Relic of Talent", "Valkyrie Battlecast", "Venom Battlecast", "Vision Battlecast", "Winter Soldier Battlecast", "Wolverine Battlecast"];
+let relQ='',relT=store.get('relT','all'),relS=store.get('relS',''),relOpen='';
+let RELCH=null;function relChamps(){if(RELCH)return RELCH;RELCH={};for(const[id,L]of Object.entries(XD.rel||{}))if(N.has(id))for(const r of L)(RELCH[r]||(RELCH[r]=[])).push(id);return RELCH}
+function renderRel(){const el=$('#vrel');if(!el)return;const RC=relChamps(),q=nrm(relQ);
+  const typ=r=>/Battlecast/.test(r)?'bc':relStats(r)?'st':'sp';
+  const used=[...new Set(RELN.flatMap(r=>relStats(r)||[]))].sort((a,b)=>(SFFR[a]||a).localeCompare(SFFR[b]||b,'fr'));
+  const L=RELN.filter(r=>(relT==='all'||(relT==='bc'?typ(r)==='bc':typ(r)!=='bc'))&&(!relS||(relStats(r)||[]).includes(relS))&&(!q||nrm(r+' '+(relStats(r)||[]).map(k=>SFFR[k]).join(' ')).includes(q)));
+  const own=id=>ros[id];
+  const champ=id=>{const n=N.get(id),r=own(id),p=photo(id);return `<button class="relch" data-relgo="${id}"><i class="relav" style="--cc:${CCOL[classOf(id)]||'#666'};${p?`background-image:url('${p}')`:''}">${p?'':esc(n.name.slice(0,2))}</i><b>${esc(n.name)}</b>${r?`<span class="ctro">★ R${r[0]}${r[1]?' · A'+r[1]:''} · ${fmtN(r[2]||0)} IP</span>`:''}</button>`};
+  const card=r=>{const st=relStats(r),im=RELPH[r],ch=(RC[r]||[]).slice().sort((a,b)=>(!!own(b)-!!own(a))||((own(b)||[0,0,0])[2]-(own(a)||[0,0,0])[2])||N.get(a).name.localeCompare(N.get(b).name,'fr')),mine=ch.filter(own).length,op=relOpen===r;
+    const vis=im&&/^data:image\//.test(im)?`<i class="rimg" style="background-image:url('${im}')"></i>`:st?sfMini(st[0])+sfMini(st[1]):'<i class="sfm bc">★</i>';
+    const sub=st?`<small class="rst">${sfDot(st[0])}${esc(SFFR[st[0]])}</small><small class="rst">${sfDot(st[1])}${esc(SFFR[st[1]])}</small>`:`<small>${typ(r)==='bc'?'Relique Battlecast':'Relique spéciale'}</small>`;
+    return `<li><button class="relh" data-relop="${esc(r)}" aria-expanded="${op}">${vis}<span><b>${esc(r)}</b>${sub}</span><span class="reln">${ch.length?`${ch.length} champion${ch.length>1?'s':''}${mine?`<br>${mine} au roster`:''}`:''}</span></button>${op?`<div class="relb">${ch.length?ch.map(champ).join(''):'<p class="small">Aucun champion conseillé pour cette relique sur mcoc.gg.</p>'}</div>`:''}</li>`};
+  const tb=(k,l)=>`<button data-relt="${k}" aria-pressed="${relT===k}">${l}</button>`;
+  el.innerHTML=`<input class="relq" id="relq" type="search" placeholder="Chercher une relique ou une stat" value="${esc(relQ)}" autocomplete="off">
+  <div class="relf">${tb('all','Toutes')}${tb('st','Stats')}${tb('bc','Battlecast')}</div>
+  <div class="relf relfs">${used.map(k=>`<button data-rels="${k}" aria-pressed="${relS===k}">${sfDot(k)}${esc(SFFR[k]||k)}</button>`).join('')}</div>
+  <p class="small">${L.length} relique${L.length>1?'s':''}${Object.keys(RELPH).length?'':' · importe le pack de reliques (Réglages › Packs) pour voir leurs images'}. Touche une relique pour voir à quels champions l’associer.</p>
+  <ul class="relc">${L.map(card).join('')}</ul>`}
+document.addEventListener('input',e=>{if(e.target.id==='relq'){relQ=e.target.value;const p=e.target.selectionStart;renderRel();const i=$('#relq');i.focus();try{i.setSelectionRange(p,p)}catch(x){}}});
+document.addEventListener('click',e=>{const t=e.target;let b;
+  if(b=t.closest('[data-relt]')){relT=b.dataset.relt;store.set('relT',relT);renderRel();return}
+  if(b=t.closest('[data-rels]')){relS=relS===b.dataset.rels?'':b.dataset.rels;store.set('relS',relS);renderRel();return}
+  if(b=t.closest('[data-relop]')){const r=b.dataset.relop;relOpen=relOpen===r?'':r;renderRel();const o=[...document.querySelectorAll('#vrel [data-relop]')].find(x=>x.dataset.relop===r);if(o&&relOpen)o.scrollIntoView({block:'nearest'});return}
+  if(b=t.closest('[data-relgo]')){openFs(b.dataset.relgo)}});
 function renderMcls(){const el=$('#mcls');if(!el)return;
   const ch=(k,l)=>`<button data-mcl="${k}" aria-pressed="${MC.has(k)}" data-cc style="--cc:${CCOL[k]}">${l}</button>`;
   el.innerHTML=`<button data-clsgrp aria-pressed="${grpCls}" title="Regrouper les portraits par classe">${grpCls?'▦ Groupés':'▦ Grouper'}</button>`+QEN.map(c=>ch(c,c)).join('')}
