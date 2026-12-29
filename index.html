@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <meta name="apple-mobile-web-app-title" content="Mon Roster">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0b0912">
 <link rel="manifest" href="manifest.json">
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
@@ -134,7 +134,7 @@ html[data-tsz=l] .band:not(#vmap),html[data-tsz=l] #fs,html[data-tsz=l] #tgpk,ht
 <body>
 
 <style>
-.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;padding-bottom:10px}header.band.top{padding-top:calc(clamp(14px,3vw,28px) + 14px)}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;padding-bottom:10px}header.band.top{padding-top:calc(clamp(14px,3vw,28px) + 14px + env(safe-area-inset-top))}
 .top h1{font-size:clamp(30px,6vw,46px);font-weight:800;flex:1 1 100%;text-align:center}
 .top h1 span{color:var(--gamma)}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 320px}
@@ -8791,8 +8791,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.15.1'
+const APPV='3.15.2'
 const VLOG=[
+['3.15.2','29 déc. 2026','iPhone : le haut de l’écran, derrière l’heure et la batterie, prend la couleur du thème au lieu de rester sombre.'],
 ['3.15.1','29 déc. 2026','Progression : les jours suivent l’heure de Paris (une modification après minuit compte bien pour le nouveau jour), et les montées faites le jour où le suivi a commencé sont maintenant prises en compte dans la courbe.'],
 ['3.15','29 déc. 2026','L’onglet Carte devient « Explorer » : Champions (Carte ou Liste) et un nouvel onglet Reliques. Toutes les reliques, avec recherche et filtres par type et par stat, et pour chacune « 7 champions · 5 au roster ». Touche une relique pour voir les champions à qui l’associer, les tiens en premier avec rang et IP.'],
 ['3.14.1','29 déc. 2026','Pack général : un seul fichier, « Pack general mcocgg.json », importe d’un coup les portraits, le détail des capacités et les images des reliques (Réglages › Packs).'],
@@ -9538,7 +9539,7 @@ function wmApply(){let el=document.getElementById('wm');if(!el){el=document.crea
   const g=$('#wmg');if(g){g.querySelectorAll('[data-wmo]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.wmo==='1')===wmOn));const pu=k&&wmPick(k),uu=g.querySelector('u');if(uu)uu.style.backgroundImage=pu?`url("${pu}")`:''}}
 document.addEventListener('click',e=>{const b=e.target.closest('#wmg [data-wmo]');if(!b)return;wmOn=b.dataset.wmo==='1';store.set('wmOn',wmOn);wmApply();try{sumSet()}catch(x){}});
 setTimeout(wmApply,1200);setTimeout(wmApply,4000);
-function setSkin(k){if(!thValid(k)||!thOpen(k))k='neon';if(k==='neon')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=k;store.set('skin',k);document.querySelectorAll('#thg [data-skin]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===k));try{wmApply()}catch(e){}}
+function setSkin(k){if(!thValid(k)||!thOpen(k))k='neon';try{const t=THX[k],mc=document.querySelector('meta[name=theme-color]');if(mc)mc.content=t?(THG[k]||t[2]):(k==='clair'?'#f6f4fa':'#0b0912')}catch(e){}if(k==='neon')delete document.documentElement.dataset.skin;else document.documentElement.dataset.skin=k;store.set('skin',k);document.querySelectorAll('#thg [data-skin]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.skin===k));try{wmApply()}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('#thg [data-skin]');if(!b)return;if(b.classList.contains('lk')){const m=$('#thmsg');if(m)m.closest('#thg').querySelector('.thlk')&&(m.closest('#thg').querySelector('.thlk').after(m));if(m)m.textContent='🔒 '+THX[b.dataset.skin][0]+' : '+thCond(b.dataset.skin);return}setSkin(b.dataset.skin)});
 setTimeout(()=>setSkin(store.get('skin','neon')),0);
 
