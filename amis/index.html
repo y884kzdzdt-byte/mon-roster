@@ -128,7 +128,16 @@ html[data-tsz=l] .band:not(#vmap),html[data-tsz=l] #fs,html[data-tsz=l] #tgpk,ht
 .sbar .stop{position:absolute;left:50%;transform:translateX(-50%);top:14px;min-height:34px!important;padding:0 14px;border-radius:17px!important;border:1px solid var(--gamma)!important;color:var(--gamma)!important;font-size:14px!important}.sbar .stop[hidden]{display:none}
 #fstop{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1001;width:52px;height:52px;border-radius:50%;border:2px solid var(--gamma);background:var(--panel,#111);color:var(--gamma);font-size:24px;font-weight:800;box-shadow:0 6px 20px #000a}#fstop[hidden]{display:none}
 html.ro #vros .rtools,html.ro #vteams .srow,html.ro #vteams [data-tnew],html.ro #vteams [data-tadd],html.ro #vteams .slot .x,html.ro #vteams [data-buse],html.ro #vprio .srow,html.ro #vprio [data-pdel],html.ro #vros .star,html.ro #vprio .tgp{display:none!important}html.ro #vteams #tname{pointer-events:none}
-#zfs{display:grid;place-items:center}html.mapfs #vmap .mapbox{position:fixed;inset:0;z-index:24;margin:0;border-radius:0;border:0}html.mapfs #vmap .wrap{height:100vh;height:100dvh;display:flex;margin-right:calc(env(safe-area-inset-right) + 62px)}html.mapfs #map{margin:auto;flex:none}html.mapfs body{overflow:hidden}html.mapfs #vmap .zoom{top:calc(env(safe-area-inset-top) + 10px);right:calc(env(safe-area-inset-right) + 10px)}html.mapfs #totop,html.mapfs #vmap .sidet{display:none!important}
+#zfs{display:grid;place-items:center}html.mapfs #vmap .mapbox{position:fixed;inset:0;z-index:24;margin:0;border-radius:0;border:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box}html.mapfs #vmap .wrap{height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;margin-right:calc(env(safe-area-inset-right) + 62px)}html.mapfs.fsoff #vmap .wrap{margin-right:0}html.mapfs #map{margin:auto;flex:none}html.mapfs body{overflow:hidden}html.mapfs #vmap .zoom{top:calc(env(safe-area-inset-top) + 10px);right:calc(env(safe-area-inset-right) + 10px)}html.mapfs #totop,html.mapfs #vmap .sidet{display:none!important}
+#fstools{display:none}html.mapfs #fstools{display:flex;flex-direction:column;gap:6px;align-items:center;order:9}html.mapfs #vmap .zoom{bottom:calc(env(safe-area-inset-bottom) + 10px);overflow-y:auto;scrollbar-width:none}html.mapfs #vmap .zoom::-webkit-scrollbar{display:none}
+#fsarr{display:none}html.mapfs #fsarr{display:grid;place-items:center;order:-6;height:30px!important;font-size:14px!important}html.mapfs.fsoff #vmap .zoom>*:not(#fsarr){display:none!important}html.mapfs.fsoff #vmap .zoom{bottom:auto;background:none}html.mapfs.fsoff #fsarr{opacity:.85}
+html.mapfs #zfs{order:-1}html.mapfs #zin{order:-4}html.mapfs #zout{order:-3}html.mapfs #zfit{order:-2}
+#vmap #fstools .fst{width:44px!important;height:30px!important;border-radius:10px!important;border:1px solid var(--bd,var(--line))!important;background:var(--box,var(--panel))!important;color:var(--ink)!important;font:800 12px/1 'Saira Condensed',sans-serif!important;padding:0!important;flex:none}
+#vmap #fstools .fst[aria-pressed=true]{border-color:var(--gamma)!important;color:var(--gamma)}
+#vmap #fstools .fst.fsc{border:2px solid var(--c)!important;color:var(--c)!important;opacity:.55}#vmap #fstools .fst.fsc[aria-pressed=true]{background:var(--c)!important;color:#000!important;opacity:1!important;border-color:var(--c)}
+#vmap #fstools .fst.fsm{border:2.5px dashed var(--c)!important;background:color-mix(in srgb,var(--c) 22%,transparent)!important;height:26px}#vmap #fstools .fst.fsk{border:2px solid var(--c)!important;background:color-mix(in srgb,var(--c) 30%,transparent)!important;height:26px}
+#vmap #fstools .fst.fsm[aria-pressed=false],#vmap #fstools .fst.fsk[aria-pressed=false]{opacity:.28!important;background:none}
+.fst svg{display:block;margin:auto}#vmap #fstools .fst.fsc{height:34px!important}#vmap #fstools .fst.fsm,#vmap #fstools .fst.fsk{height:22px!important}html.mapfs #vmap .zoom{gap:5px!important}html.mapfs #fstools{gap:5px!important}.fsep{display:block;width:30px;height:1px;background:var(--bd,#555);margin:3px 0;flex:none}
 .nwp{margin:6px 0 0;line-height:1.4}.nwp+.nwp{padding-top:6px;border-top:1px solid color-mix(in srgb,var(--ink,#fff) 10%,transparent)}.nwp b{color:var(--gamma)}
 .ucb{margin:0 0 8px;display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--bd,var(--line));background:none;color:var(--ink);font:600 13px inherit;font-family:inherit;white-space:nowrap}.ucx{width:20px;height:20px;border-radius:5px;border:2px solid var(--gamma);display:grid;place-items:center;color:var(--bg,#111);font-size:13px;font-weight:900;line-height:1}.ucb[aria-checked=true] .ucx{background:var(--gamma)}
 html:not(.land) #vmap>.legend{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 max(4vw,14px);margin:0 0 8px;gap:6px}html:not(.land) #vmap>.legend::-webkit-scrollbar{display:none}html:not(.land) #vmap>.legend button{flex:none;min-height:34px;padding:0 11px;font-size:13px}html:not(.land) #vmap>.legend .lgsep{flex:0 0 1px;align-self:stretch;height:auto;background:var(--bd,#444);margin:4px 2px}
@@ -203,6 +212,7 @@ html:not(.land) #vmap>.legend{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:n
       <button id="zin" aria-label="Zoomer">+</button>
       <button id="zout" aria-label="Dézoomer">−</button>
       <button id="zfit" aria-label="Tout voir">◎</button>
+      <button id="fsarr" aria-label="Replier le panneau" aria-expanded="true">▶</button><div id="fstools" aria-label="Affichage de la carte"></div>
       <button id="zfs" aria-label="Plein écran" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
     </div>
   </div>
@@ -8817,8 +8827,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.22.1'
+const APPV='3.23'
 const VLOG=[
+['3.23','30 déc. 2026','Carte en plein écran : la carte remplit toute la hauteur, aussi en mode Grouper, et commence sous l’heure et la batterie. Colonne d’outils, repliable avec la flèche ▶ / ◀ (la carte prend alors toute la largeur) : ▦ Grouper, les 6 classes à mettre en avant (avec leur logo), et des pastilles pour afficher ou masquer chaque type de lien (pointillés : Efficace contre, Contré par, Bons choix ; pleines : catégories de synergies).'],
 ['3.22.1','29 déc. 2026','Joueurs : quand tu regardes le roster d’un autre joueur, tout est en lecture seule. Impossible d’ajouter ou retirer un champion, de changer un rang, une équipe, une priorité ou un favori.'],
 ['3.22','29 déc. 2026','Carte : bouton plein écran sous ◎. La carte prend tout l’écran et la bulle s’étire en rectangle : portraits plus gros, moins de dézoom. Avec « Grouper », les classes se rangent en 6 cases rectangulaires. Le même bouton la remet en place. Boutons : colonne à part en plein écran, aucun portrait dessous. Portraits : écart minimum garanti en plein écran. Réglages : explication du décor en deux lignes.'],
 ['3.21.1','29 déc. 2026','Mon roster : la classe n’est plus écrite sous chaque champion, la couleur du contour suffit. Explorer › Liste : plusieurs classes à la fois, combinables avec Favoris. Quoi de neuf : un paragraphe par sujet.'],
@@ -9088,7 +9099,7 @@ const POS={"n":371,"box":{"W":2797,"H":2520},"p":{"abomination":[2379,1220],"abo
 let grpCls=store.get('grpCls',false);
 const usePos=P=>{if(P.n===nodes.length&&nodes.every(n=>P.p[n.id])){for(const n of nodes){n.x=P.p[n.id][0];n.y=P.p[n.id][1]}return P.box}return null};
 let box=usePos(POS)||layout();
-function setGrp(on){try{if(RECT0){nodes.forEach((n,i)=>{n.x=RECT0.p[i][0];n.y=RECT0.p[i][1]});box=RECT0.box;if(RECT0.pie!==undefined)PIE=RECT0.pie;RECT0=null}}catch(e){}grpCls=on;store.set('grpCls',on);box=on?layoutPie():(usePos(POS)||layout());if(svg)svg.setAttribute('viewBox',`0 0 ${box.W} ${box.H}`);draw();try{renderMcls();fit();if(document.documentElement.classList.contains('mapfs')){mapRect(true);fit()}}catch(e){}}
+function setGrp(on){try{if(RECT0){nodes.forEach((n,i)=>{n.x=RECT0.p[i][0];n.y=RECT0.p[i][1]});box=RECT0.box;if(RECT0.pie!==undefined)PIE=RECT0.pie;RECT0=null}}catch(e){}grpCls=on;store.set('grpCls',on);box=on?layoutPie():(usePos(POS)||layout());if(svg)svg.setAttribute('viewBox',`0 0 ${box.W} ${box.H}`);draw();try{renderMcls();fit();fsTools();if(document.documentElement.classList.contains('mapfs')){mapRect(true);fit()}}catch(e){}}
 
 /* ---- state ---- */
 let MTH=new Set(store.get('hiddenMt',[])),hidden=new Set(store.get('hiddenCats',[])),sel=null,query='',zoom=1;
@@ -9309,7 +9320,23 @@ const ROSEL='#vros [data-radd],#vros [data-rr],#vros button[data-ra],#vros [data
 function roNote(){try{gNote('Lecture seule : tu regardes le roster d’un autre joueur. Touche ton rond en haut à gauche pour revenir au tien.')}catch(e){}}
 for(const ev of ['click','pointerdown','focusin','change','input','dragstart'])document.addEventListener(ev,e=>{if(!FB.viewing)return;const t=e.target.closest&&e.target.closest(ROSEL);if(!t)return;
   e.preventDefault();e.stopImmediatePropagation();if(ev==='focusin'&&t.blur)t.blur();if(ev==='click'||ev==='focusin')roNote()},true);
+const CLIC={'Cosmique':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l2.3 7.2 7.2 2.3-7.2 2.3L12 21.5l-2.3-7.2L2.5 12l7.2-2.3z"/><circle cx="19" cy="5" r="1" fill="currentColor" stroke="none"/><circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"/></svg>', 'Techno':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><rect x="10" y="10" width="4" height="4" fill="currentColor" stroke="none"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>', 'Mutant':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2c0 5 10 5 10 10S7 17 7 22M17 2c0 5-10 5-10 10s10 5 10 10"/><path d="M8.5 5h7M8.5 19h7M10 9.5h4M10 14.5h4"/></svg>', 'Science':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="7" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M8.6 7h6.8M7.3 9.3l3.4 6.4M16.7 9.3l-3.4 6.4"/></svg>', 'Mystique':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 3.2l5.2 15.9L3.7 9.3h16.6L6.8 19.1z"/></svg>', 'Virtuose':'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="14" r="7"/><circle cx="10" cy="14" r="3.2"/><path d="M10 14L21 3M16.5 3H21v4.5"/></svg>'};
 let RECT0=null;
+function fsTools(){const el=$('#fstools');if(!el)return;const used=new Set(edges.flatMap(e=>e.cats));
+  const MTL=[['win','Efficace contre','#ff3b3b'],['lose','Contré par','#3aa0ff'],['calc','Bons choix contre lui','#f2c200']];
+  el.innerHTML=`<button class="fst" data-fst="grp" aria-pressed="${grpCls}" aria-label="Grouper par classe" title="Grouper par classe">▦</button><i class="fsep"></i>`
+   +QEN.map(c=>`<button class="fst fsc" data-fsc="${c}" style="--c:${CCOL[c]}" aria-pressed="${MC.has(c)}" aria-label="${c}" title="${c}">${CLIC[c]||c.slice(0,3)}</button>`).join('')+'<i class="fsep"></i>'
+   +MTL.map(([k,l,c])=>`<button class="fst fsm" data-fsm="${k}" style="--c:${c}" aria-pressed="${!MTH.has(k)}" aria-label="${l}" title="${l}"></button>`).join('')
+   +Object.entries(CATS).filter(([k])=>used.has(k)).map(([k,v])=>`<button class="fst fsk" data-fsk="${k}" style="--c:${COL[k]}" aria-pressed="${!hidden.has(k)}" aria-label="${esc(v)}" title="${esc(v)}"></button>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('#fstools .fst');if(!b)return;e.preventDefault();
+  if(b.dataset.fst){setGrp(!grpCls)}
+  else if(b.dataset.fsc){const k=b.dataset.fsc;MC.has(k)?MC.delete(k):MC.add(k);store.set('mapClsS',[...MC]);renderMcls();draw()}
+  else if(b.dataset.fsm){const k=b.dataset.fsm;MTH.has(k)?MTH.delete(k):MTH.add(k);store.set('hiddenMt',[...MTH]);legend();draw()}
+  else if(b.dataset.fsk){const k=b.dataset.fsk;hidden.has(k)?hidden.delete(k):hidden.add(k);store.set('hiddenCats',[...hidden]);legend();draw();try{sheet()}catch(x){}}
+  fsTools()});
+function fsFill(A){const k=A*box.W/box.H;if(Math.abs(k-1)<.02)return;
+  if(k>1){for(const n of nodes)n.y*=k;box.H*=k;if(PIE&&PIE.grid)for(const q of PIE.grid){q.y*=k;q.h*=k}}
+  else{const kx=1/k;for(const n of nodes)n.x*=kx;box.W*=kx;if(PIE&&PIE.grid)for(const q of PIE.grid){q.x*=kx;q.w*=kx}}}
 function relaxNodes(md,W,H,m){const cs=md,it=60;for(let k=0;k<it;k++){const G=new Map(),key=(x,y)=>x+','+y;let moved=0;
     for(const n of nodes){const gx=Math.floor(n.x/cs),gy=Math.floor(n.y/cs),kk=key(gx,gy);(G.get(kk)||G.set(kk,[]).get(kk)).push(n)}
     for(const n of nodes){const gx=Math.floor(n.x/cs),gy=Math.floor(n.y/cs);for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++){const L=G.get(key(gx+dx,gy+dy));if(!L)continue;
@@ -9318,7 +9345,7 @@ function relaxNodes(md,W,H,m){const cs=md,it=60;for(let k=0;k<it;k++){const G=ne
     for(const n of nodes){n.x=Math.min(W-m,Math.max(m,n.x));n.y=Math.min(H-m,Math.max(m,n.y))}
     if(!moved)break}}
 function mapRect(on){try{
-  if(on&&!RECT0&&grpCls){const A=(wrap.clientHeight||800)/(wrap.clientWidth||390);RECT0={p:nodes.map(n=>[n.x,n.y]),box,pie:PIE};box=layoutGrid(A)}
+  if(on&&!RECT0&&grpCls){const A=(wrap.clientHeight||800)/(wrap.clientWidth||390);RECT0={p:nodes.map(n=>[n.x,n.y]),box,pie:PIE};box=layoutGrid(A);fsFill(A)}
   else if(on&&!RECT0&&!grpCls){const W0=wrap.clientWidth||390,H0=wrap.clientHeight||800,A=H0/W0;
     let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const n of nodes){x0=Math.min(x0,n.x);x1=Math.max(x1,n.x);y0=Math.min(y0,n.y);y1=Math.max(y1,n.y)}
     const cx=(x0+x1)/2,cy=(y0+y1)/2;const ds=nodes.map(n=>Math.hypot(n.x-cx,n.y-cy)).sort((p,q)=>p-q);const r=Math.max(1,ds[Math.floor(ds.length*.95)]||1);
@@ -9327,11 +9354,14 @@ function mapRect(on){try{
     for(const n of nodes){let u=(n.x-cx)/r,v=(n.y-cy)/r;const d=Math.hypot(u,v);if(d>.999){u*=.999/d;v*=.999/d}
       const X=.5*sq(2+u*u-v*v+S2*u)-.5*sq(2+u*u-v*v-S2*u),Y=.5*sq(2-u*u+v*v+S2*v)-.5*sq(2-u*u+v*v-S2*v);
       n.x=m+a+X*a;n.y=m+b+Y*b}
-    box={W:2*a+2*m,H:2*b+2*m};relaxNodes(2*R+14,box.W,box.H,R+8)}
+    box={W:2*a+2*m,H:2*b+2*m};relaxNodes(2*R+14,box.W,box.H,R+8);fsFill(A)}
   else if(!on&&RECT0){nodes.forEach((n,i)=>{n.x=RECT0.p[i][0];n.y=RECT0.p[i][1]});box=RECT0.box;if(RECT0.pie!==undefined)PIE=RECT0.pie;RECT0=null}
   else return;
   svg.setAttribute('viewBox',`0 0 ${box.W} ${box.H}`);draw()}catch(e){}}
-$('#zfs').onclick=()=>{const on=!document.documentElement.classList.contains('mapfs');document.documentElement.classList.toggle('mapfs',on);const b=$('#zfs');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Quitter le plein écran':'Plein écran');b.innerHTML=on?'<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5\"/></svg>':'<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5\"/></svg>';try{if(on&&document.fullscreenEnabled&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}setTimeout(()=>{try{mapRect(on);fit()}catch(e){}},80)};
+$('#zfs').onclick=()=>{const on=!document.documentElement.classList.contains('mapfs');document.documentElement.classList.toggle('mapfs',on);const b=$('#zfs');b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?'Quitter le plein écran':'Plein écran');b.innerHTML=on?'<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5\"/></svg>':'<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5\"/></svg>';try{if(on&&document.fullscreenEnabled&&!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});if(!on&&document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}setTimeout(()=>{try{mapRect(on);fit();fsTools()}catch(e){}},80)};
+$('#fsarr').onclick=()=>{const off=!document.documentElement.classList.contains('fsoff');document.documentElement.classList.toggle('fsoff',off);store.set('fsOff',off);const a=$('#fsarr');a.textContent=off?'◀':'▶';a.setAttribute('aria-expanded',!off);a.setAttribute('aria-label',off?'Ouvrir le panneau':'Replier le panneau');setTimeout(()=>{try{mapRect(false);mapRect(true);fit()}catch(e){}},60)};
+if(store.get('fsOff',false)===true){document.documentElement.classList.add('fsoff');const a=$('#fsarr');a.textContent='◀';a.setAttribute('aria-expanded','false');a.setAttribute('aria-label','Ouvrir le panneau')}
+addEventListener('resize',()=>{if(!document.documentElement.classList.contains('mapfs'))return;clearTimeout(mapRect.t);mapRect.t=setTimeout(()=>{try{mapRect(false);mapRect(true);fit()}catch(e){}},250)});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.documentElement.classList.contains('mapfs'))$('#zfs').click()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.documentElement.classList.contains('mapfs')&&!document.fullscreenElement)$('#zfs').click()});
 
