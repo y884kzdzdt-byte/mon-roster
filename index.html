@@ -453,6 +453,7 @@ html,body{touch-action:pan-x pan-y}
 .pager>button:disabled{opacity:.3}
 .pager .dots{flex:1;min-width:0;display:flex;gap:6px}
 .pager .dots button{flex:1 1 0;min-width:0;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:13px;cursor:pointer;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pager.tfun>button{display:none}.pager.tfun .dots{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 1px}.pager.tfun .dots::-webkit-scrollbar{display:none}.pager.tfun .dots button{flex:none;max-width:none;overflow:visible;text-overflow:clip;padding:0 14px;scroll-snap-align:center}
 .pager .dots button[aria-pressed=true]{border-color:var(--cc);box-shadow:inset 0 0 0 2px var(--cc);font-weight:700}
 .slots.inl{animation:inl .18s ease-out}.slots.inr{animation:inr .18s ease-out}
 @keyframes inl{from{transform:translateX(30px);opacity:.3}to{transform:none;opacity:1}}
@@ -8913,8 +8914,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.28.2'
+const APPV='3.28.3'
 const VLOG=[
+['3.28.3','30 déc. 2026','Équipes libres : les équipes sont sur une ligne qui défile à gauche et à droite, avec leur nom en entier.'],
 ['3.28.2','30 déc. 2026','Duel : sur iPhone, le fond partagé entre les deux classes reste maintenant fixe à l’écran (il s’étirait sur toute la page et on ne voyait que la première couleur). Phrase du réglage simplifiée.'],
 ['3.28.1','30 déc. 2026','Thèmes À mériter : le titre en métal n’est plus coupé sur le dernier R. Duel : son réglage, plus court, est rangé sous la case Duel dans Classes.'],
 ['3.28','30 déc. 2026','Duel : option « Deux classes différentes » pour aller chercher l’adversaire dans une autre classe. Noël : les flocons tombent du haut de l’écran (sauf avec « Animations réduites »). À mériter : thèmes plus prestigieux, avec reflets métalliques, paillettes qui scintillent et titre et onglets en métal brossé. Argent devient un argent froid et contrasté, Platine un platine nacré aux reflets irisés.'],
@@ -10353,7 +10355,7 @@ function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);savePrefs();ren
 function synCount(m){const seen=new Set();let nu=0,ng=0;for(const s of teamSyn(m))for(const x of s.e.syn){if(x.w>1){const k=tkey(x.t);if(!seen.has(k)){seen.add(k);nu++}}else ng++}return{nu,ng,n:nu+ng}}
 function teamSyn(m){const out=[];for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++){const e=edgeOf(m[i],m[j]);if(e)out.push({a:m[i],b:m[j],e})}
   return out.sort((x,y)=>edgeScore(y.e)-edgeScore(x.e))}
-function renderTeams(){const el=$('#vteams'),t=teams[curTeam],m=t.m;
+function renderTeams(){setTimeout(()=>{try{const d=document.querySelector('#vteams .pager.tfun .dots'),b=d&&d.querySelector('[aria-pressed=true]');if(b)d.scrollLeft=b.offsetLeft-d.clientWidth/2+b.offsetWidth/2}catch(e){}},0);const el=$('#vteams'),t=teams[curTeam],m=t.m;
   const syn=teamSyn(m);const{nu,ng}=synCount(m);
   const sl=[];for(let i=0;i<5;i++){const id=m[i];
     sl.push(id?`<div class="slot${fitTeam(id)?'':' bad'}"><button class="x" data-tdel="${i}" aria-label="Retirer ${esc(nameOf(id))}">✕</button><span data-open="${id}" role="button" tabindex="0">${mini(id)}</span><small>${esc(nameOf(id))}${fitTeam(id)?'':'<br><span style="color:#ff7a66">⚠ pas '+esc(teamCls(curTeam))+'</span>'}</small></div>`
@@ -10364,7 +10366,7 @@ function renderTeams(){const el=$('#vteams'),t=teams[curTeam],m=t.m;
   el.innerHTML=`<div class="tgsel" role="tablist"><button data-tg="qe" aria-pressed="${qe}">Quêtes évènement</button><button data-tg="fun" aria-pressed="${!qe}">${GN.fun}</button></div>
   ${qe?`<div class="ctabs">${QEN.map((c,k)=>`<button data-tcls="${k}" style="--cc:${CCOL[c]}" aria-pressed="${k===curTeam>>1}">${c}</button>`).join('')}</div>`:''}
   <div class="tswipe" style="--cc:${cls?CCOL[cls]:'var(--gamma)'}">
-  <div class="pager"><button data-tsw="-1" aria-label="Équipe précédente" ${pair.indexOf(curTeam)>0?'':'disabled'}>‹</button><span class="dots">${pair.map(i=>`<button data-team="${i}" aria-pressed="${i===curTeam}" aria-label="${esc(teams[i].name)}">${qe?(i&1?2:1):`${esc(teams[i].name)} · ${teams[i].m.length}/5`}</button>`).join('')}</span><button data-tsw="1" aria-label="Équipe suivante" ${pair.indexOf(curTeam)<pair.length-1?'':'disabled'}>›</button></div>
+  <div class="pager${qe?'':' tfun'}"><button data-tsw="-1" aria-label="Équipe précédente" ${pair.indexOf(curTeam)>0?'':'disabled'}>‹</button><span class="dots">${pair.map(i=>`<button data-team="${i}" aria-pressed="${i===curTeam}" aria-label="${esc(teams[i].name)}">${qe?(i&1?2:1):`${esc(teams[i].name)} · ${teams[i].m.length}/5`}</button>`).join('')}</span><button data-tsw="1" aria-label="Équipe suivante" ${pair.indexOf(curTeam)<pair.length-1?'':'disabled'}>›</button></div>
   ${cls?`<p class="small" style="margin:0 0 6px">Équipe réservée aux champions <b style="color:${CCOL[cls]}">${cls}</b>. Glisse à gauche ou à droite pour changer d’équipe.</p>`:`<div class="tnewr"><p class="small" style="margin:0">Glisse à gauche ou à droite pour changer d’équipe.</p>${teams.length<NTMAX?'<button class="tnew" data-tnew aria-label="Nouvelle équipe">＋</button>':''}</div>`}
   <input class="tname" id="tname" value="${esc(t.name)}" maxlength="40" aria-label="Nom de l’équipe">${qe&&cls?questTeamHtml(cls,curTeam,m):''}
   <div class="slots">${sl.join('')}</div></div>
