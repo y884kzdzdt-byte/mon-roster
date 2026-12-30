@@ -127,6 +127,7 @@ html[data-tsz=l] .band:not(#vmap),html[data-tsz=l] #fs,html[data-tsz=l] #tgpk,ht
 #pmenu{position:fixed;inset:0;z-index:5500;background:#000a;display:grid;place-items:center;padding:16px}#pmenu[hidden]{display:none}#pmenu .nwb{max-width:360px}#pmenu .nwf button{width:100%}
 .sbar .stop{position:absolute;left:50%;transform:translateX(-50%);top:14px;min-height:34px!important;padding:0 14px;border-radius:17px!important;border:1px solid var(--gamma)!important;color:var(--gamma)!important;font-size:14px!important}.sbar .stop[hidden]{display:none}
 #fstop{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1001;width:52px;height:52px;border-radius:50%;border:2px solid var(--gamma);background:var(--panel,#111);color:var(--gamma);font-size:24px;font-weight:800;box-shadow:0 6px 20px #000a}#fstop[hidden]{display:none}
+.btabs{display:flex;align-items:center;gap:8px;margin:0 0 6px}.btabs>button{width:44px;height:44px;flex:none;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--accent);font-size:18px;cursor:pointer}.btabs>div{flex:1;text-align:center;display:flex;flex-direction:column;line-height:1.15}.btabs b{font-size:18px;text-transform:uppercase;font-style:italic}.btabs .bt-s{color:#86f04a}.btabs .bt-b{color:#f2b630}.btabs span{font-size:11px;opacity:.65}.bdesc{margin:0 0 8px;text-align:center}.bwhy{margin:6px 0 8px;padding-left:18px;font-size:13px;line-height:1.35}.bwhy li{margin:2px 0}
 html[data-skin=bronze][data-skin]{--metal:linear-gradient(120deg,#5a2c0c 0%,#ffd4a3 18%,#cd7f32 34%,#5a2c0c 50%,#f6b77a 64%,#ffd4a3 78%,#cd7f32 100%);--gamma:#cd7f32;--hi:#ffd4a3}
 html[data-skin=bronze][data-skin] body::before{background-image:radial-gradient(circle at 20% 30%,#ffd4a3 0 .9px,transparent 1.6px),radial-gradient(circle at 70% 60%,#f6b77a 0 .8px,transparent 1.5px),radial-gradient(circle at 40% 80%,#ffd4a3 0 .6px,transparent 1.3px),radial-gradient(circle at 85% 15%,#cd7f32 0 1px,transparent 1.8px);background-size:23px 29px,37px 31px,53px 47px,71px 67px;opacity:.55;-webkit-mask:linear-gradient(170deg,#000 0%,#0006 45%,#000a 100%);mask:linear-gradient(170deg,#000 0%,#0006 45%,#000a 100%);animation:glitter 7s ease-in-out infinite alternate}
 html[data-skin=bronze][data-skin] .top h1 span{background:var(--metal);padding:0 .14em 0 .04em;margin:0 -.14em 0 -.04em;background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;animation:sheen 9s linear infinite}
@@ -8914,8 +8915,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.28.4'
+const APPV='3.29'
 const VLOG=[
+['3.29','30 déc. 2026','Meilleures équipes : deux onglets, Synergie et Équilibrée, avec des flèches ◀ ▶ et une phrase qui les explique. Chaque onglet propose 3 équipes, avec ce que chaque ajout apporte en synergies. « Autres propositions » en montre 3 nouvelles. L’onglet Puissante est retiré.'],
 ['3.28.4','30 déc. 2026','Équipes libres : la case « Un seul champion par classe » passe sous le champ d’ajout et vaut pour toute la page : ajout, Recommandations, Tous les champions et Meilleures équipes ne proposent plus de champion d’une classe déjà présente.'],
 ['3.28.3','30 déc. 2026','Équipes libres : les équipes sont sur une ligne qui défile à gauche et à droite, avec leur nom en entier.'],
 ['3.28.2','30 déc. 2026','Duel : sur iPhone, le fond partagé entre les deux classes reste maintenant fixe à l’écran (il s’étirait sur toute la page et on ne voyait que la première couleur). Phrase du réglage simplifiée.'],
@@ -10545,16 +10547,18 @@ $('#vteams').addEventListener('click',e=>{
   const p=e.target.closest('[data-tpick]');if(p){const fromSearch=!!p.closest('#tres'),y=scrollY;addToTeam(p.dataset.tpick);renderTeams();sheet();const q=$('#tq');if(fromSearch&&q)q.focus();else window.scrollTo(0,y);return}
   if(e.target.closest('[data-tadd]')){const a=$('#tall')||$('#vteams .sugg');if(a)a.scrollIntoView({block:'start',behavior:'smooth'});return}
   if(e.target.closest('[data-tmore]')){tMore+=40;renderTeams();return}
-  if(e.target.closest('[data-buc]')){bestUC=!bestUC;store.set('bestUC',bestUC);bestIdx={s:0,b:0,p:0};renderTeams();return}
-  if(e.target.closest('[data-best]')){bestOpen=!bestOpen;bestIdx={s:0,b:0,p:0};renderTeams();return}
+  if(e.target.closest('[data-buc]')){bestUC=!bestUC;store.set('bestUC',bestUC);bestIdx={s:0,b:0};renderTeams();return}
+  if(e.target.closest('[data-best]')){bestOpen=!bestOpen;bestIdx={s:0,b:0};renderTeams();return}
   const bn=e.target.closest('[data-bnext]');if(bn){bestIdx[bn.dataset.bnext]++;renderTeams();return}
-  const bu=e.target.closest('[data-buse]');if(bu&&bestCache&&bestCache.res){const t=bestPick(bestCache.res)[bu.dataset.buse];if(t){teams[curTeam].m=t.ids.slice();bestOpen=false;savePrefs();renderTeams();sheet()}return}
+  const btb=e.target.closest('[data-btab]');if(btb){const i=BMODE.findIndex(x=>x[0]===bestTab);bestTab=BMODE[(i+(+btb.dataset.btab)+BMODE.length)%BMODE.length][0];store.set('bestTab',bestTab);renderTeams();return}
+  const bu=e.target.closest('[data-buse]');if(bu&&bestCache&&bestCache.res){const t=bestPick(bestCache.res)[+bu.dataset.buse];if(t){teams[curTeam].m=t.ids.slice();bestOpen=false;savePrefs();renderTeams();sheet()}return}
   const o=e.target.closest('[data-open]');if(o)select(o.dataset.open,false,true)});
 let tSort=store.get('tSort','pi'),tMore=40;
 /* ---- meilleures équipes : synergie / équilibrée / puissante ---- */
 let bestAuto=store.get('bestAuto',false)===true;
-let bestUC=store.get('bestUC',false)===true;let bestOpen=bestAuto,bestIdx={s:0,b:0,p:0},bestCache=null;
-const BMODE=[['s','Synergie',.9],['b','Équilibrée',.5],['p','Puissante',.12]];
+let bestUC=store.get('bestUC',false)===true;let bestOpen=bestAuto,bestIdx={s:0,b:0},bestCache=null;
+const BMODE=[['s','Synergie',.9],['b','Équilibrée',.5]];let bestTab=store.get('bestTab','s')==='b'?'b':'s';
+const BDESC={s:'Le plus de synergies possible entre les cinq champions.',b:'Un compromis entre la puissance (IP) et les synergies.'};
 const pw=(a,b)=>{const e=edgeOf(a,b);let w=0;if(e)for(const x of e.syn)w+=x.w;return w};
 function bestTeams(fixed){const own=id=>!Object.keys(ros).length||!!ros[id];
   const TS=tagSet('team');const pool=nodes.map(n=>n.id).filter(id=>fitTeam(id)&&own(id)&&!fixed.includes(id)&&(!TS||TS.has(id)));
@@ -10575,10 +10579,16 @@ function bestTeams(fixed){const own=id=>!Object.keys(ros).length||!!ros[id];
   const syn0=run(1,1);const synRef=Math.max(1,syn0[0]?syn0[0].syn:1);
   const out={};for(const[k,,a]of BMODE)out[k]=run(a,synRef).map(t=>({ids:t.m.map(i=>all[i]),syn:t.syn,pow:t.pow}));
   return out}
-function bestPick(res){const used=[],pick={};for(const[k]of BMODE){const list=res[k];let i=bestIdx[k]%Math.max(1,list.length),guard=0;
-    const key=t=>t.ids.slice().sort().join('|');
-    while(list.length&&used.includes(key(list[i]))&&guard++<list.length)i=(i+1)%list.length;
-    pick[k]=list[i];bestIdx[k]=i;if(list[i])used.push(key(list[i]))}return pick}
+function bestPick(res,k=bestTab){const list=res[k]||[],key=t=>t.ids.slice().sort().join('|'),seen=new Set(),uniq=[];
+  for(const t of list){const q=key(t);if(!seen.has(q)){seen.add(q);uniq.push(t)}}
+  if(!uniq.length)return [];const st=(bestIdx[k]*3)%uniq.length,out=[];for(let i=0;i<Math.min(3,uniq.length);i++)out.push(uniq[(st+i)%uniq.length]);return out}
+function bestWhy(ids,m){const add=ids.filter(id=>!m.includes(id));const lines=[];
+  for(const c of add){const uq=new Map(),gen=[];for(const o of ids){if(o===c)continue;const e=edgeOf(c,o);if(!e)continue;let hasU=false;for(const x of e.syn){if(x.w>1){const k=tkey(x.t);if(!uq.has(k))uq.set(k,new Set());uq.get(k).add(o);hasU=true}}if(!hasU&&e.syn.length)gen.push(o)}
+    const nu=uq.size,pu=[...new Set([...uq.values()].flatMap(v=>[...v]))];const parts=[];
+    if(nu)parts.push(`<b>${nu}</b> synergie${nu>1?'s':''} unique${nu>1?'s':''} avec ${pu.map(o=>esc(nameOf(o))).join(', ')}`);
+    if(gen.length)parts.push(`générique avec ${gen.map(o=>esc(nameOf(o))).join(', ')}`);
+    lines.push(`<li><b>${esc(nameOf(c))}</b> : ${parts.length?parts.join(' · '):'aucune synergie, apporte sa puissance (IP '+fmt(ros[c]?ros[c][2]||0:0)+')'}</li>`)}
+  return lines.length?`<ul class="bwhy">${lines.join('')}</ul>`:''}
 function bestHtml(m){if(!bestOpen)return `<button class="more bestbtn" data-best>✨ Meilleures équipes${m.length?' autour de '+m.length+' champion'+(m.length>1?'s':''):''}</button>`;
   const sig=curTeam+':'+m.join(',')+':'+Object.keys(ros).length+':'+bestUC+':'+(TF.team||[]).join('|');
   if(!bestCache||bestCache.sig!==sig)bestCache={sig,res:bestTeams(m)};
@@ -10586,11 +10596,14 @@ function bestHtml(m){if(!bestOpen)return `<button class="more bestbtn" data-best
   const pick=bestPick(res);
   return `<div class="tallh"><h3 class="sec" style="margin:0">Meilleures équipes</h3><button class="more" style="width:auto;margin:0;padding:0 12px" data-best>Masquer</button></div>
   <p class="small" style="margin:0 0 8px">${m.length?`Construites autour de ${m.map(id=>esc(nameOf(id))).join(', ')}. `:''}Champions de ton roster${teamCls(curTeam)?' '+esc(teamCls(curTeam)):''} uniquement${(TF.team||[]).length?', avec '+(TF.team.length>1?'les tags':'le tag')+' '+TF.team.map(t=>'# '+esc(t)).join(', '):''}${bestUC&&!teamCls(curTeam)?', un seul par classe au plus':''}.</p>
-  <div class="bests">${BMODE.map(([k,lab])=>{const t=pick[k];if(!t)return '';const syn=teamSyn(t.ids);const{nu,ng}=synCount(t.ids);
+  <div class="btabs"><button data-btab="-1" aria-label="Onglet précédent">◀</button><div><b class="bt-${bestTab}">${BMODE.find(x=>x[0]===bestTab)[1]}</b><span>${BMODE.findIndex(x=>x[0]===bestTab)+1} / ${BMODE.length}</span></div><button data-btab="1" aria-label="Onglet suivant">▶</button></div>
+  <p class="small bdesc">${BDESC[bestTab]}</p>
+  <div class="bests">${pick.map((t,n)=>{const k=bestTab;const syn=teamSyn(t.ids);const{nu,ng}=synCount(t.ids);
     const ip=t.ids.reduce((s,id)=>s+(ros[id]?ros[id][2]||0:0),0);
-    return `<article class="bcard bc-${k}"><h4>${lab}</h4><div class="bmem">${t.ids.map(id=>`<button data-open="${id}" title="${esc(nameOf(id))}">${mini(id)}<small>${esc(nameOf(id))}</small></button>`).join('')}</div>
+    return `<article class="bcard bc-${k}"><h4>Équipe ${n+1}</h4><div class="bmem">${t.ids.map(id=>`<button data-open="${id}" title="${esc(nameOf(id))}">${mini(id)}<small>${esc(nameOf(id))}</small></button>`).join('')}</div>
     <p class="small">IP total <b>${fmt(ip)}</b> · <b>${nu}</b> unique${nu>1?'s':''} · <b>${ng}</b> générique${ng>1?'s':''} · ${syn.length} paire${syn.length>1?'s':''} liée${syn.length>1?'s':''}</p>
-    <div class="rbtns"><button data-buse="${k}">Utiliser</button><button data-bnext="${k}">Autre proposition</button></div></article>`}).join('')}</div>`}
+    ${bestWhy(t.ids,m)}<div class="rbtns"><button data-buse="${n}">Utiliser</button></div></article>`}).join('')}</div>
+  <button class="more" data-bnext="${bestTab}">Autres propositions</button>`}
 function tAllHtml(m,own){const pi=id=>ros[id]?ros[id][2]||0:-1;
   let ids=nodes.map(n=>n.id).filter(id=>!m.includes(id)&&fitTeam(id)&&own(id));
   const tr=id=>(TIERD[id]||[9999])[0],ci=id=>{const k=CLASSES.indexOf(classOf(id));return k<0?9:k};
