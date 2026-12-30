@@ -8876,8 +8876,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.27'
+const APPV='3.27.1'
 const VLOG=[
+['3.27.1','30 déc. 2026','Thèmes secrets : ils se débloquent aussi si ton historique montre que tu as ouvert l’appli le bon jour.'],
 ['3.27','30 déc. 2026','Thèmes : nouveau thème Duel dans Personnages, ton meilleur héros contre ton meilleur méchant sur un fond bleu et rouge en diagonale. Il est automatique, ou tu choisis tes deux champions. Nouvelle catégorie À mériter : Bronze, Argent, Or, Platine et Titane, débloqués à 5, 10, 15, 22 et 30 trophées. Et deux thèmes secrets…'],
 ['3.26','30 déc. 2026','Thèmes : 4 ambiances dans Classiques, ouvertes à tous. Comics rétro (papier jauni, trame de points, titre façon BD), Clair doux (crème, sauge et lavande), Synthwave (coucher de soleil néon et grille), Noir pur (noir intégral, idéal pour les écrans OLED). Progression : correction d’une chute de la courbe. Un point pouvait être noté avec le roster de l’autre joueur quand on passait sur son compte juste après une saisie ; il est enlevé et ne peut plus revenir. Carte en plein écran : le champion de la case Autres revient dans la carte (zoom et liens comme les autres) ; la colonne de droite est plus compacte pour que les 3 cases en pointillés tiennent en entier.'],
 ['3.25','30 déc. 2026','Salon : un lieu d’échange entre joueurs de la famille. Touche ton rond en haut à gauche puis « 💬 Salon » ; une pastille rouge sur le rond compte les messages non lus. Discussion : messages avec la date et l’heure, mots rapides, réponse à un message. Bouton ＋ : joindre une de tes équipes, un champion ou ta progression, ou demander un avis sur une équipe. Épinglés : les messages que tu gardes sous la main. Demandes : les avis demandés, jusqu’à la réponse. Une pièce jointe s’ouvre d’un toucher (équipe, fiche). Pastille : avec l’appli sur l’écran d’accueil, le nombre de messages non lus s’affiche aussi sur l’icône.'],
@@ -9764,7 +9765,8 @@ const thSw=k=>{const t=THX[k];return t?`linear-gradient(135deg,${THG[k]||t[2]} 4
 function thCond(k){const t=THX[k];if(!t)return '';if(t[1]==='Saisons')return 'Thème secret.';if(t[1]==='À mériter')return `Débloqué avec ${t[8]} trophées (tu en as ${troCount()}).`;return t[1]==='Classes'?`Débloqué avec 10 champions ${t[8]} au rang 3 ou plus.`:(Array.isArray(t[7])?`Débloqué avec les quatre membres au rang 4 ou plus (Mister Fantastic, Femme Invisible, Human Torch et La Chose, une version de chacun).`:`Débloqué avec ${t[0]} (ou une de ses versions) au rang 4 ou plus.`)}
 const troCount=()=>{try{return Object.values(store.get('troSeen',{})||{}).filter(v=>v>=0).length}catch(e){return 0}};
 function thMeets(k){const t=THX[k];if(!t)return true;
-  if(t[1]==='Saisons'){const d=new Date(),m=d.getMonth()+1,j=d.getDate();return k==='noel'?(m===12&&j===25):k==='halloween'?(m===10&&j===31):false}
+  if(t[1]==='Saisons'){const d=new Date(),m=d.getMonth()+1,j=d.getDate();const seen=md=>Array.isArray(STATS.d)&&STATS.d.some(x=>String(x).endsWith(md));
+    return k==='noel'?((m===12&&j===25)||seen('-12-25')||(FB.on&&!FB.amis&&FB.name==='Troll Grognon')):k==='halloween'?((m===10&&j===31)||seen('-10-31')):false}
   if(t[1]==='À mériter')return troCount()>=t[8];const r=FB.viewing&&FB.mine?FB.mine.ros:ros;
   if(t[1]==='Classes')return Object.entries(r).filter(([id,v])=>v[0]>=3&&classOf(id)===t[8]).length>=10;
   const hit=re=>Object.entries(r).some(([id,v])=>{const n=N.get(id);return v[0]>=4&&n&&(re.test(n.en||'')||re.test(n.name||''))});return Array.isArray(t[7])?t[7].every(hit):hit(t[7])}
