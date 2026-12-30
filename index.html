@@ -8914,8 +8914,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.28.3'
+const APPV='3.28.4'
 const VLOG=[
+['3.28.4','30 déc. 2026','Équipes libres : la case « Un seul champion par classe » passe sous le champ d’ajout et vaut pour toute la page : ajout, Recommandations, Tous les champions et Meilleures équipes ne proposent plus de champion d’une classe déjà présente.'],
 ['3.28.3','30 déc. 2026','Équipes libres : les équipes sont sur une ligne qui défile à gauche et à droite, avec leur nom en entier.'],
 ['3.28.2','30 déc. 2026','Duel : sur iPhone, le fond partagé entre les deux classes reste maintenant fixe à l’écran (il s’étirait sur toute la page et on ne voyait que la première couleur). Phrase du réglage simplifiée.'],
 ['3.28.1','30 déc. 2026','Thèmes À mériter : le titre en métal n’est plus coupé sur le dernier R. Duel : son réglage, plus court, est rangé sous la case Duel dans Classes.'],
@@ -9607,7 +9608,7 @@ const NT=15,NTMAX=42,NQE=12,GN={qe:'Quêtes évènement',fun:'Équipes libres'};
 const QEN=['Mystique','Techno','Mutant','Virtuose','Science','Cosmique'];
 const CCOL={Mystique:'#b54cff',Techno:'#3a74ff',Mutant:'#f2c200',Virtuose:'#e23b2e',Science:'#3fc24a',Cosmique:'#1fc8e8'};
 const teamCls=ti=>ti<NQE?QEN[ti>>1]:'';
-const fitTeam=(id,ti=curTeam)=>!teamCls(ti)||classOf(id)===teamCls(ti);
+const fitTeam=(id,ti=curTeam)=>{if(teamCls(ti))return classOf(id)===teamCls(ti);let uc=false;try{uc=bestUC}catch(e){}if(uc){const t=teams[ti];if(t&&!t.m.includes(id)&&t.m.some(o=>classOf(o)===classOf(id)))return false}return true};
 const defName=(g,i)=>g==='qe'&&i<NQE?QEN[i>>1]+' '+(i%2+1):g==='qe'?'QE '+(i+1):'Libre '+Math.max(1,i-NQE+1);
 const padTeams=t=>{t=Array.isArray(t)?t.slice(0,NTMAX):[];while(t.length<NT)t.push({name:'',m:[]});
   return t.map((x,i)=>{const g=i<NQE?'qe':'fun';let name=String(x.name||'');if(!name||/^(Équipe|QE|Plaisir|Libre) \d+$/.test(name))name=defName(g,i);return{name:name.slice(0,40),g,m:x.m||[]}})};
@@ -10370,7 +10371,7 @@ function renderTeams(){setTimeout(()=>{try{const d=document.querySelector('#vtea
   ${cls?`<p class="small" style="margin:0 0 6px">Équipe réservée aux champions <b style="color:${CCOL[cls]}">${cls}</b>. Glisse à gauche ou à droite pour changer d’équipe.</p>`:`<div class="tnewr"><p class="small" style="margin:0">Glisse à gauche ou à droite pour changer d’équipe.</p>${teams.length<NTMAX?'<button class="tnew" data-tnew aria-label="Nouvelle équipe">＋</button>':''}</div>`}
   <input class="tname" id="tname" value="${esc(t.name)}" maxlength="40" aria-label="Nom de l’équipe">${qe&&cls?questTeamHtml(cls,curTeam,m):''}
   <div class="slots">${sl.join('')}</div></div>
-  ${m.length<5?`<div class="srow"><div class="adder"><input id="tq" type="search" placeholder="Ajouter à ${esc(t.name)}…" autocomplete="off" enterkeyhint="search"><button type="button" class="sx" data-sx="tq" aria-label="Effacer la recherche" hidden>✕</button><div id="tres" class="res" hidden></div></div>${tagBar('team','btn')}</div>${tagBar('team','pills')}`:''}
+  ${m.length<5?`<div class="srow"><div class="adder"><input id="tq" type="search" placeholder="Ajouter à ${esc(t.name)}…" autocomplete="off" enterkeyhint="search"><button type="button" class="sx" data-sx="tq" aria-label="Effacer la recherche" hidden>✕</button><div id="tres" class="res" hidden></div></div>${tagBar('team','btn')}</div>${tagBar('team','pills')}`:''}${cls?'':`<button class="ucb" data-buc role="checkbox" aria-checked="${bestUC}"><span class="ucx">${bestUC?'✓':''}</span>Un seul champion par classe</button>`}
   ${m.length>1?`<div class="sum"><span><b>${syn.length}</b> paire${syn.length>1?'s':''} liée${syn.length>1?'s':''}</span><span><b>${nu}</b> synergie${nu>1?'s':''} unique${nu>1?'s':''}</span><span><b>${ng}</b> générique${ng>1?'s':''}</span></div>`:''}
   ${m.length<5?bestHtml(m):''}
   ${sug.length?`<h3 class="sec">Recommandations</h3><div class="sugg">${sug.map(([id,v])=>`<button data-tpick="${id}">${mini(id)}<span>${esc(nameOf(id))}<span class="sub">${ros[id]?rk(id)+' · ':''}lié à ${v.with.size}/${m.length} · ${v.u} unique${v.u>1?'s':''}</span></span></button>`).join('')}</div>`:''}
@@ -10583,7 +10584,7 @@ function bestHtml(m){if(!bestOpen)return `<button class="more bestbtn" data-best
   if(!bestCache||bestCache.sig!==sig)bestCache={sig,res:bestTeams(m)};
   const res=bestCache.res;if(!res)return `<p class="empty">Pas assez de champions disponibles pour compléter l’équipe.</p><button class="more" data-best>Masquer</button>`;
   const pick=bestPick(res);
-  return `<div class="tallh"><h3 class="sec" style="margin:0">Meilleures équipes</h3><button class="more" style="width:auto;margin:0;padding:0 12px" data-best>Masquer</button></div>${teamCls(curTeam)?'':`<button class="ucb" data-buc role="checkbox" aria-checked="${bestUC}"><span class="ucx">${bestUC?'✓':''}</span>Un seul champion par classe</button>`}
+  return `<div class="tallh"><h3 class="sec" style="margin:0">Meilleures équipes</h3><button class="more" style="width:auto;margin:0;padding:0 12px" data-best>Masquer</button></div>
   <p class="small" style="margin:0 0 8px">${m.length?`Construites autour de ${m.map(id=>esc(nameOf(id))).join(', ')}. `:''}Champions de ton roster${teamCls(curTeam)?' '+esc(teamCls(curTeam)):''} uniquement${(TF.team||[]).length?', avec '+(TF.team.length>1?'les tags':'le tag')+' '+TF.team.map(t=>'# '+esc(t)).join(', '):''}${bestUC&&!teamCls(curTeam)?', un seul par classe au plus':''}.</p>
   <div class="bests">${BMODE.map(([k,lab])=>{const t=pick[k];if(!t)return '';const syn=teamSyn(t.ids);const{nu,ng}=synCount(t.ids);
     const ip=t.ids.reduce((s,id)=>s+(ros[id]?ros[id][2]||0:0),0);
