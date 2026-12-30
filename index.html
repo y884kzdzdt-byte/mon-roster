@@ -127,6 +127,22 @@ html[data-tsz=l] .band:not(#vmap),html[data-tsz=l] #fs,html[data-tsz=l] #tgpk,ht
 #pmenu{position:fixed;inset:0;z-index:5500;background:#000a;display:grid;place-items:center;padding:16px}#pmenu[hidden]{display:none}#pmenu .nwb{max-width:360px}#pmenu .nwf button{width:100%}
 .sbar .stop{position:absolute;left:50%;transform:translateX(-50%);top:14px;min-height:34px!important;padding:0 14px;border-radius:17px!important;border:1px solid var(--gamma)!important;color:var(--gamma)!important;font-size:14px!important}.sbar .stop[hidden]{display:none}
 #fstop{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1001;width:52px;height:52px;border-radius:50%;border:2px solid var(--gamma);background:var(--panel,#111);color:var(--gamma);font-size:24px;font-weight:800;box-shadow:0 6px 20px #000a}#fstop[hidden]{display:none}
+.salbd{position:absolute;top:-4px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#ff3b3b;color:#fff;font:800 11px/18px system-ui,sans-serif;text-align:center;padding:0 4px;pointer-events:none;z-index:3}
+#salon{position:fixed;inset:0;z-index:5600;background:#000b;display:flex;align-items:stretch;justify-content:center;padding:calc(env(safe-area-inset-top) + 8px) 8px calc(env(safe-area-inset-bottom) + 8px)}#salon[hidden]{display:none}
+.salbox{width:100%;max-width:520px;display:flex;flex-direction:column;background:var(--panel,#111);border:2px solid var(--gamma);border-radius:18px;overflow:hidden}
+.salh{display:flex;align-items:center;gap:8px;padding:12px 14px 6px}.salh b{font-size:18px}.salh .small{flex:1}.salh button{width:34px;height:34px;border-radius:50%;border:1px solid var(--bd,var(--line));background:none;color:var(--ink)}
+.saltabs{display:flex;gap:6px;padding:4px 12px 8px;overflow-x:auto}.saltabs button{flex:none;padding:7px 12px;border-radius:16px;border:1px solid var(--bd,var(--line));background:none;color:var(--ink);font:inherit;font-size:13px}.saltabs button[aria-pressed=true]{border-color:var(--gamma);color:var(--gamma)}
+#salist{flex:1 1 auto;overflow-y:auto;padding:4px 10px 10px;-webkit-overflow-scrolling:touch}.salvide{text-align:center;margin:30px 10px}
+.salday{text-align:center;font-size:11.5px;color:var(--mute,#999);margin:12px 0 4px}.salday::first-letter{text-transform:uppercase}
+.salm{margin:6px 0;padding:9px 11px;border-radius:12px;max-width:84%;background:color-mix(in srgb,var(--ink,#fff) 8%,transparent)}.salm.me{margin-left:auto;background:color-mix(in srgb,var(--gamma) 20%,transparent)}
+.salwho{font-size:11.5px;color:var(--mute,#aaa);margin-bottom:3px}.salx{line-height:1.35;word-wrap:break-word}.salrp{font-size:12px;opacity:.75;border-left:3px solid var(--gamma);padding-left:7px;margin:2px 0 5px}
+.salatt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%;margin-top:7px;padding:7px 9px;border-radius:10px;border:1px solid var(--bd,var(--line));background:var(--box,transparent);color:var(--ink);font:inherit;font-size:12.5px;text-align:left}.salatt b{width:100%}.salfa{display:flex;gap:3px}.salatt .mini,.salfa .mini{width:26px;height:26px}
+.salact{display:flex;gap:10px;margin-top:5px}.salact button{border:0;background:none;color:var(--mute,#aaa);font:inherit;font-size:11.5px;padding:2px 0}
+.salask{margin:8px 0;padding:11px;border:1.5px solid var(--gamma);border-radius:12px;display:flex;flex-direction:column;gap:4px}.salask.done{border-color:var(--bd,var(--line));opacity:.8}.salask .go{align-self:flex-start;margin-top:6px}
+.salmenu{display:flex;flex-direction:column;gap:6px;margin:0 10px 8px;padding:8px;border:1.5px solid var(--gamma);border-radius:12px;max-height:40vh;overflow-y:auto}.salmenu button{text-align:left;padding:9px 10px;border-radius:9px;border:1px solid var(--bd,var(--line));background:none;color:var(--ink);font:inherit;font-size:13.5px;display:flex;gap:8px;align-items:center}.salmenu input{padding:9px;border-radius:9px}
+.salfoot{border-top:1px solid var(--bd,var(--line));padding:8px 10px}.salchip{display:inline-flex;align-items:center;gap:6px;margin:0 0 6px;padding:5px 9px;border-radius:14px;border:1px solid var(--gamma);font-size:12.5px}.salchip button{border:0;background:none;color:var(--ink);padding:0 2px}
+.salq{display:flex;gap:6px;overflow-x:auto;margin-bottom:7px;scrollbar-width:none}.salq button{flex:none;padding:5px 10px;border-radius:14px;border:1px solid var(--bd,var(--line));background:none;color:var(--ink);font:inherit;font-size:12.5px}
+.salrow{display:flex;gap:7px;align-items:flex-end}.salrow textarea{flex:1;min-height:42px;max-height:110px;resize:none;padding:10px;border-radius:10px;font:inherit;font-size:15px}.salplus{width:42px;height:42px;flex:none;border-radius:10px;border:1.5px solid var(--gamma);background:none;color:var(--gamma);font-size:22px}.salplus[aria-expanded=true]{background:var(--gamma);color:var(--bg,#000)}.salrow .go{height:42px}
 html.ro #vros .rtools,html.ro #vteams .srow,html.ro #vteams [data-tnew],html.ro #vteams [data-tadd],html.ro #vteams .slot .x,html.ro #vteams [data-buse],html.ro #vprio .srow,html.ro #vprio [data-pdel],html.ro #vros .star,html.ro #vprio .tgp{display:none!important}html.ro #vteams #tname{pointer-events:none}
 #zfs{display:grid;place-items:center}html.mapfs #vmap .mapbox{position:fixed;inset:0;z-index:24;margin:0;border-radius:0;border:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box}html.mapfs #vmap .wrap{height:calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom));height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;margin-right:calc(env(safe-area-inset-right) + 62px)}html.mapfs.fsoff #vmap .wrap{margin-right:0}html.mapfs #map{margin:auto;flex:none}html.mapfs body{overflow:hidden}html.mapfs #vmap .zoom{top:calc(env(safe-area-inset-top) + 10px);right:calc(env(safe-area-inset-right) + 10px)}html.mapfs #totop,html.mapfs #vmap .sidet{display:none!important}
 #fsbot{display:none}html.mapfs:not(.fsoff) #fsbot{display:flex;gap:6px;position:absolute;left:8px;right:calc(env(safe-area-inset-right) + 8px);bottom:calc(env(safe-area-inset-bottom) + 6px);height:58px;z-index:3}
@@ -8837,8 +8853,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.24'
+const APPV='3.25'
 const VLOG=[
+['3.25','30 déc. 2026','Salon : un lieu d’échange entre joueurs de la famille. Touche ton rond en haut à gauche puis « 💬 Salon » ; une pastille rouge sur le rond compte les messages non lus. Discussion : messages avec la date et l’heure, mots rapides, réponse à un message. Bouton ＋ : joindre une de tes équipes, un champion ou ta progression, ou demander un avis sur une équipe. Épinglés : les messages que tu gardes sous la main. Demandes : les avis demandés, jusqu’à la réponse. Une pièce jointe s’ouvre d’un toucher (équipe, fiche). Pastille : avec l’appli sur l’écran d’accueil, le nombre de messages non lus s’affiche aussi sur l’icône.'],
 ['3.24','30 déc. 2026','Carte en plein écran : panneau en L. Colonne : flèche, zoom, ▦ Grouper, les 6 logos de classe, puis 3 grandes cases en pointillés (Efficace contre, Contré par, Bons choix). Bande du bas : la case Autres puis les 5 catégories de synergies, nom écrit en entier. Tout se replie avec la flèche. Logos : Mutant, Science et Cosmique reprennent ceux de l’icône ; Techno, Mystique et Virtuose gardent les nouveaux. Icône de l’appli assortie.'],
 ['3.23','30 déc. 2026','Carte en plein écran : la carte remplit toute la hauteur, aussi en mode Grouper, et commence sous l’heure et la batterie. Panneau : repliable avec la flèche ▶ / ◀, avec ▦ Grouper, les 6 classes et les pastilles des liens.'],
 ['3.22.1','29 déc. 2026','Joueurs : quand tu regardes le roster d’un autre joueur, tout est en lecture seule. Impossible d’ajouter ou retirer un champion, de changer un rang, une équipe, une priorité ou un favori.'],
@@ -9332,6 +9349,71 @@ function roNote(){try{gNote('Lecture seule : tu regardes le roster d’un autre 
 for(const ev of ['click','pointerdown','focusin','change','input','dragstart'])document.addEventListener(ev,e=>{if(!FB.viewing)return;const t=e.target.closest&&e.target.closest(ROSEL);if(!t)return;
   e.preventDefault();e.stopImmediatePropagation();if(ev==='focusin'&&t.blur)t.blur();if(ev==='click'||ev==='focusin')roNote()},true);
 const CLIC={"Cosmique": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6\" /></svg>", "Techno": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"7\" y=\"7\" width=\"10\" height=\"10\" rx=\"1.5\"/><rect x=\"10\" y=\"10\" width=\"4\" height=\"4\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4\"/></svg>", "Mutant": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 3v1c-.01 3.352 -1.68 6.023 -5.008 8.014c-3.328 1.99 3.336 -2 .008 -.014c-3.328 1.99 -5 4.662 -5.008 8.014v1\" /><path d=\"M17 21.014v-1c-.01 -3.352 -1.68 -6.023 -5.008 -8.014c-3.328 -1.99 3.336 2 .008 .014c-3.328 -1.991 -5 -4.662 -5.008 -8.014v-1\" /><path d=\"M7 4h10\" /><path d=\"M7 20h10\" /><path d=\"M8 8h8\" /><path d=\"M8 16h8\" /></svg>", "Science": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 12v.01\" /><path d=\"M19.071 4.929c-1.562 -1.562 -6 .337 -9.9 4.243c-3.905 3.905 -5.804 8.337 -4.242 9.9c1.562 1.561 6 -.338 9.9 -4.244c3.905 -3.905 5.804 -8.337 4.242 -9.9\" /><path d=\"M4.929 4.929c-1.562 1.562 .337 6 4.243 9.9c3.905 3.905 8.337 5.804 9.9 4.242c1.561 -1.562 -.338 -6 -4.244 -9.9c-3.905 -3.905 -8.337 -5.804 -9.9 -4.242\" /></svg>", "Mystique": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"M12 3.2l5.2 15.9L3.7 9.3h16.6L6.8 19.1z\"/></svg>", "Virtuose": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"10\" cy=\"14\" r=\"7\"/><circle cx=\"10\" cy=\"14\" r=\"3.2\"/><path d=\"M10 14L21 3M16.5 3H21v4.5\"/></svg>"};
+
+/* ---- Salon : messages entre les joueurs de la famille (chacun écrit dans son propre document) ---- */
+const SAL={open:false,tab:'d',att:null,reply:null,menu:null,q:''};
+const salOn=()=>!!((FB.on&&!FB.amis&&FB.uid)||FB.salTest);
+const salMe=()=>FB.players.find(x=>x.uid===FB.uid)||{salon:[]};
+function salAll(){const L=[];for(const pl of FB.players)for(const m of (pl.salon||[]))if(m&&m.i)L.push(Object.assign({},m,{u:pl.uid,nm:pl.name}));return L.sort((a,b)=>a.t-b.t)}
+const salSeen=()=>+store.get('salSeen',0)||0;
+const salUnread=()=>{const s=salSeen();return salAll().filter(m=>m.u!==FB.uid&&m.t>s).length};
+const salPins=()=>new Set((salMe().salonPins)||store.get('salPins',[]));
+const salWhen=t=>{const d=new Date(t),n=new Date(),hm=d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),dd=Math.round((new Date(n.toDateString())-new Date(d.toDateString()))/864e5);
+  return dd===0?hm:dd===1?'hier '+hm:dd<7?d.toLocaleDateString('fr-FR',{weekday:'long'})+' '+hm:d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'})+' '+hm};
+const salTeams=()=>(FB.viewing&&FB.mine?FB.mine.teams:teams)||[];
+async function salWrite(arr){arr=arr.slice(-200);const me=salMe();me.salon=arr;if(FB.salonWrite)await FB.salonWrite({salon:arr});salRender();salBadge()}
+async function salPinWrite(P){const me=salMe();me.salonPins=[...P].slice(-100);store.set('salPins',me.salonPins);if(FB.salonWrite)await FB.salonWrite({salonPins:me.salonPins});salRender()}
+async function salSend(x){x=String(x||'').trim().slice(0,600);if(!x&&!SAL.att)return;const m={i:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),x};if(SAL.att)m.a=SAL.att;if(SAL.reply)m.r=SAL.reply;
+  SAL.att=null;SAL.reply=null;SAL.menu=null;await salWrite([...(salMe().salon||[]),m]);store.set('salSeen',Date.now());const L=$('#salist');if(L)L.scrollTop=L.scrollHeight}
+function salBadge(){const pb=$('#pbtn');if(!pb||!salOn())return;let b=pb.querySelector('.salbd');const n=salUnread();try{if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}
+  if(!n){if(b)b.remove();return}if(!b){b=document.createElement('span');b.className='salbd';pb.appendChild(b)}b.textContent=n>9?'9+':n;
+  const o=pb.querySelector('option[value="__salon"]');if(o)o.textContent=`💬 Salon (${n} nouveau${n>1?'x':''})`}
+function salAttHtml(a,m){if(!a)return'';const fac=ids=>`<span class="salfa">${(ids||[]).filter(id=>N.has(id)).slice(0,5).map(id=>mini(id)).join('')}</span>`;
+  if(a.k==='team'||a.k==='ask')return `<button class="salatt" data-salteam="${m.u}|${a.ti}">${a.k==='ask'?'<b>👀 Avis demandé</b>':''}<span>🛡 Équipe « ${esc(a.n||'?')} »</span>${fac(a.m)}</button>`;
+  if(a.k==='ch')return N.has(a.id)?`<button class="salatt" data-salch="${a.id}">${mini(a.id)}<span>${esc(nameOf(a.id))}</span></button>`:'';
+  if(a.k==='prog')return `<div class="salatt"><span>📈 Progression : ${fmt(a.ip)} IP${a.d7?` · ${a.d7>0?'+':''}${fmt(a.d7)} en 7 jours`:''}</span></div>`;return''}
+function salMsgHtml(m,P,all){const me=m.u===FB.uid,rp=m.r&&all.find(x=>x.i===m.r);
+  return `<div class="salm ${me?'me':'him'}"><div class="salwho">${me?'Moi':esc(m.nm)} · ${salWhen(m.t)}${P.has(m.i)?' · 📌':''}</div>${rp?`<div class="salrp">↩ ${esc(rp.nm)} : ${esc((rp.x||(rp.a&&rp.a.n)||'…').slice(0,60))}</div>`:''}${m.x?`<div class="salx">${esc(m.x).replace(/\n/g,'<br>')}</div>`:''}${salAttHtml(m.a,m)}
+    <div class="salact"><button data-salpin="${m.i}">${P.has(m.i)?'Désépingler':'📌 Épingler'}</button>${!me?`<button data-salrep="${m.i}">↩ Répondre</button>`:''}</div></div>`}
+function salRender(){const el=$('#salon');if(!el||el.hidden)return;const all=salAll(),P=salPins(),T=SAL.tab;
+  const asks=all.filter(m=>m.a&&m.a.k==='ask'),openAsk=asks.filter(m=>m.u!==FB.uid&&!all.some(x=>x.u===FB.uid&&x.r===m.i));
+  let body='';
+  if(T==='d')body=all.length?all.map((m,k)=>{const d0=k&&new Date(all[k-1].t).toDateString()===new Date(m.t).toDateString();return (d0?'':`<div class="salday">${new Date(m.t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})}</div>`)+salMsgHtml(m,P,all)}).join(''):'<p class="small salvide">Aucun message pour l’instant. Écris le premier !</p>';
+  else if(T==='p'){const L=all.filter(m=>P.has(m.i));body=L.length?L.map(m=>salMsgHtml(m,P,all)).join(''):'<p class="small salvide">Aucun message épinglé. Touche « 📌 Épingler » sous un message pour le garder ici.</p>'}
+  else{body=asks.length?asks.slice().reverse().map(m=>{const done=all.some(x=>x.u!==m.u&&x.r===m.i),mine=m.u===FB.uid;
+      return `<div class="salask${done?' done':''}"><b>${done?'✅ ':'👀 '}${mine?'Tu as demandé un avis':esc(m.nm)+' demande ton avis'}</b><span class="small">sur l’équipe « ${esc(m.a.n||'?')} » · ${salWhen(m.t)}${done?' · '+(mine?'réponse reçue':'tu as répondu'):''}</span>${salAttHtml(m.a,m)}${!mine&&!done?`<button class="go" data-salrep="${m.i}">↩ Répondre</button>`:''}</div>`}).join(''):'<p class="small salvide">Aucune demande d’avis. Avec ＋, demande l’avis de l’autre sur une de tes équipes.</p>'}
+  let menu='';
+  if(SAL.menu==='m')menu=`<div class="salmenu"><button data-salm="team">🛡 Joindre une de mes équipes</button><button data-salm="ch">🦸 Joindre un champion</button><button data-salm="prog">📈 Joindre ma progression</button><button data-salm="ask">👀 Demander un avis sur une équipe</button></div>`;
+  else if(SAL.menu==='team'||SAL.menu==='ask'){const L=salTeams().map((t,i)=>[t,i]).filter(([t])=>t&&t.m&&t.m.length);menu=`<div class="salmenu"><b class="small">${SAL.menu==='ask'?'Sur quelle équipe veux-tu un avis ?':'Quelle équipe joindre ?'}</b>${L.length?L.map(([t,i])=>`<button data-salti="${i}">${esc(t.name)} <span class="small">· ${t.m.length} champion${t.m.length>1?'s':''}</span></button>`).join(''):'<p class="small">Aucune équipe remplie.</p>'}</div>`}
+  else if(SAL.menu==='ch'){const q=norm(SAL.q||''),L=q?[...N.keys()].filter(id=>norm(nameOf(id)).includes(q)).slice(0,8):[];menu=`<div class="salmenu"><input id="salchq" type="search" placeholder="Nom du champion…" value="${esc(SAL.q||'')}" autocomplete="off">${L.map(id=>`<button data-salpick="${id}">${mini(id)} ${esc(nameOf(id))}</button>`).join('')}</div>`}
+  const rp=SAL.reply&&all.find(x=>x.i===SAL.reply);
+  el.innerHTML=`<div class="salbox" role="dialog" aria-modal="true" aria-label="Salon"><div class="salh"><b>💬 Salon</b><span class="small">${FB.players.filter(x=>x.uid!==FB.uid).map(x=>esc(x.name)).join(', ')||'—'}</span><button data-salx aria-label="Fermer">✕</button></div>
+    <div class="saltabs"><button data-saltab="d" aria-pressed="${T==='d'}">💬 Discussion</button><button data-saltab="p" aria-pressed="${T==='p'}">📌 Épinglés</button><button data-saltab="a" aria-pressed="${T==='a'}">🔔 Demandes${openAsk.length?` (${openAsk.length})`:''}</button></div>
+    <div id="salist">${body}</div>${menu}
+    <div class="salfoot">${rp?`<div class="salchip">↩ Réponse à ${esc(rp.nm)} : ${esc((rp.x||(rp.a&&rp.a.n)||'').slice(0,40))} <button data-salunrep aria-label="Annuler">✕</button></div>`:''}${SAL.att?`<div class="salchip">${SAL.att.k==='ask'?'👀 Avis sur':SAL.att.k==='team'?'🛡':SAL.att.k==='ch'?'🦸':'📈'} ${esc(SAL.att.n||(SAL.att.id?nameOf(SAL.att.id):'Ma progression'))} <button data-salunatt aria-label="Retirer">✕</button></div>`:''}
+      <div class="salq">${['👍','👀 Vu !','Bravo !','Merci','Belle équipe !'].map(q=>`<button data-salquick="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+      <div class="salrow"><button class="salplus" data-salplus aria-label="Joindre" aria-expanded="${!!SAL.menu}">＋</button><textarea id="saltx" rows="1" placeholder="Écris un message…" maxlength="600"></textarea><button class="go" data-salsend>Envoyer</button></div></div></div>`;
+  if(T==='d'){const L=$('#salist');if(L)L.scrollTop=L.scrollHeight;if(all.length)store.set('salSeen',Math.max(salSeen(),all[all.length-1].t));salBadge()}
+  if(SAL.menu==='ch'){const i=$('#salchq');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}}
+function salOpen(tab){if(!salOn())return;let el=$('#salon');if(!el){el=document.createElement('div');el.id='salon';document.body.appendChild(el)}el.hidden=false;SAL.open=true;if(tab)SAL.tab=tab;else if(salAll().some(m=>m.a&&m.a.k==='ask'&&m.u!==FB.uid&&m.t>salSeen()))SAL.tab='a';salRender()}
+function salClose(){const el=$('#salon');if(el)el.hidden=true;SAL.open=false;SAL.menu=null;salBadge()}
+document.addEventListener('input',e=>{if(e.target.id==='salchq'){SAL.q=e.target.value;salRender()}});
+document.addEventListener('click',async e=>{const t=e.target;if(!t.closest||!t.closest('#salon'))return;
+  if(t.id==='salon'||t.closest('[data-salx]')){salClose();return}
+  const tb=t.closest('[data-saltab]');if(tb){SAL.tab=tb.dataset.saltab;SAL.menu=null;salRender();return}
+  if(t.closest('[data-salplus]')){SAL.menu=SAL.menu?null:'m';SAL.q='';salRender();return}
+  const mm=t.closest('[data-salm]');if(mm){const k=mm.dataset.salm;if(k==='prog'){const H=HIST,l=H[H.length-1]||{ip:0},w=H.filter(h=>h.d>=locD(new Date(Date.now()-7*864e5)))[0];SAL.att={k:'prog',ip:l.ip,d7:w?l.ip-w.ip:0};SAL.menu=null}else SAL.menu=k;salRender();return}
+  const ti=t.closest('[data-salti]');if(ti){const i=+ti.dataset.salti,tm=salTeams()[i];if(tm)SAL.att={k:SAL.menu==='ask'?'ask':'team',ti:i,n:tm.name,m:tm.m.slice(0,5)};SAL.menu=null;salRender();return}
+  const pk=t.closest('[data-salpick]');if(pk){SAL.att={k:'ch',id:pk.dataset.salpick};SAL.menu=null;SAL.q='';salRender();return}
+  if(t.closest('[data-salunatt]')){SAL.att=null;salRender();return}
+  if(t.closest('[data-salunrep]')){SAL.reply=null;salRender();return}
+  const qk=t.closest('[data-salquick]');if(qk){const x=$('#saltx');if(x){x.value=(x.value?x.value+' ':'')+qk.dataset.salquick;x.focus()}return}
+  if(t.closest('[data-salsend]')){const x=$('#saltx');await salSend(x?x.value:'');return}
+  const pn=t.closest('[data-salpin]');if(pn){const P=salPins(),k=pn.dataset.salpin;P.has(k)?P.delete(k):P.add(k);await salPinWrite(P);return}
+  const rp=t.closest('[data-salrep]');if(rp){SAL.reply=rp.dataset.salrep;SAL.tab='d';salRender();const x=$('#saltx');if(x)x.focus();return}
+  const st=t.closest('[data-salteam]');if(st){const [u,i]=st.dataset.salteam.split('|');salClose();if(u!==FB.uid){viewPlayer(u)}else if(FB.viewing)viewPlayer(null);curTeam=+i;try{setView('teams');renderTeams()}catch(x){}try{drawBar()}catch(x){}return}
+  const sc=t.closest('[data-salch]');if(sc){salClose();openFs(sc.dataset.salch);return}});
+document.addEventListener('keydown',e=>{if(e.target.id==='saltx'&&e.key==='Enter'&&!e.shiftKey&&(e.metaKey||e.ctrlKey)){e.preventDefault();salSend(e.target.value)}});
 let RECT0=null;
 function fsTools(){const el=$('#fstools');if(!el)return;const used=new Set(edges.flatMap(e=>e.cats));
   const MTL=[['win','Efficace contre','#ff3b3b'],['lose','Contré par','#3aa0ff'],['calc','Bons choix contre lui','#f2c200']];
@@ -9540,7 +9622,11 @@ if(FB.on)(async()=>{const V='13.5.1',U=m=>`https://www.gstatic.com/firebasejs/${
   FB.logout=()=>A.signOut(auth).then(()=>{wipeLocal();try{localStorage.removeItem('syn:owner')}catch(e){}location.reload()});
   FB.setAv=async av=>{FB.av=av;try{await F.setDoc(ref(FB.uid),{av},{merge:true})}catch(e){}loadPlayers()};
   FB.rename=async n=>{n=String(n||'').trim().slice(0,30);if(!n||!FB.uid)return;FB.name=n;try{await F.setDoc(ref(FB.uid),{name:n},{merge:true})}catch(e){}loadPlayers()};
-  async function loadPlayers(){if(FB.amis){FB.players=[];drawBar();return}try{const q=await F.getDocs(F.collection(fs,'players'));FB.players=q.docs.map(d=>({uid:d.id,name:(d.data().name||'Joueur').slice(0,30),p:d.data().p||null,av:d.data().av||null}))}catch(e){}drawBar()}
+  async function loadPlayers(){if(FB.amis){FB.players=[];drawBar();return}try{const q=await F.getDocs(F.collection(fs,'players'));FB.players=q.docs.map(d=>({uid:d.id,name:(d.data().name||'Joueur').slice(0,30),p:d.data().p||null,av:d.data().av||null,salon:Array.isArray(d.data().salon)?d.data().salon:[],salonPins:d.data().salonPins||null}))}catch(e){}drawBar();salListen()}
+  FB.salonWrite=async o=>{try{await F.setDoc(ref(FB.uid),o,{merge:true})}catch(e){gNote('Message non envoyé : vérifie ta connexion.')}};
+  let salUnsub=null,salFirst=true;function salListen(){if(salUnsub||FB.amis||!F.onSnapshot)return;try{salUnsub=F.onSnapshot(F.collection(fs,'players'),q=>{const before=salUnread();
+    for(const d of q.docs){const x=d.data(),pl=FB.players.find(p=>p.uid===d.id);if(pl){pl.salon=Array.isArray(x.salon)?x.salon:[];pl.salonPins=x.salonPins||null;pl.name=(x.name||pl.name).slice(0,30)}}
+    const n=salUnread();salBadge();if(SAL.open)salRender();else if(!salFirst&&n>before){const last=salAll().filter(m=>m.u!==FB.uid).pop();if(last)gNote(`💬 Nouveau message de ${last.nm}. Touche ton rond puis « Salon ».`)}salFirst=false},()=>{})}catch(e){}}
   const TO=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
   const stuck=()=>{if(lg.hidden||lg.querySelector('#lrel'))return;const b=document.createElement('button');b.type='button';b.id='lrel';b.textContent='Recharger l’appli';b.addEventListener('click',()=>location.reload());lg.querySelector('form').appendChild(b);msg('Le chargement est bloqué (réseau instable ?). Touche « Recharger l’appli » : ton roster est en sécurité dans ton compte.')};
   A.onAuthStateChanged(auth,async u=>{if(u&&FB.loadedUid===u.uid)return;if(!u){FB.uid=null;FB.loadedUid=null;lg.hidden=false;showForm(true);if(lg.querySelector('#lnew')&&!lg.querySelector('#lnew').hidden)return;msg('Connecte-toi avec ton e-mail et ton mot de passe.');return}
@@ -9568,7 +9654,7 @@ function drawBar(){const pb=$('#pbtn'),b=$('#pbar');if(!pb)return;
   if(av&&av.t==='emoji'&&av.v)inner=`<span class="pem">${esc(av.v)}</span>`;
   else if(av&&av.t==='champ'){const best=bestChamp(rr),ph=best&&purl(best);if(ph){pb.style.backgroundImage=`url('${ph}')`;inner=''}const cc=CCOL[classOf(best)];if(cc){pb.style.borderColor=cc;pb.style.boxShadow=`0 0 10px ${cc}99`}}
   if(FB.amis){pb.innerHTML=inner;pb.setAttribute('role','button');pb.setAttribute('aria-label','Mon compte : '+FB.name);pb.dataset.pmenu='1';b.hidden=true;return}
-  pb.innerHTML=`${inner}<select id="psel" aria-label="Joueur"><option value="">${esc(FB.name)} (moi)</option>${others.map(x=>`<option value="${esc(x.uid)}"${FB.viewing===x.uid?' selected':''}>${esc(x.name)}${x.p?'':' (vide)'}</option>`).join('')}</select>`;
+  pb.innerHTML=`${inner}<select id="psel" aria-label="Joueur"><option value="">${esc(FB.name)} (moi)</option>${others.map(x=>`<option value="${esc(x.uid)}"${FB.viewing===x.uid?' selected':''}>Voir ${esc(x.name)}${x.p?'':' (vide)'}</option>`).join('')}<option value="__salon">💬 Salon</option></select>`;try{salBadge()}catch(e){}
   const show=FB.viewing&&['teams','ros','prio','stat','imm','deb','tag'].includes(view);b.hidden=!show;
   b.innerHTML=show?`<div class="pnote">Tu regardes le roster et les équipes de <b>${esc(cur)}</b> (lecture seule). Touche le rond <b>${esc(initials(cur))}</b> en haut à gauche pour revenir aux tiens.</div>`:''}
 
@@ -9586,7 +9672,7 @@ function viewPlayer(uid){if(uid&&!FB.viewing)try{statAdd('f','duo')}catch(e){}co
     ros=fillPi(cleanRos(p.ros||{}));teams=padTeams((p.teams||[]).slice(0,NTMAX).map(t=>({name:String(t.name||'').slice(0,40),g:t.g,m:(t.m||[]).filter(okId).slice(0,5)})));prio=normPrio(p.prio||[]);favs=new Set((p.favs||[]).filter(okId));curTeam=0}
   drawBar();render();if(typeof sheet==='function')sheet()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-fbout]')&&FB.logout)FB.logout();if(e.target.closest('[data-fbname]')&&FB.rename){const n=prompt(FB.amis?'Ton pseudo :':'Ton pseudo (visible par les autres joueurs) :',FB.name);if(n)FB.rename(n).then(()=>{drawBar();renderSet()})}});
-document.addEventListener('change',e=>{if(e.target.id==='psel')viewPlayer(e.target.value||null)});
+document.addEventListener('change',e=>{if(e.target.id!=='psel')return;if(e.target.value==='__salon'){e.target.value=FB.viewing||'';salOpen();return}viewPlayer(e.target.value||null)});
 
 
 /* ---- thèmes : classiques, classes (Maître bronze), personnages (R4+) ---- */
