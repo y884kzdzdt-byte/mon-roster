@@ -127,6 +127,7 @@ html[data-tsz=l] .band:not(#vmap),html[data-tsz=l] #fs,html[data-tsz=l] #tgpk,ht
 #pmenu{position:fixed;inset:0;z-index:5500;background:#000a;display:grid;place-items:center;padding:16px}#pmenu[hidden]{display:none}#pmenu .nwb{max-width:360px}#pmenu .nwf button{width:100%}
 .sbar .stop{position:absolute;left:50%;transform:translateX(-50%);top:14px;min-height:34px!important;padding:0 14px;border-radius:17px!important;border:1px solid var(--gamma)!important;color:var(--gamma)!important;font-size:14px!important}.sbar .stop[hidden]{display:none}
 #fstop{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1001;width:52px;height:52px;border-radius:50%;border:2px solid var(--gamma);background:var(--panel,#111);color:var(--gamma);font-size:24px;font-weight:800;box-shadow:0 6px 20px #000a}#fstop[hidden]{display:none}
+.sxf,.sxm{font-size:1.5em;padding:0 .1em;line-height:0;font-weight:900;vertical-align:-.08em}.sxf{color:#ff4fa8}.sxm{color:#3aa8ff}
 .prog .stab{font-size:13px;width:100%;min-width:0}.prog .stab th,.prog .stab td{padding:8px 4px;white-space:nowrap}.prog .stab tbody th{padding-left:8px}
 html:is([data-skin=fer],[data-skin=bronze],[data-skin=argent],[data-skin=or],[data-skin=platine],[data-skin=uru],[data-skin=titane],[data-skin=emeraude],[data-skin=rubis],[data-skin=diamant])[data-skin] .tabs button[aria-pressed=true],html:is([data-skin=fer],[data-skin=bronze],[data-skin=argent],[data-skin=or],[data-skin=platine],[data-skin=uru],[data-skin=titane],[data-skin=emeraude],[data-skin=rubis],[data-skin=diamant])[data-skin] .subtabs button[aria-pressed=true],html:is([data-skin=fer],[data-skin=bronze],[data-skin=argent],[data-skin=or],[data-skin=platine],[data-skin=uru],[data-skin=titane],[data-skin=emeraude],[data-skin=rubis],[data-skin=diamant])[data-skin] .chips button[aria-pressed=true]{background-image:radial-gradient(circle at 30% 40%,var(--hi) 0 .8px,transparent 1.6px),radial-gradient(circle at 70% 60%,#fff 0 .7px,transparent 1.4px),var(--metal)!important;background-size:19px 17px,31px 23px,220% 100%!important;animation:btnsh 7s linear infinite,btntw 2.2s ease-in-out infinite alternate}
 html:is([data-skin=platine],[data-skin=emeraude],[data-skin=rubis],[data-skin=diamant])[data-skin] .tabs button[aria-pressed=true],html:is([data-skin=platine],[data-skin=emeraude],[data-skin=rubis],[data-skin=diamant])[data-skin] .subtabs button[aria-pressed=true],html:is([data-skin=platine],[data-skin=emeraude],[data-skin=rubis],[data-skin=diamant])[data-skin] .chips button[aria-pressed=true]{animation:btnsh 7s linear infinite,btntw 2.2s ease-in-out infinite alternate,btnir 6s ease-in-out infinite alternate}
@@ -8965,8 +8966,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.30.3'
+const APPV='3.31'
 const VLOG=[
+['3.31','31 déc. 2026','Tags : deux nouveaux tags, ♀ (93 championnes) et ♂ (240 champions), dans les Attributs ; on les trouve aussi en cherchant « femme » ou « homme ». Nouveau tag Eidol (4 champions). Les machines sans personnalité, les invocations (Doombots, Sentinelbots, Symbioïdes, Anti-Venomoïdes, Henchpool), les Eidols, Vox et The Destroyer n’ont pas de genre. Les robots avec une personnalité gardent # Robot et prennent aussi leur genre.'],
 ['3.30.3','30 déc. 2026','Progression : de fines lignes pointillées séparent les jours sur la courbe 7 jours, et les semaines (à partir du lundi) sur la courbe 30 jours. Le tableau gagne une colonne « Jour » (depuis minuit), et « Aujourd’hui » devient « Actuel ».'],
 ['3.30.2','30 déc. 2026','Thèmes À gagner : les boutons sélectionnés brillent aussi, avec un reflet qui défile, des paillettes et une lueur qui pulse. Sur les pierres, ils changent légèrement de teinte, comme une pierre irisée.'],
 ['3.30.1','30 déc. 2026','Thèmes À gagner : fond animé, avec un reflet métallique qui glisse et des paillettes qui scintillent. Les pierres (Platine, Émeraude, Rubis, Diamant) ont en plus un effet irisé à facettes.'],
@@ -10319,6 +10321,7 @@ function tagData(){if(TAGM)return;TAGM={};TAGI={};const inv={};for(const[k,v]of 
   for(const[fr,en,c,ids]of TAGS){const L=ids.split(',').map(x=>inv[x]).filter(x=>x&&N.has(x));TAGM[fr]=L;TAGI[fr]={en,c};for(const id of L)(TAGOF[id]||(TAGOF[id]=[])).push(fr)}
   const CEN={Cosmique:'Cosmic',Techno:'Tech',Mutant:'Mutant',Virtuose:'Skill',Science:'Science',Mystique:'Mystic'};for(const k of CLASSES){const L=[...N.keys()].filter(id=>classOf(id)===k);TAGM[k]=L;TAGI[k]={en:CEN[k],c:'Classe'}}}
 const TAGOF={};
+const tgL=t=>esc(t).replace('♀','<b class="sxf">♀\uFE0E</b>').replace('♂','<b class="sxm">♂\uFE0E</b>');
 function tagsOf(id){tagData();return TAGOF[id]||[]}
 function tagFind(q){tagData();const t=nrm(q.replace(/^#/,'').trim());if(t.length<3)return[];const out=[];
   for(const fr in TAGM){const a=nrm(fr),b=nrm(TAGI[fr].en);if(a===t||b===t||a===t+'s'||t===a+'s')out.unshift(fr);else if(a.startsWith(t)||b.startsWith(t))out.push(fr)}return[...new Set(out)].slice(0,3)}
@@ -10333,9 +10336,9 @@ function tagSet(c){tagData();const L=(TF[c]||[]).filter(t=>TAGM[t]);if(!L.length
 const tagOk=(c,id)=>{const S=tagSet(c);return !S||S.has(id)};
 function tagBar(c,md){tagData();const L=(TF[c]||[]).filter(t=>TAGM[t]),S=tagSet(c);
   if(md==='btn')return `<button class="tgadd" data-tgpick="${c}" aria-label="Choisir des tags"># Tags</button>`;if(md==='pills'&&!L.length)return `<div class="tgbar tgp" data-tctx="${c}"></div>`;
-  return `<div class="tgbar${md==='pills'?' tgp':''}" data-tctx="${c}">${md==='pills'?'':`<button class="tgadd" data-tgpick="${c}" aria-label="Choisir des tags"># Tags</button>`}${L.map(t=>`<button class="tgpill" style="--h:${TAGCC[TAGI[t].c]}" data-tgdel="${c}|${esc(t)}" aria-label="Retirer le tag ${esc(t)}"># ${esc(t)} <b>✕</b></button>`).join('')}${L.length?`<span class="small">${S.size} champion${S.size>1?'s':''}</span>`:''}</div>`}
+  return `<div class="tgbar${md==='pills'?' tgp':''}" data-tctx="${c}">${md==='pills'?'':`<button class="tgadd" data-tgpick="${c}" aria-label="Choisir des tags"># Tags</button>`}${L.map(t=>`<button class="tgpill" style="--h:${TAGCC[TAGI[t].c]}" data-tgdel="${c}|${esc(t)}" aria-label="Retirer le tag ${esc((TAGI[t]&&/^[♀♂]$/.test(t))?TAGI[t].en:t)}"># ${tgL(t)} <b>✕</b></button>`).join('')}${L.length?`<span class="small">${S.size} champion${S.size>1?'s':''}</span>`:''}</div>`}
 function tagSugg(c,txt){const L=tagFind(txt||'').filter(t=>!(TF[c]||[]).includes(t));if(!L.length)return '';
-  return `<div class="tgsug"><span class="small">Ajouter le tag :</span>${L.map(t=>`<button class="tgpill" style="--h:${TAGCC[TAGI[t].c]}" data-tgadd="${c}|${esc(t)}"># ${esc(t)} <i>${TAGM[t].length}</i></button>`).join('')}</div>`}
+  return `<div class="tgsug"><span class="small">Ajouter le tag :</span>${L.map(t=>`<button class="tgpill" style="--h:${TAGCC[TAGI[t].c]}" data-tgadd="${c}|${esc(t)}"># ${tgL(t)} <i>${TAGM[t].length}</i></button>`).join('')}</div>`}
 function qtagsDraw(){const el=$('#qtags');if(el)el.innerHTML=tagBar('q','pills');const b=$('#qtagb');if(b)b.innerHTML=tagBar('q','btn')}
 function tgRefresh(c){store.set('tagF',TF);
   if(c==='q'){qtagsDraw();setQuery($('#q').value);if(!$('#res').hidden||document.activeElement===$('#q'))showRes()}
@@ -10347,8 +10350,8 @@ function tgPick(c){tagData();TGC=c;let m=$('#tgpk');if(!m){m=document.createElem
   m.hidden=false;renderPk()}
 function renderPk(){const el=$('#tgpl');if(!el)return;const q=nrm(($('#tgpq')||{}).value||''),sel=TF[TGC]||[],S=tagSet(TGC);
   const n=t=>sel.includes(t)?S.size:S?TAGM[t].filter(x=>S.has(x)).length:TAGM[t].length;
-  const chip=t=>`<button class="efb" style="--h:${TAGCC[TAGI[t].c]};--sz:0px" data-tgtog="${esc(t)}" aria-pressed="${sel.includes(t)}">${sel.includes(t)?'✓ ':''}${esc(t)} <i>${n(t)}</i></button>`;
-  const all=Object.keys(TAGM).filter(t=>sel.includes(t)||((!q||nrm(t).includes(q)||nrm(TAGI[t].en).includes(q))&&n(t)));
+  const chip=t=>`<button class="efb" style="--h:${TAGCC[TAGI[t].c]};--sz:0px" data-tgtog="${esc(t)}" aria-pressed="${sel.includes(t)}">${sel.includes(t)?'✓ ':''}${tgL(t)} <i>${n(t)}</i></button>`;
+  const all=Object.keys(TAGM).filter(t=>sel.includes(t)||((!q||nrm(t).includes(q)||nrm((TAGI[t]||{}).en||'').includes(q)||nrm(TAGI[t].en).includes(q))&&n(t)));
   el.innerHTML=(sel.length?`<div class="chips">${sel.filter(t=>TAGM[t]).map(chip).join('')}</div>`:'')+TAGCO.map(c=>{const L=all.filter(t=>TAGI[t].c===c&&!sel.includes(t));if(c!=='Année de sortie')L.sort((a,b)=>a.localeCompare(b,'fr'));return L.length?`<details class="tgcat"${q||['Classe','Attributs','Organisations','Style de combat'].includes(c)?' open':''}><summary style="color:${TAGCC[c]}">${c} <span class="small">${L.length}</span></summary><div class="chips">${L.map(chip).join('')}</div></details>`:''}).join('')||'<p class="small">Aucun tag.</p>'}
 document.addEventListener('click',e=>{const t=e.target;
   const a=t.closest('[data-tgadd]');if(a){e.stopPropagation();const[c,g]=a.dataset.tgadd.split('|');try{statAdd('f','tg:'+g)}catch(x){}if(!TF[c].includes(g))TF[c].push(g);tgClearTxt(c);tgRefresh(c);if(c==='q'){$('#res').hidden=true;$('#q').blur()}return}
