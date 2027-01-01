@@ -488,7 +488,7 @@ html,body{touch-action:pan-x pan-y}
 .rk{flex:none;min-width:44px;text-align:center;font-weight:800;border-radius:8px;padding:4px 6px;background:color-mix(in srgb,var(--gamma) 22%,var(--panel))}
 .asc{color:#f2b630;font-weight:700}
 .red{padding:2px 12px 12px;display:grid;gap:10px}
-.red .lbl{font-size:13px;color:var(--mute);margin-bottom:4px}
+.redip{display:flex;gap:16px;align-items:flex-start}.redip>div:first-child{flex:none}.redbd{flex:1;min-width:0}.redbd>div:last-child{display:flex;flex-wrap:wrap;gap:5px 10px}.redbd span{display:inline-flex;align-items:center;gap:5px;font-size:13px;white-space:nowrap}.red .lbl{font-size:13px;color:var(--mute);margin-bottom:4px}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{min-width:48px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:16px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--gamma);color:#0b1a04;border-color:var(--gamma)}
@@ -2010,7 +2010,7 @@ const DATA={
       B('util','Utilitaires',[
         L('Jean Grey',ROM,U('Amants maudits','Commence avec Uncanny 50 %.','Jean Grey : +2 charges psioniques en contrant un dash.')),
         L('Phoenix',ROM,G('C’est compliqué','Toute l’équipe : +60 d’armure et +3 % de gain de puissance.')),
-        L('Dark Phoenix',ROM,U('Relations passées','+125 de dégâts critiques.','Dark Phoenix : interception donne +125 de Précision.')),
+        L('Dark Phoenix',ROM,U('Relations passées','+125 de dégâts critiques.','Phénix noir : interception donne +125 de Précision.')),
         L('Bishop',U('Conduit d’énergie','+15 % de résistance énergie.','Bishop : commence avec +2 Prouesses et 1 barre.')),
         L('Emma Frost',U('C’est compliqué','+10 % de taux de puissance.','Emma Frost : critiques à travers la garde.')),
         L('Professor X',U('Drogue L','Rayons : +100 % de dégâts critiques et Brise-armure.','Mutants : régénération une fois par combat avant le KO.')),
@@ -4065,7 +4065,7 @@ const DATA={
     branches:[
       B('util','Phoenix & X-Men',[
         L('Phoenix',U('Des cendres','Jean : l’Incinération n’use pas son Champ de force ; équipe +10 % de dégâts spé.','Toute l’équipe : +10 % de dégâts spéciaux.'),U('…nous renaissons','Toute l’équipe : Régénération +5 %.','Phoenix : L3 inflige une Incinération instantané.')),
-        L('Dark Phoenix',U('Des cendres','Jean : l’Incinération n’use pas son Champ de force.','Toute l’équipe : +10 % de dégâts spéciaux.'),U('…We Rise','Toute l’équipe : +8 % de PV.','Dark Phoenix : +2 Ember permanentes.')),
+        L('Dark Phoenix',U('Des cendres','Jean : l’Incinération n’use pas son Champ de force.','Toute l’équipe : +10 % de dégâts spéciaux.'),U('…We Rise','Toute l’équipe : +8 % de PV.','Phénix noir : +2 Ember permanentes.')),
         L('Cyclops (Blue Team)',U('Amants maudits','Jean : +2 charges Psionic sur spé pendant un dash adverse.','Cyclops : commence avec Uncanny 50 %.'),ROM),
         L('Professor X',U('Mentor','Jean : Délire +20 %.','Professor X : son Défaillance marche contre les spé en chargeant la lourde.')),
         L('Purgatory',U('Le feu intérieur','Jean : Rempart +750 à chaque barre de pouvoir.','Purgatory : âme de classe Mutant au 1er combat.')),
@@ -5511,7 +5511,7 @@ const DATA={
         L('Attuma',U('Miles de kidnappeur fidèle','Phoenix : la lourde donne 2 charges.','Attuma : pouvoir.')),
         L('Baron Zemo',U('Tu m’as volé mon numéro','Phoenix : Furie +20 %.','Zemo : Incinération.')),
         L('Dani Moonstar',G('Comme un livre ouvert','20 % de résistance énergie sur blocage parfait.')),
-        L('Dark Phoenix',U('Consumé par les flammes','Phoenix : pouvoir figé pendant les spéciales adverses.','Dark Phoenix : Imparable.')),
+        L('Dark Phoenix',U('Consumé par les flammes','Phoenix : pouvoir figé pendant les spéciales adverses.','Phénix noir : Imparable.')),
         L('Dazzler',G('Disco Inferno','Incinération et Plasma +15 %.')),
         L('Emma Frost',U('Force Phénix','Phoenix : 10 charges si Étourdissement immunisé.','Emma : Prouesse doublées.')),
         L('Jubilee',U('Tu t’en prends aux mauvais X-Men','Phoenix, Cyclops : +15 % d’attaque.','Jubilee : résistance énergie.')),
@@ -8987,8 +8987,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
 const ASCMAX=4; // ascension la plus haute du jeu
-const APPV='3.37'
+const APPV='3.38'
 const VLOG=[
+['3.38','1er janv. 2027','Mon roster : quand tu ouvres un champion, ses principaux conseils de montée sont rappelés à côté de l’IP (éveil, signature, relique, synergie). Les autres restent dans sa fiche. Dark Phoenix s’appelle maintenant Phénix noir (la recherche marche avec les deux noms).'],
 ['3.37','1er janv. 2027','Ascension 4 : tu peux la choisir dans Mon roster, et elle est comptée dans Progression. Mets l’appli à jour sur tous tes appareils avant de t’en servir. Phrases d’explication : raccourcies, sur une seule ligne et en italique. Mode horizontal : le texte garde sa taille normale. Fiche d’un champion : le bouton « R4 A2 · mon roster » t’amène directement sur ce champion dans Mon roster, déplié et prêt à modifier, même si un filtre était actif. Pareil quand tu l’ajoutes avec « ＋ Mon roster ».'],
 ['3.36','1er janv. 2027','Mode horizontal : toute l’appli tourne avec le téléphone et reste sur l’écran où tu es, avec un en-tête et des onglets plus compacts. La carte garde son panneau de filtres à gauche, et les onglets restent accessibles. Salon : les onglets Discussion, Épinglés et Demandes ne sont plus écrasés.'],
 ['3.35','1er janv. 2027','Mise à jour : quand une nouvelle version est en ligne, un bandeau te le signale en revenant dans l’appli, et « Mettre à jour » la recharge. Dans Réglages › Aide et nouveautés, tu vois si tu as la dernière version, avec un bouton « Recharger l’appli ».'],
@@ -9194,7 +9195,7 @@ for(const[cid,c]of Object.entries(DATA)){
 }
 const nodes=[...N.values()],edges=[...E.values()];
 /* noms français du jeu (vus sur les captures) */
-const FRN={"Mephisto":"Méphisto","Phoenix":"Phénix","Storm":"Tornade","Storm (Pyramid X)":"Tornade (Pyramid X)","Doctor Voodoo":"Docteur Voodoo","Lizard":"Le Lézard","Mole Man":"Homme Taupe","Sabretooth":"Dents-de-Sabre","Red Goblin":"Bouffon Rouge","Silver Samurai":"Le Samouraï d’argent","Invisible Woman":"Femme Invisible","Invisible Woman (Victorious)":"Femme Invisible (Victorious)","Sorcerer Supreme":"Sorcière Suprême","Sandman":"Homme-Sable","Spot":"Tache","Superior Iron Man":"Super. Iron Man","Howard The Duck":"Howard le Canard","Professor X":"Professeur X","Silver Surfer":"Surfeur d’argent","Daredevil (Hell’s Kitchen)":"Daredevil (H.K.)","Symbiote Supreme":"Symbiote Suprême","Nightcrawler":"Diablo (Nightcrawler)","Sersi":"Circé","Man-Thing":"Homme-Chose","Guardian":"Le Gardien","Magneto":"Magnéto","Magneto (House of X)":"Magnéto (House of X)","White Tiger":"Tigre Blanc","The Leader":"Le Leader","Moondragon":"Dragon-Lune","Hercules":"Hercule","Rhino":"Le Rhino","Purgatory":"Purgatoire","Thing":"La Chose","Thing (Victorious)":"La Chose (Victorious)","High Evolutionary":"Maître de l’Évolution","Green Goblin":"Bouffon Vert","Green Goblin (Stellar Forged)":"Bouffon Vert (Forgé dans les étoiles)","She-Hulk":"Miss Hulk","She-Hulk (Deathless)":"Miss Hulk (Immortelle)","Count Nefaria":"Comte Nefaria","Doctor Doom":"Docteur Doom","Wolverine (Weapon X)":"Wolverine (Arme X)","Star-Lord (Stellar-Forged)":"Star-Lord (Forgé dans les étoiles)","The Serpent":"Le Serpent","Spider-Slayer (J. Jonah Jameson)":"Anti-Araignée (J. J. J.)","Mister Sinister":"Mister Sinistre","Cyclops (Blue Team)":"Cyclope (Blue Team)","Cyclops (New Xavier School)":"Cyclope (New Xavier School)"};
+const FRN={"Mephisto":"Méphisto","Phoenix":"Phénix","Dark Phoenix":"Phénix noir","Storm":"Tornade","Storm (Pyramid X)":"Tornade (Pyramid X)","Doctor Voodoo":"Docteur Voodoo","Lizard":"Le Lézard","Mole Man":"Homme Taupe","Sabretooth":"Dents-de-Sabre","Red Goblin":"Bouffon Rouge","Silver Samurai":"Le Samouraï d’argent","Invisible Woman":"Femme Invisible","Invisible Woman (Victorious)":"Femme Invisible (Victorious)","Sorcerer Supreme":"Sorcière Suprême","Sandman":"Homme-Sable","Spot":"Tache","Superior Iron Man":"Super. Iron Man","Howard The Duck":"Howard le Canard","Professor X":"Professeur X","Silver Surfer":"Surfeur d’argent","Daredevil (Hell’s Kitchen)":"Daredevil (H.K.)","Symbiote Supreme":"Symbiote Suprême","Nightcrawler":"Diablo (Nightcrawler)","Sersi":"Circé","Man-Thing":"Homme-Chose","Guardian":"Le Gardien","Magneto":"Magnéto","Magneto (House of X)":"Magnéto (House of X)","White Tiger":"Tigre Blanc","The Leader":"Le Leader","Moondragon":"Dragon-Lune","Hercules":"Hercule","Rhino":"Le Rhino","Purgatory":"Purgatoire","Thing":"La Chose","Thing (Victorious)":"La Chose (Victorious)","High Evolutionary":"Maître de l’Évolution","Green Goblin":"Bouffon Vert","Green Goblin (Stellar Forged)":"Bouffon Vert (Forgé dans les étoiles)","She-Hulk":"Miss Hulk","She-Hulk (Deathless)":"Miss Hulk (Immortelle)","Count Nefaria":"Comte Nefaria","Doctor Doom":"Docteur Doom","Wolverine (Weapon X)":"Wolverine (Arme X)","Star-Lord (Stellar-Forged)":"Star-Lord (Forgé dans les étoiles)","The Serpent":"Le Serpent","Spider-Slayer (J. Jonah Jameson)":"Anti-Araignée (J. J. J.)","Mister Sinister":"Mister Sinistre","Cyclops (Blue Team)":"Cyclope (Blue Team)","Cyclops (New Xavier School)":"Cyclope (New Xavier School)"};
 for(const[en,fr]of Object.entries(FRN)){const n=N.get(slug(en));if(n){n.en=n.name;n.name=fr}}
 /* ---- fusion des synergies notées dans les deux fiches : une seule par titre et par paire ---- */
 const tkey=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'');
@@ -10643,16 +10644,19 @@ const rosMsg=t=>{rosNote={txt:t};if(view!=='ros')setView('ros');else renderRos()
 const fmt=n=>n==null?'—':String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f');
 const rk=id=>{const v=ros[id];return v?`R${v[0]}${v[1]?' A'+v[1]:''}`:''};
 function rosHead(id){const v=ros[id];return `<div class="row" data-red="${id}" role="button" tabindex="0" aria-expanded="${rosEd===id}">${mini(id)}<span style="flex:1;min-width:0"><b>${esc(nameOf(id))}</b><span class="small">${v[1]?`<span class="asc">Ascension ${v[1]}</span> · `:''}<span style="white-space:nowrap">${fmt(v[2])}&nbsp;IP</span></span></span>${tbadge(id).replace('class="tros"','class="tros trow"')}<span class="rk">R${v[0]}</span><button class="star" data-rfav="${id}" aria-pressed="${favs.has(id)}" aria-label="Favori">${favs.has(id)?'★':'☆'}</button></div>`}
+/* rappel des conseils de montée, à côté de l'IP : seulement ce dans quoi on investit, le reste est dans la fiche */
+const BDS={a:'Éveil',s:'Signature',r:'Relique',y:'Synergie'};
+function rosBd(id){const L=[...(BDG[id]||'')].filter(k=>BDS[k]);return L.length?`<div class="redbd"><div class="lbl">Conseils de montée</div><div>${L.map(k=>`<span title="${esc(BDK.find(x=>x[0]===k)[2])}">${bdIco(k)}${BDS[k]}</span>`).join('')}</div></div>`:''}
 function rosRow(id){const v=ros[id],op=rosEd===id;
   return `<div class="rrow${op?' open':''}">${op?rosHead(id).replace(/<\/div>$/,`<button class="redx" data-rclose="${id}" aria-label="Fermer">✕</button></div>`):rosHead(id)}`
   +(op?`<div class="red"><div><div class="lbl">Rang</div><div class="seg">${[1,2,3,4,5].map(r=>`<button data-rr="${r}" aria-pressed="${v[0]===r}">R${r}</button>`).join('')}</div></div>
   <div><div class="lbl">Ascension</div><div class="seg">${Array.from({length:ASCMAX+1},(_,a)=>a).map(a=>`<button data-ra="${a}" aria-pressed="${v[1]===a}">${a||'Aucune'}</button>`).join('')}</div></div>
-  <div><div class="lbl">Indice de puissance (IP)</div><input id="rpi" inputmode="numeric" pattern="[0-9]*" value="${v[2]??''}" aria-label="Indice de puissance de ${esc(nameOf(id))}"></div>
+  <div class="redip"><div><div class="lbl">Indice de puissance (IP)</div><input id="rpi" inputmode="numeric" pattern="[0-9]*" value="${v[2]??''}" aria-label="Indice de puissance de ${esc(nameOf(id))}"></div>${rosBd(id)}</div>
   <div><div class="lbl">Équipes</div><div class="seg tseg">${teams.map((t,i)=>t.m.includes(id)?`<button data-rteam="${i}" aria-pressed="true" aria-label="Retirer de ${esc(t.name)}">✓ ${esc(t.name)} ✕</button>`:'').join('')}<select id="rtsel" aria-label="Ajouter à une équipe"><option value="">＋ Ajouter à une équipe…</option>${['qe','fun'].map(g=>`<optgroup label="${GN[g]}">${teams.map((t,i)=>t.g===g&&!t.m.includes(id)&&fitTeam(id,i)?`<option value="${i}" ${t.m.length>=5?'disabled':''}>${esc(t.name)} · ${t.m.length}/5${t.m.length>=5?' (complète)':''}</option>`:'').join('')}</optgroup>`).join('')}</select></div></div>
   <div class="rbtns">${prioBtns(id)}<button data-rfav="${id}" class="${favs.has(id)?'on':''}" aria-pressed="${favs.has(id)}">${favs.has(id)?'★ Favori':'☆ Ajouter aux favoris'}</button><button data-ropen="${id}">Voir la fiche</button><button data-rdel="${id}" class="del">Retirer du roster</button></div></div>`:'')+`</div>`}
 function rosList(){const all=Object.keys(ros);let list=all.filter(id=>match(N.get(id)));
   if(rosRks.size)list=list.filter(id=>rosRks.has(ros[id][0]));if(rosClss.size)list=list.filter(id=>rosClss.has(classOf(id)));{const TS=tagSet('ros');if(TS)list=list.filter(id=>TS.has(id))}
-  if(rosFind.trim()){const f=norm(rosFind.trim());list=list.filter(id=>norm(nameOf(id)).includes(f)||norm((N.get(id)||{}).name||'').includes(f))}
+  if(rosFind.trim()){const f=norm(rosFind.trim());list=list.filter(id=>norm(nameOf(id)).includes(f)||norm((N.get(id)||{}).en||'').includes(f))}
   const pi=id=>ros[id][2]||0;
   list.sort(rosSort==='cls'?(a,b)=>{const ci=id=>{const k=CLASSES.indexOf(classOf(id));return k<0?9:k};return ci(a)-ci(b)||ros[b][0]-ros[a][0]||pi(b)-pi(a)}:rosSort==='note'?(a,b)=>((TIERD[a]||[999])[0])-((TIERD[b]||[999])[0]):rosSort==='name'?(a,b)=>nameOf(a).localeCompare(nameOf(b)):rosSort==='pi'?(a,b)=>pi(b)-pi(a):(a,b)=>ros[b][0]-ros[a][0]||ros[b][1]-ros[a][1]||pi(b)-pi(a));return list}
 function rosCountTxt(n){return `${n} affiché${n>1?'s':''}${query?' pour « '+esc(query)+' »':''} · touche pour modifier.`}

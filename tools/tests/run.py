@@ -335,6 +335,32 @@ def _(b):
         ok(all(x[1] for x in L), f'{v} : {[x[0] for x in L if not x[1]]}')
     ok(not pg.errs, pg.errs)
 
+@test('Mon roster : rappel des conseils de montée')
+def _(b):
+    pg = page(b, online=False); pg.add_style_tag(content='#thun{display:none!important}')
+    T(pg, "ros={};[...N.keys()].forEach(id=>ros[id]=[3,1,40000]);savePrefs()")
+    ids = T(pg, "[Object.keys(BDG).filter(k=>N.has(k)).sort((a,b)=>BDG[b].length-BDG[a].length)[0],'doctor-doom-doomsday',[...N.keys()].find(k=>!BDG[k])]")
+    for w in (360, 390, 844):
+        pg.set_viewport_size({'width': w, 'height': 800})
+        for id in ids:
+            T(pg, f"rosGo('{id}')"); pg.wait_for_timeout(250)
+            n = pg.evaluate("document.querySelectorAll('#vros .redbd span').length"); att = T(pg, f"[...(BDG['{id}']||'')].filter(k=>'asry'.includes(k)).length")
+            ok(n == att, f'{id} : {n} conseils au lieu de {att}')
+            ok(pg.evaluate("(()=>{const e=document.querySelector('#vros .red'),R=e.getBoundingClientRect().right;return [...e.querySelectorAll('.redbd span')].every(x=>x.getBoundingClientRect().right<=R)})()"), f'{id} : déborde à {w}')
+    ok(not pg.errs, pg.errs)
+
+@test('Noms français : Phénix noir')
+def _(b):
+    pg = page(b, online=False); pg.add_style_tag(content='#thun{display:none!important}')
+    ok(T(pg, "nameOf('dark-phoenix')") == 'Phénix noir', 'nom')
+    T(pg, "ros={'dark-phoenix':[4,1,50000],hulk:[3,0,30000]};savePrefs();setView('ros')")
+    for q in ['phenix noir', 'Dark Phoenix']:
+        pg.fill('#rf', q); pg.wait_for_timeout(300)
+        ok(T(pg, 'rosList()') == ['dark-phoenix'], f'roster : {q}')
+        pg.fill('#q', q); pg.wait_for_timeout(300)
+        ok('Phénix noir' in pg.evaluate("document.querySelector('#res').textContent"), f'recherche : {q}'); pg.fill('#q', '')
+    ok(T(pg, "THX.jean[7].test(N.get('dark-phoenix').en)"), 'thème Jean Grey'); ok(not pg.errs, pg.errs)
+
 @test('Version amis : inscription avec la phrase, roster privé')
 def _(b):
     AMIS['on'] = True
