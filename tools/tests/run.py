@@ -253,6 +253,29 @@ def _(b):
     ok(pg.evaluate("document.querySelectorAll('#vrel [data-relop]').length") == T(pg, 'RELN.length') and not pg.evaluate("!!document.querySelector('[data-relall]')"), 'Tout afficher')
     ok(not pg.errs, pg.errs)
 
+@test('Mise à jour : bandeau, Salon ouvert et rechargement')
+def _(b):
+    root = os.path.dirname(SRC)
+    for d in ('', 'amis'):
+        f = os.path.join(root, d, 'version.json')
+        if os.path.exists(f): ok(json.load(open(f))['v'] == APPV, f'{d}/version.json différent de APPV')
+    DB.clear(); DB['B'] = {'name': 'Bob', 'p': {'ros': {}, 'at': 1}}
+    pg = page(b); V = {'v': APPV}
+    pg.route('**/version.json*', lambda r: r.fulfill(body=json.dumps(V), content_type='application/json') if V['v'] else r.abort())
+    login(pg, 'alice@x'); vis = lambda: pg.evaluate("(()=>{const d=document.getElementById('updb');return !!d&&!d.hidden})()")
+    T(pg, 'updCheck(true)'); pg.wait_for_timeout(300); ok(not vis(), 'bandeau alors que tout est à jour')
+    V['v'] = '99.1'; T(pg, 'salOpen()'); T(pg, 'updCheck(true)'); pg.wait_for_timeout(300); ok(not vis(), 'bandeau pendant le Salon')
+    T(pg, 'salClose()'); ok(vis(), 'pas de bandeau après le Salon')
+    pg.click('[data-updno]'); ok(not vis(), 'bandeau non masqué'); T(pg, 'updCheck(true)'); pg.wait_for_timeout(300); ok(not vis(), 'bandeau revenu trop tôt')
+    pg.click('.tophd [data-grp="set"]'); pg.click('#vset details[data-sk=aide] summary'); pg.wait_for_timeout(400)
+    ok('99.1' in pg.evaluate("document.getElementById('setupdt').textContent"), 'Réglages : nouvelle version non signalée')
+    V['v'] = None; T(pg, 'updCheck(true)'); pg.wait_for_timeout(300); ok('impossible' in pg.evaluate("document.getElementById('setupdt').textContent"), 'hors ligne non signalé')
+    T(pg, "ros={'hulk':[3,0,30000]};savePrefs()"); pg.evaluate('window.__old=1')
+    pg.click('#setupd [data-updgo]'); pg.wait_for_timeout(5000)
+    ok(not pg.evaluate('!!window.__old'), 'pas rechargée'); ok(rosk('A') == ['hulk'] and T(pg, "!!ros['hulk']"), 'roster perdu')
+    ok(T(pg, "verGt('3.10','3.9')&&!verGt('3.35','3.35')&&!verGt('3.34.2','3.35')"), 'ordre des versions')
+    ok(not pg.errs, pg.errs)
+
 @test('Version amis : inscription avec la phrase, roster privé')
 def _(b):
     AMIS['on'] = True
