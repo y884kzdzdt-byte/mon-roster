@@ -8972,8 +8972,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.33'
+const APPV='3.33.1'
 const VLOG=[
+['3.33.1','1er janv. 2027','Notifications : le relais est en place. Dans Réglages › Notifications, touche « 🔔 Activer les notifications » sur chaque appareil, puis « Envoyer un essai ». Sur iPhone, ouvre d’abord l’appli depuis son icône sur l’écran d’accueil.'],
 ['3.33','1er janv. 2027','Notifications : une nouvelle rubrique dans les Réglages prépare les notifications appli fermée. Choisis ce que tu veux recevoir : messages du Salon, demandes d’avis, nouveaux 7★, rangs et ascensions, trophées et nouvelles versions, avec des heures calmes qui gardent tout pour un résumé au réveil. Elles s’activeront dès que le relais sera installé ; sur iPhone, il faudra ouvrir l’appli depuis l’écran d’accueil.'],
 ['3.32','31 déc. 2026','Index : l’onglet Effets devient Index, sur deux niveaux comme Explorer. Références réunit le Glossaire et les Tags, Effets les Débuffs et les Immunités. Salon : il a maintenant son bouton en haut, à la place du livre, avec la pastille des messages non lus. Sous tes messages, « ✓ Envoyé » devient « ✓✓ Vu » quand l’autre joueur les a lus. Glossaire : 10 nouvelles capacités venues de mcoc.gg (Riposte, Dobof de Shaignement, Critiques impossibles, Critiques sur le blocage, Précision des capacités accrue, Étourdissement éviscérant, Abysse vivant, Jauge de pouvoir persistante, Provoque les attaques spéciales, Bouclier de roche), avec « Qui l’a ? ». Équipes : sur une équipe complète, le bouton « Améliorer l’équipe » propose les meilleurs échanges d’un seul champion de ton roster (par exemple : remplace Gorr par Angela, +2 synergies uniques), avec ce que gagne l’équipe et un bouton « Remplacer ». « Autres échanges » en montre 3 de plus. Les tags et la case « Un seul champion par classe » sont pris en compte. Remplacer compte pour le badge Tacticien. Trophées : un badge secret s’est glissé quelque part…'],
 ['3.31.2','31 déc. 2026','Mon roster : sur un champion ouvert, le ✕ de fermeture passe sur la même ligne que la rosette, le rang et l’étoile.'],
@@ -9794,7 +9795,7 @@ if(FB.on)(async()=>{const V='13.5.1',U=m=>`https://www.gstatic.com/firebasejs/${
     try{await TO(loadPrefs(),15000)}catch(e){stuck();return}clearTimeout(wd);FB.loadedUid=u.uid;lg.hidden=true;{const b=lg.querySelector('#lrel');if(b)b.remove()}await loadPlayers();notifBoot();if(FB.isNew)setTimeout(()=>{const n=prompt(FB.amis?'Bienvenue ! Choisis ton pseudo :':'Bienvenue ! Choisis ton pseudo (visible par les autres joueurs) :','');if(n)FB.rename(n).then(()=>{drawBar();try{renderSet()}catch(e){}})},1200);render();if(typeof sheet==='function')sheet();if(!store.get('tutoDone',false))setTimeout(tutoStart,600);else setTimeout(()=>newsShow(false),800)});
 })();
 /* ---- notifications appli fermée (3.33) : relais Cloudflare, voir relais/ ---- */
-let RELAY=''; // adresse du relais (https://….workers.dev), vide tant qu'il n'est pas installé
+let RELAY='https://mon-roster-notif.g6rdh6vb2f.workers.dev'; // adresse du relais (https://….workers.dev), vide tant qu'il n'est pas installé
 const NTYP=[['salon','💬','Messages du Salon','Quand l’autre écrit dans le Salon.'],['avis','👀','Demandes d’avis','Quand l’autre te demande ton avis sur une équipe.'],['ros7','⭐','Nouveau 7★','Quand l’autre ajoute un 7★ à son roster (un seul message pour un import).'],['rang','📈','Rangs et ascensions','Quand l’autre fait monter de rang ou ascensionne un champion.'],['tro','🏆','Trophées','Quand l’autre franchit un nouveau palier de trophée.'],['ver','🔄','Nouvelle version','Quand une nouvelle version de l’appli est en ligne.']];
 const NPDEF={salon:1,avis:1,ros7:1,rang:1,tro:0,ver:1,q:0,qf:22,qt:8,qs:0};
 let NP=Object.assign({},NPDEF,store.get('notifP',{})),NQ=[],nKey=null;
@@ -9805,16 +9806,17 @@ const notifStandalone=()=>!!((window.matchMedia&&matchMedia('(display-mode: stan
 function npSet(o,sync=true){NP=Object.assign({},NPDEF,NP,o||{});store.set('notifP',NP);if(sync){if(FB.docWrite)FB.docWrite({np:NP});clearTimeout(npSet.t);npSet.t=setTimeout(()=>notifMe({}),800)}}
 async function relay(path,body,keep){if(!RELAY||!FB.token)return null;const t=await FB.token();if(!t)return null;
   const r=await fetch(RELAY.replace(/\/$/,'')+path,{method:'POST',keepalive:!!keep,headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify(body)});if(!r.ok)throw new Error('relais '+r.status);return r.json()}
-async function notifReg(){if(!notifCan())return null;try{return await navigator.serviceWorker.ready}catch(e){return null}}
+async function notifReg(){if(!notifCan())return null;try{return await Promise.race([navigator.serviceWorker.ready,new Promise(r=>setTimeout(()=>r(null),3000))])}catch(e){return null}}
 async function notifMe(extra){if(!RELAY||!FB.uid||!notifFam())return null;const o=Object.assign({name:FB.name,prefs:NP,v:APPV,tz:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return'Europe/Paris'}})()},extra);
   try{return await relay('/me',o)}catch(e){return null}}
 async function notifSub(){const reg=await notifReg();return reg?await reg.pushManager.getSubscription():null}
+const notifNoReg='L’appli n’est pas encore prête pour les notifications : ferme-la complètement, rouvre-la, puis réessaie.';
 async function notifOn(){const m=$('#nmsg'),say=t=>{if(m)m.textContent=t};
   if(!RELAY){say('Le relais n’est pas encore installé : les notifications arriveront bientôt.');return}
   if(!notifCan()){say(notifIOS()&&!notifStandalone()?'Ajoute d’abord l’appli à l’écran d’accueil, puis ouvre-la depuis son icône.':'Ce navigateur ne peut pas recevoir de notifications.');return}
   say('Activation…');let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();
   if(p!=='granted'){say('Autorisation refusée : les notifications restent coupées.');notifRender();return}
-  try{const reg=await notifReg();if(!nKey){const r=await fetch(RELAY.replace(/\/$/,'')+'/key');nKey=(await r.json()).key}
+  try{const reg=await notifReg();if(!reg){say(notifNoReg);return}if(!nKey){const r=await fetch(RELAY.replace(/\/$/,'')+'/key');nKey=(await r.json()).key}
     const k=Uint8Array.from(atob(nKey.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
     const s=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});
     const r=await notifMe({sub:s.toJSON()});if(!r)throw new Error('relais');store.set('nSub',true);say('✅ Notifications activées sur cet appareil.')}
