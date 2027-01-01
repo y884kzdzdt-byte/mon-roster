@@ -296,6 +296,45 @@ def _(b):
         ok(len(z) == 3 and all(z), f'onglets du Salon écrasés {z}'); T(pg, 'salClose()')
     ok(not pg.errs, pg.errs)
 
+@test('Fiche : aller au champion dans Mon roster')
+def _(b):
+    pg = page(b, online=False)
+    pg.add_style_tag(content='#thun{display:none!important}')
+    T(pg, "ros={};[...N.keys()].slice(0,120).forEach((id,i)=>ros[id]=[1+i%5,0,20000+i]);savePrefs()")
+    see = lambda: pg.evaluate("(()=>{const r=document.querySelector('#vros [data-red][aria-expanded=true]');if(!r)return null;const b=r.getBoundingClientRect();return [r.dataset.red,b.top>=40&&b.bottom<innerHeight*.6]})()")
+    cible = T(pg, "Object.keys(ros).filter(id=>ros[id][0]===1).pop()")
+    for depart in ['teams', 'ros', 'list']:
+        T(pg, f"setView('{depart}');rosFind='zzz';rosRks.add(5);TF.ros=['Robot'];scrollTo(0,0);select('{cible}')"); pg.wait_for_timeout(500)
+        pg.evaluate("document.querySelector('#sheet [data-rosgo]').click()"); pg.wait_for_timeout(600)
+        ok(T(pg, 'view') == 'ros' and see() == [cible, True], f'depuis {depart} : {see()}')
+        ok(not pg.evaluate("document.querySelector('#sheet').classList.contains('open')"), f'depuis {depart} : panneau resté ouvert')
+    neuf = T(pg, "[...N.keys()][200]"); T(pg, f"setView('list');select('{neuf}')"); pg.wait_for_timeout(400)
+    pg.evaluate("document.querySelector('#sheet [data-rosadd]').click()"); pg.wait_for_timeout(600)
+    ok(see() == [neuf, True], f'ajout : {see()}'); ok(not pg.errs, pg.errs)
+
+@test('Ascension 4 : choisie, comptée et gardée')
+def _(b):
+    DB.clear()
+    pg = page(b); login(pg, 'alice@x'); pg.add_style_tag(content='#thun{display:none!important}')
+    T(pg, "ros={'jessica-jones':[5,3,70000]};savePrefs();rosGo('jessica-jones')"); pg.wait_for_timeout(400)
+    pg.click('#vros button[data-ra="4"]'); pg.wait_for_timeout(1500)
+    ok(DB['A']['p']['ros']['jessica-jones'][:2] == [5, 4], f"compte : {DB['A']['p']['ros']}")
+    pg.reload(); pg.wait_for_timeout(2500)
+    ok(T(pg, "ros['jessica-jones'][1]") == 4, 'perdue au rechargement'); T(pg, "setView('stat')"); pg.wait_for_timeout(300)
+    x = pg.evaluate("document.querySelector('#vstat').textContent"); ok('Ascension 4 : 1' in x and 'Ascension 3 : 0' in x, 'compteur')
+    ok(not pg.errs, pg.errs)
+
+@test('Phrases d’explication : une ligne, en italique')
+def _(b):
+    pg = page(b, online=False); pg.set_viewport_size({'width': 430, 'height': 900})  # police de secours plus large que Saira
+    T(pg, "ros={};[...N.keys()].slice(0,60).forEach((id,i)=>ros[id]=[1+i%5,0,20000+i]);savePrefs()"); n = 0
+    for v in ['map', 'rel', 'ros', 'teams', 'prio', 'stat', 'tag', 'imm', 'deb', 'glo', 'set']:
+        T(pg, f"setView('{v}')"); pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)"); pg.wait_for_timeout(150)
+        L = pg.evaluate("[...document.querySelectorAll('.hint')].filter(e=>e.getClientRects().length).map(e=>[e.textContent,e.scrollWidth<=e.clientWidth&&getComputedStyle(e).whiteSpace==='nowrap'&&getComputedStyle(e).fontStyle==='italic'])")
+        ok(L, f'{v} : aucune phrase'); n += len(L)
+        ok(all(x[1] for x in L), f'{v} : {[x[0] for x in L if not x[1]]}')
+    ok(not pg.errs, pg.errs)
+
 @test('Version amis : inscription avec la phrase, roster privé')
 def _(b):
     AMIS['on'] = True
