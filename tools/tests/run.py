@@ -180,6 +180,7 @@ def _(b):
     pg.evaluate("document.querySelectorAll('#vset details.setsec,#vset details.setfold').forEach(d=>d.open=true)")
     pg.click('[data-tsz="l"]'); pg.wait_for_timeout(200)
     ok(not pg.evaluate("(document.getElementById('fs')||{classList:{contains:()=>false}}).classList.contains('open')"), 'une fiche s’ouvre toute seule')
+    pg.click('#settabs [data-stab=cpt]')
     pg.uncheck('[data-hv="map"]'); pg.uncheck('[data-hv="tro"]'); pg.select_option('#setstart', 'teams'); pg.wait_for_timeout(200)
     pg.reload(); pg.wait_for_timeout(1800)
     ok(pg.evaluate("localStorage.getItem('syn:view')") == '"teams"', 'écran de démarrage')
@@ -210,7 +211,7 @@ def _(b):
     login(pg, 'alice@x'); T(pg, "RELAY='https://relais.test';FB.token=async()=>'jeton'")
     pg.click('.tophd [data-grp="set"]'); pg.wait_for_timeout(300)
     ok(pg.evaluate("!document.querySelector('#vset details[data-sk=notif]').hidden"), 'rubrique masquée')
-    pg.click('#vset details[data-sk=notif] summary'); pg.wait_for_timeout(3600)
+    pg.click('#settabs [data-stab=cpt]'); pg.click('#vset details[data-sk=notif] summary'); pg.wait_for_timeout(3600)
     ok(pg.evaluate("document.querySelectorAll('#setnotif [data-nsw]').length") == 8, 'interrupteurs')
     pg.click('#setnotif [data-nsw="tro"]'); pg.click('#setnotif [data-nsw="q"]'); pg.wait_for_timeout(1500)
     ok(DB['A'].get('np', {}).get('tro') == 1 and DB['A']['np'].get('q') == 1, f"préférences non enregistrées {DB['A'].get('np')}")
@@ -267,7 +268,7 @@ def _(b):
     V['v'] = '99.1'; T(pg, 'salOpen()'); T(pg, 'updCheck(true)'); pg.wait_for_timeout(300); ok(not vis(), 'bandeau pendant le Salon')
     T(pg, 'salClose()'); ok(vis(), 'pas de bandeau après le Salon')
     pg.click('[data-updno]'); ok(not vis(), 'bandeau non masqué'); T(pg, 'updCheck(true)'); pg.wait_for_timeout(300); ok(not vis(), 'bandeau revenu trop tôt')
-    pg.click('.tophd [data-grp="set"]'); pg.click('#vset details[data-sk=aide] summary'); pg.wait_for_timeout(400)
+    pg.click('.tophd [data-grp="set"]'); pg.click('#settabs [data-stab=aid]'); pg.wait_for_timeout(400)
     ok('99.1' in pg.evaluate("document.getElementById('setupdt').textContent"), 'Réglages : nouvelle version non signalée')
     V['v'] = None; T(pg, 'updCheck(true)'); pg.wait_for_timeout(300); ok('impossible' in pg.evaluate("document.getElementById('setupdt').textContent"), 'hors ligne non signalé')
     T(pg, "ros={'hulk':[3,0,30000]};savePrefs()"); pg.evaluate('window.__old=1')
@@ -364,8 +365,8 @@ def _(b):
 @test('Thèmes vivants : rang, filigrane et effet au toucher')
 def _(b):
     pg = page(b, online=False); pg.add_style_tag(content='#thun,#trtoast{display:none!important}')
-    K = ['namor', 'gwen', 'iceman', 'moon', 'thanos', 'hulk']
-    ids = T(pg, "['Namor','Spider-Gwen','Iceman','Moon Knight','Thanos','Hulk'].map(x=>([...N.values()].find(n=>(n.en||n.name)===x)||{}).id)")
+    K = ['namor', 'gwen', 'iceman', 'moon', 'thanos', 'hulk', 'groot', 'thor', 'ironman', 'gambit', 'wolverine', 'venom']
+    ids = T(pg, "['Namor','Spider-Gwen','Iceman','Moon Knight','Thanos','Hulk','Groot','Thor','Iron Man','Gambit','Wolverine','Venom'].map(x=>([...N.values()].find(n=>(n.en||n.name)===x)||{}).id)")
     ok(all(ids), f'champions introuvables {ids}')
     T(pg, "STATS.f=STATS.f.filter(x=>!x.startsWith('th:'));ros={};" + ''.join(f"ros['{i}']=[3,0,1];" for i in ids) + "thCheck(true)")
     ok(not any(T(pg, f"thOpen('{k}')") for k in K), 'débloqué avant R4')
@@ -373,20 +374,47 @@ def _(b):
     for k in K:
         T(pg, f"setSkin('{k}')"); pg.wait_for_timeout(200)
         ok(T(pg, "store.get('skin','neon')") == k, f'{k} non appliqué')
-        ok(pg.evaluate("document.querySelectorAll('#vros .rrow>.sigl').length") == 7, f'{k} : signature absente')
+        ok(pg.evaluate("document.querySelectorAll('#vros .rrow>.sigl').length") == 13, f'{k} : signature absente')
         ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), f'{k} : déborde')
         pg.mouse.click(200, 800); pg.wait_for_timeout(120); ok(pg.evaluate("!!document.querySelector('#sigfx svg')"), f'{k} : pas d’effet')
         pg.wait_for_timeout(1100); ok(pg.evaluate("!document.querySelector('#sigfx svg')"), f'{k} : effet resté')
+    for k, c2, c1 in [('thanos', '6a3bb0', 'e6b83c'), ('moon', '3a4a6a', 'f4f6fa'), ('hulk', '6a3bb0', '7be03f'), ('groot', 'e07a22', 'a8e04a'), ('thor', 'b01c22', 'd8e4f2'), ('ironman', 'b01c17', 'f2c14e'), ('gambit', '6a3a1e', 'ff5ac8'), ('wolverine', '2a50b0', 'ffd23f'), ('venom', '3a3a42', 'f2f2f2')]:
+        T(pg, f"setSkin('{k}');rosGo('hulk')"); pg.wait_for_timeout(250)
+        bg = lambda s: pg.evaluate("s=>getComputedStyle(document.querySelector(s)).backgroundImage", s)
+        ok(c2 in bg('.tabs button[aria-pressed=true]') and c1 in bg('#vros .seg button[aria-pressed=true]') and c1 in bg('#vros .rk'), f'{k} : couleurs d’origine')
     T(pg, "setSkin('thanos');rosGo('hulk')"); pg.wait_for_timeout(300); n = "document.querySelectorAll('#vros .rrow.open .s-thanos use').length"
-    a = pg.evaluate(n); pg.click('#vros [data-rr="5"]'); pg.wait_for_timeout(200); ok(pg.evaluate(n) == a + 1, 'pierre non allumée')
+    a = pg.evaluate(n); g = "[...document.querySelectorAll('#vros .rrow.open .s-thanos use')].slice(1).map(u=>u.getAttribute('href')).join()"; o = pg.evaluate(g)
+    pg.click('#vros [data-rr="5"]'); pg.wait_for_timeout(200); ok(pg.evaluate(n) == a + 1, 'pierre non allumée')
+    ok(pg.evaluate(g).startswith(o + ',') and len(set(pg.evaluate(g).split(','))) == 5, 'ordre des pierres changé en montant de rang')
+    ok(pg.evaluate(g).split(',') == [f'#sg-t{i}' for i in range(5)], 'ordre des pierres sur la carte')
+    ok(T(pg, "new Set([...Array(12)].map(()=>(SIG().FX.thanos().match(/circle r=.17. fill=.(#\\w+)/g)||[]).join())).size") > 3, 'pierres du toucher toujours dans le même ordre')
     PX = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
     for k, i in zip(K, ids):
         T(pg, f"PH.set('{i}','{PX}');setSkin('{k}');wmApply()")
         ok(pg.evaluate("(()=>{const w=document.getElementById('wm');return !w.hidden&&w.style.backgroundImage.includes('data:image')})()"), f'{k} : pas de filigrane')
     T(pg, "setView('set')"); pg.evaluate("document.querySelectorAll('#vset details').forEach(d=>d.open=true)")
-    pg.click('#tapg [data-tapo="0"]'); pg.wait_for_timeout(1200); pg.mouse.click(200, 830); pg.wait_for_timeout(150)
+    pg.click('#tapg button[aria-pressed=true]'); pg.wait_for_timeout(1200); pg.mouse.click(200, 830); pg.wait_for_timeout(150)
     ok(not pg.evaluate("!!document.querySelector('#sigfx svg')") and T(pg, "store.get('tapOn',true)") is False, 'effet non coupé')
     T(pg, "setSkin('neon');setView('ros')"); ok(not pg.evaluate("document.querySelector('.sigl')||document.documentElement.classList.contains('sig')"), 'signature restée'); ok(not pg.errs, pg.errs)
+
+@test('Réglages : onglets et décor sur une ligne')
+def _(b):
+    DB.clear(); DB['B'] = {'name': 'Bob', 'p': {'ros': {}, 'at': 1}}
+    pg = page(b); login(pg, 'alice@x'); pg.click('.tophd [data-grp="set"]'); pg.wait_for_timeout(300)
+    vis = lambda: pg.evaluate("[...document.querySelectorAll('#vset .setsec')].filter(e=>e.getClientRects().length).map(e=>e.dataset.sk)")
+    for t, L in [('vue', ['app', 'aff']), ('cpt', ['prof', 'notif', 'ph', 'ro']), ('opt', ['eq', 'ca']), ('aid', ['aide'])]:
+        pg.click(f'#settabs [data-stab={t}]'); pg.wait_for_timeout(150); ok(vis() == L, f'{t} : {vis()}')
+    pg.reload(); pg.wait_for_timeout(2500); T(pg, "setView('set')"); ok(vis() == ['aide'], 'onglet non retenu')
+    tot = pg.evaluate("document.querySelectorAll('#vset .setsec').length"); ok(tot == 9, f'{tot} rubriques')
+    T(pg, "setTab('vue')"); pg.evaluate("document.querySelectorAll('#vset details').forEach(d=>d.open=true)")
+    for g, v in [('wmg', 'wmOn'), ('bgmg', 'bgmOn'), ('tapg', 'tapOn')]:
+        for att in (False, True):
+            pg.click(f'#{g} button[aria-pressed=true]'); pg.wait_for_timeout(80); ok(T(pg, v) is att, f'{g} : bascule vers {att}')
+    for w in (360, 390, 844):
+        pg.set_viewport_size({'width': w, 'height': 800}); pg.wait_for_timeout(200)
+        y = pg.evaluate("['wmg','bgmg','tapg'].map(i=>{const e=document.getElementById(i),r=e.getBoundingClientRect();return [Math.round(r.top),[...e.querySelectorAll('button,span')].every(x=>x.scrollWidth<=x.clientWidth+1||x.tagName==='SPAN'&&x.offsetWidth<=x.parentNode.clientWidth)]})")
+        ok(len({a for a, _ in y}) == 1 and all(c for _, c in y), f'décor à {w} : {y}'); ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), f'déborde à {w}')
+    ok(not pg.errs, pg.errs)
 
 @test('Version amis : inscription avec la phrase, roster privé')
 def _(b):
