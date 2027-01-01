@@ -228,6 +228,31 @@ def _(b):
     sent.clear(); T(pg, "viewPlayer('B')"); T(pg, "notifEv({t:'salon',x:'non'})"); pg.wait_for_timeout(800)
     ok(not sent, 'envoi en regardant un autre joueur'); ok(not pg.errs, pg.errs)
 
+@test('Fiches : reliques dépliées et onglet Reliques')
+def _(b):
+    pg = page(b, online=False); R = 'Shielded Science Relic of Finesse'
+    T(pg, f"ros={{}};const L=relChamps()['{R}'];ros[L[3]]=[3,0,30000];relC.add('Mutant');openFs(L[0])"); pg.wait_for_timeout(300)
+    pg.evaluate("document.querySelectorAll('#fs details').forEach(d=>d.open=true)")
+    sel = f'#fs [data-fsrel="{R}"]'; n = T(pg, f"relChamps()['{R}'].length")
+    pg.click(sel); pg.wait_for_timeout(200)
+    L = pg.evaluate("[...document.querySelectorAll('#fs .relb [data-fsgo]')].map(x=>x.dataset.fsgo)")
+    ids = T(pg, f"relChamps()['{R}']")
+    ok(len(L) == n - 1 and ids[0] not in L and L[0] == ids[3], f'champions {L}')
+    pg.click(sel); ok(pg.evaluate("!document.querySelector('#fs .relb')"), 'pas repliée')
+    pg.click(sel); pg.click(f'#fs .relb [data-fsgo="{ids[3]}"]'); pg.wait_for_timeout(300)
+    ok(T(pg, 'fsId') == ids[3], 'fiche du champion non ouverte')
+    pg.evaluate("document.querySelectorAll('#fs details').forEach(d=>d.open=true)")
+    pg.click(sel); pg.click('#fs [data-fsrelgo]'); pg.wait_for_timeout(500)
+    ok(T(pg, 'view') == 'rel' and not pg.evaluate("document.getElementById('fs').classList.contains('open')"), 'onglet Reliques non ouvert')
+    o = pg.evaluate("(()=>{const x=document.querySelector('#vrel [data-relop][aria-expanded=true]');const r=x&&x.getBoundingClientRect();return x&&[x.dataset.relop,r.top>=0&&r.bottom<=innerHeight]})()")
+    ok(o == [R, True], f'relique non visible {o}')
+    pg.click('#vrel .relb [data-relgo]'); pg.wait_for_timeout(200); ok(T(pg, '!!fsId'), 'fiche depuis Reliques')
+    T(pg, "closeFs();relS='Physical Penetration';renderRel()")
+    ok(pg.evaluate("document.querySelectorAll('#vrel [data-relop]').length") == 18 and 'Pénétration physique' in pg.evaluate("document.querySelector('[data-relall]').textContent"), 'filtre actif non signalé')
+    pg.evaluate("document.querySelector('[data-relall]').click()")
+    ok(pg.evaluate("document.querySelectorAll('#vrel [data-relop]').length") == T(pg, 'RELN.length') and not pg.evaluate("!!document.querySelector('[data-relall]')"), 'Tout afficher')
+    ok(not pg.errs, pg.errs)
+
 @test('Version amis : inscription avec la phrase, roster privé')
 def _(b):
     AMIS['on'] = True
