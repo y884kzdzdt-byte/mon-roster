@@ -5,3 +5,5 @@ firestore-amis.rules
 Capacites*.json
 Reliques*.json
 Pack*.json
+node_modules/
+package-lock.json

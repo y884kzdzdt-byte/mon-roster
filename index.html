@@ -565,6 +565,7 @@ html,body{touch-action:pan-x pan-y}
 <details class="setsec" data-sk="app" open><summary><b>Apparence</b><span class="ssum" id="ssum-app"></span></summary><div class="sbody"><details class="setfold" data-fk="th"><summary>Thème <span class="sfv" id="thcur"></span></summary><button class="sw" data-sw="thDay" role="switch" aria-checked="false"><span><b>Thème du jour</b><small>Chaque jour, un de tes thèmes débloqués au hasard.</small></span><i></i></button><div class="thg" id="thg"><button data-skin="neon"><i style="background:linear-gradient(135deg,#0c0b12 45%,#86f04a 45% 72%,#f0862a 72%)"></i>Néon</button><button data-skin="arene"><i style="background:linear-gradient(135deg,#141133 45%,#6a3be0 45% 72%,#f0c24b 72%)"></i>Arène</button><button data-skin="bronze"><i style="background:linear-gradient(135deg,#6a4a1c 45%,#4f9a22 45% 72%,#f08a2a 72%)"></i>Bronze</button><button data-skin="clair"><i style="background:linear-gradient(135deg,#efedf4 55%,#2f8f12 55%)"></i>Clair</button></div><p class="small" style="margin:6px 0 0">Enregistré sur cet appareil.</p></details><details class="setfold" data-fk="dec"><summary>Décor <span class="sfv" id="deccur"></span></summary><div class="tg2"><div><div class="setlab">Filigrane</div><div class="fsg wmg sm2" id="wmg"><button data-wmo="1"><i class="dci"><u></u></i><span>Affiché</span></button><button data-wmo="0"><i class="dci"></i><span>Masqué</span></button></div></div><div><div class="setlab">Motif de fond</div><div class="fsg wmg sm2" id="bgmg"><button data-bgm="1"><i class="dci bgmi"></i><span>Affiché</span></button><button data-bgm="0"><i class="dci"></i><span>Masqué</span></button></div></div></div><div id="bgiw"><div class="setlab">Intensité du motif</div><div class="fsg" id="bgig"><button data-bgi="d">Discret</button><button data-bgi="n">Normal</button><button data-bgi="m">Marqué</button></div></div><p class="small" id="wmnote" style="margin:6px 0 0">Filigrane : le personnage du thème ou ton meilleur champion pour une classe.</p><p class="small" style="margin:4px 0 0">Motif : seulement pour les thèmes de classe, jamais sur le visage.</p></details></div></details>
 <details class="setsec" data-sk="aff"><summary><b>Affichage</b><span class="ssum" id="ssum-aff"></span></summary><div class="sbody"><div class="setlab" style="margin-top:0">Taille du texte</div><div class="fsg" id="fsg"><button data-tsz="s" style="font-size:14px">A<span>Petit</span></button><button data-tsz="m" style="font-size:18px">A<span>Normal</span></button><button data-tsz="l" style="font-size:22px">A<span>Grand</span></button></div><div class="setlab">Lecture et listes</div><div class="swl"><button class="sw" data-sw="dense" role="switch" aria-checked="false"><span><b>Listes compactes</b><small>Lignes moins hautes : plus de champions à l’écran.</small></span><i></i></button><button class="sw" data-sw="bdl" role="switch" aria-checked="true"><span><b>Pictos des conseils</b><small>Symboles mcoc.app à droite des champions dans la Liste.</small></span><i></i></button><button class="sw" data-sw="hc" role="switch" aria-checked="false"><span><b>Contraste renforcé</b><small>Cadres opaques et textes plus clairs, pour lire en plein soleil.</small></span><i></i></button><button class="sw" data-sw="ra" role="switch" aria-checked="false"><span><b>Animations réduites</b><small>Sans lueurs ni transitions, un peu plus économe.</small></span><i></i></button></div><div class="setlab">Forme des portraits</div><div class="fsg" id="pshg"><button data-psh="ro"><i class="psi"></i>Ronds</button><button data-psh="sq"><i class="psi sq"></i>Carrés arrondis</button></div></div></details><details class="setsec" data-sk="prof"><summary><b>Mon profil</b><span class="ssum" id="ssum-prof"></span></summary><div class="sbody"><p class="small" id="setacc" style="margin:0"></p><div class="setlab">Écran au démarrage</div><label class="setrow"><span>L’appli s’ouvre sur</span><select id="setstart"></select></label>
 <div class="setlab">Onglets affichés</div><p class="small" style="margin:0 0 4px">Décoche ce que tu n’utilises pas : l’onglet disparaît de l’appli. Les Réglages restent toujours là.</p><div id="sethv"></div></div></details>
+<details class="setsec" data-sk="notif" hidden><summary><b>Notifications</b><span class="ssum" id="ssum-notif"></span></summary><div class="sbody" id="setnotif"></div></details>
 <details class="setsec" data-sk="ph"><summary><b>Packs</b><span class="ssum" id="ssum-ph"></span></summary><div class="sbody"><p class="small" id="setph" style="margin:0"></p><p class="small" id="setab" style="margin:0 0 8px"></p>
 <label class="pack">Importer un pack<input type="file" accept=".json,application/json" id="pack"></label>
 <p class="small" id="stats" role="status" style="margin:8px 0 0"></p><p class="small" style="margin:8px 0 0">Choisis « Pack general mcocgg.json » pour tout importer d’un coup (portraits, capacités, reliques), ou un pack séparé. Les portraits restent sur ton appareil et dans ton compte ; les capacités et les reliques, sur ton appareil.</p></div></details>
@@ -8971,8 +8972,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.32'
+const APPV='3.33'
 const VLOG=[
+['3.33','1er janv. 2027','Notifications : une nouvelle rubrique dans les Réglages prépare les notifications appli fermée. Choisis ce que tu veux recevoir : messages du Salon, demandes d’avis, nouveaux 7★, rangs et ascensions, trophées et nouvelles versions, avec des heures calmes qui gardent tout pour un résumé au réveil. Elles s’activeront dès que le relais sera installé ; sur iPhone, il faudra ouvrir l’appli depuis l’écran d’accueil.'],
 ['3.32','31 déc. 2026','Index : l’onglet Effets devient Index, sur deux niveaux comme Explorer. Références réunit le Glossaire et les Tags, Effets les Débuffs et les Immunités. Salon : il a maintenant son bouton en haut, à la place du livre, avec la pastille des messages non lus. Sous tes messages, « ✓ Envoyé » devient « ✓✓ Vu » quand l’autre joueur les a lus. Glossaire : 10 nouvelles capacités venues de mcoc.gg (Riposte, Dobof de Shaignement, Critiques impossibles, Critiques sur le blocage, Précision des capacités accrue, Étourdissement éviscérant, Abysse vivant, Jauge de pouvoir persistante, Provoque les attaques spéciales, Bouclier de roche), avec « Qui l’a ? ». Équipes : sur une équipe complète, le bouton « Améliorer l’équipe » propose les meilleurs échanges d’un seul champion de ton roster (par exemple : remplace Gorr par Angela, +2 synergies uniques), avec ce que gagne l’équipe et un bouton « Remplacer ». « Autres échanges » en montre 3 de plus. Les tags et la case « Un seul champion par classe » sont pris en compte. Remplacer compte pour le badge Tacticien. Trophées : un badge secret s’est glissé quelque part…'],
 ['3.31.2','31 déc. 2026','Mon roster : sur un champion ouvert, le ✕ de fermeture passe sur la même ligne que la rosette, le rang et l’étoile.'],
 ['3.31.1','31 déc. 2026','Fiches : la section « Stats à privilégier » s’appelle « Focalisation de stat », et elle est renseignée pour les 283 champions disponibles en 7★ (175 avant). Reliques : le filtre « Stats » devient « Statcast ». Reliques rangées par classe, avec un titre par classe, et des boutons de classe pour n’en garder qu’une ou plusieurs. Les Battlecast suivent la classe de leur champion. Trophées : la notification « Nouveau trophée ! » n’apparaît plus qu’une seule fois, au moment où tu franchis un palier. Avant, elle revenait dès que ton IP passait sous le seuil puis le repassait (par exemple pendant que tu tapais une nouvelle valeur).'],
@@ -9507,7 +9509,7 @@ const salTeams=()=>(FB.viewing&&FB.mine?FB.mine.teams:teams)||[];
 async function salWrite(arr){arr=arr.slice(-200);const me=salMe();me.salon=arr;if(FB.salonWrite)await FB.salonWrite({salon:arr});salRender();salBadge()}
 async function salPinWrite(P){const me=salMe();me.salonPins=[...P].slice(-100);store.set('salPins',me.salonPins);if(FB.salonWrite)await FB.salonWrite({salonPins:me.salonPins});salRender()}
 async function salSend(x){x=String(x||'').trim().slice(0,600);if(!x&&!SAL.att)return;const m={i:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),x};if(SAL.att)m.a=SAL.att;if(SAL.reply)m.r=SAL.reply;
-  SAL.att=null;SAL.reply=null;SAL.menu=null;await salWrite([...(salMe().salon||[]),m]);store.set('salSeen',Date.now());const L=$('#salist');if(L)L.scrollTop=L.scrollHeight}
+  SAL.att=null;SAL.reply=null;SAL.menu=null;await salWrite([...(salMe().salon||[]),m]);try{notifSalon(m)}catch(e){}store.set('salSeen',Date.now());const L=$('#salist');if(L)L.scrollTop=L.scrollHeight}
 function salBadge(){salSetBtn();const pb=$('#salb')||$('#pbtn');if(!pb||!salOn())return;{const ob=$('#pbtn .salbd');if(ob)ob.remove()}let b=pb.querySelector('.salbd');const n=salUnread();try{if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}
   if(!n){if(b)b.remove();return}if(!b){b=document.createElement('span');b.className='salbd';pb.appendChild(b)}b.textContent=n>9?'9+':n;
   const o=document.querySelector('#pbtn option[value="__salon"]');if(o)o.textContent=`💬 Salon (${n} nouveau${n>1?'x':''})`}
@@ -9715,11 +9717,11 @@ let pushing=false,pushAgain=false;
 async function pushPrefs(){if(!prefsCol||!prefsReady)return;if(pushing){pushAgain=true;return}const o=prefPayload();if(!o)return;pushing=true;
   try{const d=await remoteDoc(),r=d?+d.at||0:0,base=+store.get('baseAt',0)||0;
     if(r>base){await loadPrefs(true);gNote('Ton compte a été modifié sur un autre appareil : je l’ai rechargé.');return}
-    await prefsCol.doc('p').set(o);store.set('baseAt',o.at)}catch(e){}
+    await prefsCol.doc('p').set(o);store.set('baseAt',o.at);try{if(d&&d.ros)notifRos(d.ros,o.ros)}catch(e){}}catch(e){}
   finally{pushing=false;if(pushAgain){pushAgain=false;setTimeout(pushPrefs,300)}}}
 function pushStats(){if(prefsCol&&prefsReady&&prefsCol.setSt)prefsCol.setSt(STATS).catch(()=>{})}
 function mergeStats(st){if(!st||typeof st!=='object')return;for(const k of['fs','gl','d','f','tl'])if(Array.isArray(st[k])){const a=STATS[k];for(const v of st[k])if(typeof v==='string'&&!a.includes(v))a.push(v);if(a.length>600)a.splice(0,a.length-600)}store.set('stats',STATS)}
-const USERK=['ros','teams','curTeam','favs','recent','prio','prefsAt','baseAt','synced','hist','pev','stats','updV','rosOnly','troSeen'];
+const USERK=['notifP','nSub','ros','teams','curTeam','favs','recent','prio','prefsAt','baseAt','synced','hist','pev','stats','updV','rosOnly','troSeen'];
 function wipeLocal(){for(const k of USERK)try{localStorage.removeItem('syn:'+k)}catch(e){}
   ros={};teams=padTeams(null);curTeam=0;prio=[];favs=new Set();recent=[];HIST=[];PEV=[];STATS={fs:[],gl:[],d:[],f:[],tl:[]}}
 function gNote(t){let d=$('#gnote');if(!d){d=document.createElement('div');d.id='gnote';d.setAttribute('role','status');document.body.appendChild(d)}d.textContent=t;d.hidden=false;clearTimeout(gNote.t);gNote.t=setTimeout(()=>{d.hidden=true},6000)}
@@ -9764,10 +9766,11 @@ if(FB.on)(async()=>{const V='13.5.1',U=m=>`https://www.gstatic.com/firebasejs/${
       if(!em||pw.length<6||!nm||!ph){msg('Remplis les quatre cases (mot de passe : 6 caractères ou plus).');return}
       pendInv=ph;pendName=nm.slice(0,30);msg('Création du compte…');q('#lnew').hidden=true;
       try{await A.createUserWithEmailAndPassword(auth,em,pw)}catch(err){pendInv=null;mode(true);msg(/email-already/.test(err.code||'')?'Cet e-mail a déjà un compte : touche « J’ai déjà un compte ».':/invalid-email/.test(err.code||'')?'E-mail invalide.':/weak-password/.test(err.code||'')?'Mot de passe trop court (6 caractères ou plus).':'Création impossible, réessaie.')}})}
-  FB.logout=()=>A.signOut(auth).then(()=>{wipeLocal();try{localStorage.removeItem('syn:owner')}catch(e){}location.reload()});
+  FB.logout=async()=>{try{if(store.get('nSub',false)){const s=await notifSub();if(s){await notifMe({drop:s.endpoint});await s.unsubscribe()}}}catch(e){}store.set('nSub',false);return A.signOut(auth).then(()=>{wipeLocal();try{localStorage.removeItem('syn:owner')}catch(e){}location.reload()})};
   FB.setAv=async av=>{FB.av=av;try{await F.setDoc(ref(FB.uid),{av},{merge:true})}catch(e){}loadPlayers()};
   FB.rename=async n=>{n=String(n||'').trim().slice(0,30);if(!n||!FB.uid)return;FB.name=n;try{await F.setDoc(ref(FB.uid),{name:n},{merge:true})}catch(e){}loadPlayers()};
   async function loadPlayers(){if(FB.amis){FB.players=[];drawBar();return}try{const q=await F.getDocs(F.collection(fs,'players'));FB.players=q.docs.map(d=>({uid:d.id,name:(d.data().name||'Joueur').slice(0,30),p:d.data().p||null,av:d.data().av||null,salon:Array.isArray(d.data().salon)?d.data().salon:[],salonPins:d.data().salonPins||null,salonSeen:+d.data().salonSeen||0}))}catch(e){}drawBar();salListen()}
+  FB.token=()=>auth.currentUser&&auth.currentUser.getIdToken?auth.currentUser.getIdToken():Promise.resolve(null);FB.docWrite=async o=>{try{await F.setDoc(ref(FB.uid),o,{merge:true})}catch(e){}};
   FB.salonWrite=async o=>{try{await F.setDoc(ref(FB.uid),o,{merge:true})}catch(e){gNote('Message non envoyé : vérifie ta connexion.')}};
   let salUnsub=null,salFirst=true;function salListen(){if(salUnsub||FB.amis||!F.onSnapshot)return;try{salUnsub=F.onSnapshot(F.collection(fs,'players'),q=>{const before=salUnread();
     for(const d of q.docs){const x=d.data(),pl=FB.players.find(p=>p.uid===d.id);if(pl){pl.salon=Array.isArray(x.salon)?x.salon:[];pl.salonPins=x.salonPins||null;if(d.id!==FB.uid||(+x.salonSeen||0)>(+pl.salonSeen||0))pl.salonSeen=+x.salonSeen||0;pl.name=(x.name||pl.name).slice(0,30)}}
@@ -9781,15 +9784,86 @@ if(FB.on)(async()=>{const V='13.5.1',U=m=>`https://www.gstatic.com/firebasejs/${
     let d=snap&&snap.exists()?snap.data():null;
     if(FB.amis&&!d){if(pendInv){try{await F.setDoc(ref(u.uid),{name:pendName||'Joueur',invite:pendInv});d={name:pendName||'Joueur'};pendInv=null}catch(e){pendInv=null;try{await A.deleteUser(u)}catch(x){try{await A.signOut(auth)}catch(y){}}lg.hidden=false;showForm(true);if(lg.querySelector('#linv'))lg.querySelector('#linv').click();msg('Phrase secrète incorrecte : vérifie-la auprès de la personne qui t’a invité.');return}}
       else{try{await A.signOut(auth)}catch(e){}lg.hidden=false;showForm(true);msg('Ce compte n’a pas encore été activé avec la phrase secrète. Touche « Je suis invité ».');return}}
-    FB.name=(d&&d.name)||'Joueur';FB.av=(d&&d.av)||null;FB.isNew=!d||!d.name;
+    FB.name=(d&&d.name)||'Joueur';FB.av=(d&&d.av)||null;if(d&&d.np)npSet(d.np,false);FB.isNew=!d||!d.name;
     if(!d||!d.p){ // premier passage : on part de zéro (ou des données déjà sur cet appareil)
       if(!store.get('synced',false)){ros={};teams=padTeams(null);prio=[];favs=new Set();recent=[];store.set('prefsAt',0)}
       try{await F.setDoc(ref(u.uid),{name:FB.name},{merge:true})}catch(e){}}
     prefsCol={get:async()=>{const x=await F.getDoc(ref(u.uid));const p=x.exists()?x.data().p:null;return{docs:p?[{id:'p',data:()=>p}]:[],metadata:{fromCache:false}}},
       doc:id=>({set:o=>id==='p'?F.setDoc(ref(u.uid),{p:JSON.parse(JSON.stringify(o)),name:FB.name},{merge:true}):Promise.resolve()}),
       setSt:st=>F.setDoc(ref(u.uid),{p:{st:JSON.parse(JSON.stringify(st))}},{merge:true})};
-    try{await TO(loadPrefs(),15000)}catch(e){stuck();return}clearTimeout(wd);FB.loadedUid=u.uid;lg.hidden=true;{const b=lg.querySelector('#lrel');if(b)b.remove()}await loadPlayers();if(FB.isNew)setTimeout(()=>{const n=prompt(FB.amis?'Bienvenue ! Choisis ton pseudo :':'Bienvenue ! Choisis ton pseudo (visible par les autres joueurs) :','');if(n)FB.rename(n).then(()=>{drawBar();try{renderSet()}catch(e){}})},1200);render();if(typeof sheet==='function')sheet();if(!store.get('tutoDone',false))setTimeout(tutoStart,600);else setTimeout(()=>newsShow(false),800)});
+    try{await TO(loadPrefs(),15000)}catch(e){stuck();return}clearTimeout(wd);FB.loadedUid=u.uid;lg.hidden=true;{const b=lg.querySelector('#lrel');if(b)b.remove()}await loadPlayers();notifBoot();if(FB.isNew)setTimeout(()=>{const n=prompt(FB.amis?'Bienvenue ! Choisis ton pseudo :':'Bienvenue ! Choisis ton pseudo (visible par les autres joueurs) :','');if(n)FB.rename(n).then(()=>{drawBar();try{renderSet()}catch(e){}})},1200);render();if(typeof sheet==='function')sheet();if(!store.get('tutoDone',false))setTimeout(tutoStart,600);else setTimeout(()=>newsShow(false),800)});
 })();
+/* ---- notifications appli fermée (3.33) : relais Cloudflare, voir relais/ ---- */
+let RELAY=''; // adresse du relais (https://….workers.dev), vide tant qu'il n'est pas installé
+const NTYP=[['salon','💬','Messages du Salon','Quand l’autre écrit dans le Salon.'],['avis','👀','Demandes d’avis','Quand l’autre te demande ton avis sur une équipe.'],['ros7','⭐','Nouveau 7★','Quand l’autre ajoute un 7★ à son roster (un seul message pour un import).'],['rang','📈','Rangs et ascensions','Quand l’autre fait monter de rang ou ascensionne un champion.'],['tro','🏆','Trophées','Quand l’autre franchit un nouveau palier de trophée.'],['ver','🔄','Nouvelle version','Quand une nouvelle version de l’appli est en ligne.']];
+const NPDEF={salon:1,avis:1,ros7:1,rang:1,tro:0,ver:1,q:0,qf:22,qt:8,qs:0};
+let NP=Object.assign({},NPDEF,store.get('notifP',{})),NQ=[],nKey=null;
+const notifFam=()=>!!((FB.on&&!FB.amis)||FB.salTest);
+const notifCan=()=>'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+const notifIOS=()=>/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const notifStandalone=()=>!!((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone);
+function npSet(o,sync=true){NP=Object.assign({},NPDEF,NP,o||{});store.set('notifP',NP);if(sync){if(FB.docWrite)FB.docWrite({np:NP});clearTimeout(npSet.t);npSet.t=setTimeout(()=>notifMe({}),800)}}
+async function relay(path,body,keep){if(!RELAY||!FB.token)return null;const t=await FB.token();if(!t)return null;
+  const r=await fetch(RELAY.replace(/\/$/,'')+path,{method:'POST',keepalive:!!keep,headers:{'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify(body)});if(!r.ok)throw new Error('relais '+r.status);return r.json()}
+async function notifReg(){if(!notifCan())return null;try{return await navigator.serviceWorker.ready}catch(e){return null}}
+async function notifMe(extra){if(!RELAY||!FB.uid||!notifFam())return null;const o=Object.assign({name:FB.name,prefs:NP,v:APPV,tz:(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){return'Europe/Paris'}})()},extra);
+  try{return await relay('/me',o)}catch(e){return null}}
+async function notifSub(){const reg=await notifReg();return reg?await reg.pushManager.getSubscription():null}
+async function notifOn(){const m=$('#nmsg'),say=t=>{if(m)m.textContent=t};
+  if(!RELAY){say('Le relais n’est pas encore installé : les notifications arriveront bientôt.');return}
+  if(!notifCan()){say(notifIOS()&&!notifStandalone()?'Ajoute d’abord l’appli à l’écran d’accueil, puis ouvre-la depuis son icône.':'Ce navigateur ne peut pas recevoir de notifications.');return}
+  say('Activation…');let p=Notification.permission;if(p==='default')p=await Notification.requestPermission();
+  if(p!=='granted'){say('Autorisation refusée : les notifications restent coupées.');notifRender();return}
+  try{const reg=await notifReg();if(!nKey){const r=await fetch(RELAY.replace(/\/$/,'')+'/key');nKey=(await r.json()).key}
+    const k=Uint8Array.from(atob(nKey.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+    const s=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:k});
+    const r=await notifMe({sub:s.toJSON()});if(!r)throw new Error('relais');store.set('nSub',true);say('✅ Notifications activées sur cet appareil.')}
+  catch(e){say('Activation impossible pour le moment. Réessaie dans un moment.')}
+  notifRender()}
+async function notifOff(){const m=$('#nmsg');try{const s=await notifSub();if(s){await notifMe({drop:s.endpoint});await s.unsubscribe()}}catch(e){}store.set('nSub',false);if(m)m.textContent='Notifications coupées sur cet appareil.';notifRender()}
+async function notifTest(){const m=$('#nmsg');if(m)m.textContent='Envoi…';try{const r=await relay('/test',{});if(m)m.textContent=r&&r.ok?'Notification d’essai envoyée : elle arrive dans quelques secondes.':'Aucun appareil n’a reçu l’essai : désactive puis réactive.'}catch(e){if(m)m.textContent='Relais injoignable pour le moment.'}}
+/* ce qui part vers les autres : regroupé, envoyé quelques secondes après la dernière action */
+function notifEv(e){if(!RELAY||!notifFam()||!FB.uid||FB.viewing)return;NQ.push(e);clearTimeout(notifEv.t);notifEv.t=setTimeout(notifFlush,e.t==='salon'||e.t==='avis'?400:12000)}
+async function notifFlush(keep){clearTimeout(notifEv.t);if(!NQ.length)return;const q=NQ.splice(0),ev=[],grp={};
+  for(const e of q){if(e.t==='ros7'||e.t==='rang'||e.t==='tro'){if(!grp[e.t]){grp[e.t]={t:e.t,L:[]};ev.push(grp[e.t])}for(const x of e.L)if(!grp[e.t].L.some(y=>JSON.stringify(y)===JSON.stringify(x)))grp[e.t].L.push(x)}else ev.push(e)}
+  try{await relay('/ev',{name:FB.name,ev},keep);if(ev.some(e=>e.t==='ver'))store.set('nvV',APPV)}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)notifFlush(true)});
+function notifRos(before,after){if(!before||!after)return;const add=[],up=[];
+  for(const[id,v]of Object.entries(after)){const b=before[id];if(!b){add.push(nameOf(id));continue}
+    if(Array.isArray(b)){if(v[0]>b[0])up.push([nameOf(id),'rang '+v[0]]);if(v[1]>b[1])up.push([nameOf(id),'ascension '+v[1]])}}
+  if(add.length)notifEv({t:'ros7',L:add.slice(0,60)});if(up.length)notifEv({t:'rang',L:up.slice(0,60)})}
+function notifSalon(m){if(!m)return;const a=m.a;if(a&&a.k==='ask'){notifEv({t:'avis',n:a.n||''});return}
+  let x=m.x||'';if(!x&&a)x=a.k==='team'?`a partagé l’équipe « ${a.n||'?'} »`:a.k==='ch'?`a partagé ${nameOf(a.id)}`:a.k==='prog'?'a partagé sa progression':'a joint quelque chose';
+  notifEv({t:'salon',x})}
+/* à chaque ouverture : version de l'appli, abonnement toujours valable */
+async function notifBoot(){if(!notifFam()||!FB.uid)return;
+  if(RELAY){let extra={};try{if(store.get('nSub',false)&&notifCan()&&Notification.permission==='granted'){const s=await notifSub();if(s)extra.sub=s.toJSON();else store.set('nSub',false)}}catch(e){}notifMe(extra)}
+  if(store.get('nvV',null)!==APPV){const x=(VLOG[0]&&VLOG[0][0]===APPV?VLOG[0][2]:'').split(/(?<=\.) /)[0];if(RELAY)notifEv({t:'ver',v:APPV,x});else store.set('nvV',APPV)}
+  const n=new URLSearchParams(location.search).get('n');if(n){notifNav(n,new URLSearchParams(location.search).get('u'));try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}}
+function notifNav(n,u){try{if(n==='salon')salOpen('d');else if(n==='avis')salOpen('a');else if(n==='news')newsShow(true);else if(n==='voir'&&u&&FB.players.some(p=>p.uid===u))viewPlayer(u)}catch(e){}}
+if('serviceWorker'in navigator)navigator.serviceWorker.addEventListener('message',e=>{const d=e.data||{};if(d.nav){const q=new URL(d.nav,location.href).searchParams;if(q.get('n'))notifNav(q.get('n'),q.get('u'))}});
+const hh=h=>String(h).padStart(2,'0')+' h';
+async function notifRender(){const box=$('#setnotif'),sec=$('#vset details[data-sk="notif"]');if(sec)sec.hidden=!notifFam();if(!box||!notifFam())return;
+  const sw=(k,ic,t,d,on)=>`<button class="sw" data-nsw="${k}" role="switch" aria-checked="${!!on}"><span><b>${ic} ${t}</b><small>${d}</small></span><i></i></button>`;
+  let st='',btn='';const sub=RELAY&&notifCan()?await notifSub().catch(()=>null):null;
+  if(!RELAY)st='Bientôt : le relais qui envoie les notifications n’est pas encore installé. Tu peux déjà choisir ce que tu veux recevoir.';
+  else if(!notifCan())st=notifIOS()&&!notifStandalone()?'Sur iPhone : ajoute d’abord l’appli à l’écran d’accueil (Safari › Partager › « Sur l’écran d’accueil »), puis ouvre-la depuis son icône (iOS 16.4 ou plus récent).':'Ce navigateur ne peut pas recevoir de notifications.';
+  else if(Notification.permission==='denied')st='Les notifications sont bloquées pour l’appli : autorise-les dans les réglages du téléphone, puis reviens ici.';
+  else if(sub){st='✅ Activées sur cet appareil.';btn='<button class="pack" data-ntest>Envoyer un essai</button> <button class="pack" data-noff>Désactiver sur cet appareil</button>'}
+  else{st='Coupées sur cet appareil.';btn='<button class="pack" data-non>🔔 Activer les notifications</button>'}
+  const opt=v=>Array.from({length:24},(_,h)=>`<option value="${h}"${h===+v?' selected':''}>${hh(h)}</option>`).join('');
+  box.innerHTML=`<p class="small" style="margin:0 0 8px">${st}</p>${btn?`<div style="margin:0 0 6px">${btn}</div>`:''}<p class="small" id="nmsg" role="status" style="margin:0 0 4px"></p>
+<div class="setlab">Ce que tu reçois</div><div class="swl">${NTYP.map(([k,ic,t,d])=>sw(k,ic,t,d,NP[k])).join('')}</div>
+<div class="setlab">Heures calmes</div><div class="swl">${sw('q','🌙','Heures calmes','Pendant ces heures, les notifications attendent, puis arrivent en un seul résumé.',NP.q)}</div>
+<div id="nqbox"${NP.q?'':' hidden'}><label class="setrow"><span>De</span><select id="nqf">${opt(NP.qf)}</select></label><label class="setrow"><span>À</span><select id="nqt">${opt(NP.qt)}</select></label>
+<div class="swl">${sw('qs','💬','Laisser passer le Salon','Les messages du Salon arrivent quand même pendant les heures calmes.',NP.qs)}</div></div>
+<p class="small" style="margin:6px 0 0">Tes choix valent pour ton compte, sur tous tes appareils. Il faut activer les notifications sur chaque appareil.</p>`;
+  try{sumSet()}catch(e){}}
+const notifSum=()=>!notifFam()?'':!RELAY?'bientôt':store.get('nSub',false)?'activées':'coupées';
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest||!t.closest('#setnotif'))return;let b;
+  if(b=t.closest('[data-nsw]')){const k=b.dataset.nsw;npSet({[k]:NP[k]?0:1});b.setAttribute('aria-checked',!!NP[k]);if(k==='q'){const x=$('#nqbox');if(x)x.hidden=!NP.q}return}
+  if(t.closest('[data-non]'))notifOn();else if(t.closest('[data-noff]'))notifOff();else if(t.closest('[data-ntest]'))notifTest()});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='nqf'||t.id==='nqt')npSet({[t.id==='nqf'?'qf':'qt']:+t.value})});
 function drawBar(){const pb=$('#pbtn'),b=$('#pbar');if(!pb)return;
   if(!FB.on||!FB.uid){pb.className='pbtn';b.hidden=true;return}
   const others=FB.players.filter(x=>x.uid!==FB.uid),cur=FB.viewing?((FB.players.find(x=>x.uid===FB.viewing)||{}).name||'?'):FB.name;
@@ -10149,12 +10223,12 @@ document.addEventListener('click',e=>{const k=e.target.closest('#vtro [data-trk]
   if(e.target.closest('[data-trlall]')){troLogHtml.all=true;renderTro();return}
   if(e.target.closest('[data-trfx]')||e.target.id==='trfi'){$('#trfi').hidden=true}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const o=$('#trfi');if(o&&!o.hidden)o.hidden=true}else if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('#vtro .trb[data-trk]')){e.preventDefault();troFiche(e.target.dataset.trk)}});
-function trophyCheck(){if(FB.viewing)return;const D=troData(),seen=store.get('troSeen',null),now={};const ups=[];
+function trophyCheck(){if(FB.viewing)return;const D=troData(),seen=store.get('troSeen',null),now={};const ups=[],nup=[];
   const tl=STATS.tl||(STATS.tl=[]),hasL=k=>tl.some(x=>x.startsWith(k+':'));let tlc=false;
   for(const[,list]of TRO)for(const[k,name,ic,, th,fn]of list){const t=tierOf(fn(D),th);now[k]=Math.max(t,seen?(seen[k]??-1):-1);
     if(t>=0&&!hasL(k)&&!(seen&&t>(seen[k]??-1))){for(let q=0;q<=t;q++)tl.push(k+':'+q+':');tlc=true}
-    if(seen&&t>(seen[k]??-1)){for(let q=(seen[k]??-1)+1;q<=t;q++){const e=k+':'+q+':'+locD();if(!tl.some(x=>x.startsWith(k+':'+q+':'))){tl.push(e);tlc=true}}ups.push([name,t]);store.set('troLast',{n:name,t,ic,d:new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})})}}
-  if(tlc){store.set('stats',STATS);try{pushStats()}catch(e){}}store.set('troSeen',now);try{thCheck()}catch(e){}if(ups.length){const [n,t]=ups[ups.length-1];troToast(n,t,ups.length)}}
+    if(seen&&t>(seen[k]??-1)){for(let q=(seen[k]??-1)+1;q<=t;q++){const e=k+':'+q+':'+locD();if(!tl.some(x=>x.startsWith(k+':'+q+':'))){tl.push(e);tlc=true;nup.push([name,TNAME[q]])}}ups.push([name,t]);store.set('troLast',{n:name,t,ic,d:new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'})})}}
+  if(tlc){store.set('stats',STATS);try{pushStats()}catch(e){}}store.set('troSeen',now);if(nup.length)try{notifEv({t:'tro',L:nup})}catch(e){}try{thCheck()}catch(e){}if(ups.length){const [n,t]=ups[ups.length-1];troToast(n,t,ups.length);}}
 function troToast(n,t,more){let d=$('#trtoast');if(!d){d=document.createElement('div');d.id='trtoast';document.body.appendChild(d)}
   d.innerHTML=`${ticon('trophy',TCOL[t],28)}<div><b>Nouveau trophée !</b><div>${esc(n)} · ${TNAME[t]}${more>1?` (+${more-1})`:''}</div></div>`;d.className='show';d.style.setProperty('--t',TCOL[t]);clearTimeout(troToast.t);troToast.t=setTimeout(()=>d.className='',4200)}
 document.addEventListener('click',e=>{if(e.target.closest('#trtoast')){setView('tro');$('#trtoast').className=''}});
@@ -10271,7 +10345,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('#fsg [data-tsz]'
 function sumSet(){const S=(k,t)=>{const e=$('#ssum-'+k);if(e)e.textContent=t};
   const sk=document.documentElement.dataset.skin||'neon';S('app',`${THN(sk)}${typeof AP!=='undefined'&&AP.thDay?' (du jour)':''}`);S('aff',`texte ${({s:'petit',m:'normal',l:'grand'})[fsz]}${typeof AP!=='undefined'&&AP.dense?' · compact':''}`);
   S('prof',FB.on&&FB.uid?FB.name:'');const np=[...PH.keys()].filter(id=>N.has(id)&&photo(id)).length;S('ph',`${np} / ${nodes.length}`);
-  S('eq',({pi:'Tri par IP',rank:'Tri par rang',name:'Tri par nom'})[tSort]||'');S('ca',hideLinks?'Liens masqués':'');S('aide','Version '+APPV)}
+  S('eq',({pi:'Tri par IP',rank:'Tri par rang',name:'Tri par nom'})[tSort]||'');S('ca',hideLinks?'Liens masqués':'');S('aide','Version '+APPV);try{S('notif',notifSum())}catch(e){}}
 document.addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('#vset details.setsec')){const o=store.get('setOpen',['app']);const k=d.dataset.sk;store.set('setOpen',d.open?[...new Set([...o,k])]:o.filter(x=>x!==k))}},true);
 setTimeout(()=>{const o=store.get('setOpen',['app']);for(const d of document.querySelectorAll('#vset details.setsec'))d.open=o.includes(d.dataset.sk);applyHide()},0);
 
@@ -10647,7 +10721,7 @@ function renderSet(){const np=[...PH.keys()].filter(id=>N.has(id)&&photo(id)).le
   $('#setph').textContent=`${np} portrait${np>1?'s':''} sur ${nodes.length} chargé${np>1?'s':''}.`;
   $('#settsort').value=tSort;$('#setbest').checked=bestAuto;$('#sethide').checked=hideLinks;
   if(FB.on){const a=$('#setacc');a.innerHTML=FB.uid?`Connecté en tant que <b>${esc(FB.name)}</b>. Ton roster, tes équipes, tes favoris et tes priorités sont enregistrés en ligne.<br><button class="pack" data-fbname style="margin-top:8px">Changer mon pseudo</button> <button class="pack" data-fbout style="margin-top:8px">Se déconnecter</button>`+avSet():'Non connecté.'}else $('#setacc').textContent=prefsCol?(prefsReady?'Tes équipes, ton roster, tes favoris et tes priorités sont enregistrés dans ton compte Claude et sur cet appareil.':'Chargement de ton compte…'):'Sauvegarde sur cet appareil seulement : compte indisponible ici.';
-  setPerso();sumSet();
+  setPerso();sumSet();try{notifRender()}catch(e){}
   $('#setabout').textContent=`Version ${APPV}. ${nodes.length} champions, ${edges.length} liens. Données relevées sur mcoc.gg, effets traduits et résumés. Site de fans, non affilié à Kabam ni à Marvel.`;
 }
 $('#vset').addEventListener('change',e=>{const t=e.target;

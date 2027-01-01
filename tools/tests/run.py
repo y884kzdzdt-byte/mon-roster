@@ -139,7 +139,7 @@ def _(b):
 def _(b):
     pg = page(b, online=False)
     pg.click('[data-grp="champ"]'); pg.click('.subtabs [data-view="ros"]'); pg.wait_for_timeout(300)
-    for g in ['glo', 'set', 'tro']:
+    for g in ['set', 'tro']:
         pg.click(f'.tophd [data-grp="{g}"]'); pg.wait_for_timeout(250)
         ok(pg.evaluate("getComputedStyle(document.querySelector('.ctl')).display") == 'none', f'recherche visible dans {g}')
     pg.click('.tophd [data-grp="tro"]'); pg.wait_for_timeout(300)
@@ -159,16 +159,17 @@ def _(b):
 @test('Glossaire : Index et Tags')
 def _(b):
     pg = page(b, online=False)
-    pg.click('.tophd [data-grp="glo"]'); pg.wait_for_timeout(300)
+    pg.click('[data-grp="eff"]'); pg.wait_for_timeout(300)  # Index › Références › Glossaire (3.32)
     n0 = pg.evaluate("document.querySelectorAll('#vglo .glo').length"); pg.click('[data-gloc="B"]'); pg.wait_for_timeout(200)
     ok(0 < pg.evaluate("document.querySelectorAll('#vglo .glo').length") < n0, 'filtre Buffs')
-    pg.click('.subtabs [data-view="tag"]'); pg.wait_for_timeout(300); pg.click('#vtag [data-eff="Dieu"]'); pg.wait_for_timeout(300)
+    pg.click('[data-view="tag"]:visible'); pg.wait_for_timeout(300); pg.click('#vtag [data-eff="Dieu"]'); pg.wait_for_timeout(300)
     ok('Dieu' in pg.evaluate("document.querySelector('#vtag .efhead').textContent"), 'tag Dieu'); ok(not pg.errs, pg.errs)
 
 @test('Effets : immunités cumulées')
 def _(b):
     pg = page(b, online=False)
-    pg.click('[data-grp="eff"]'); pg.wait_for_timeout(300)
+    pg.click('[data-grp="eff"]'); pg.wait_for_timeout(300); pg.click('[data-view="deb"]:visible'); pg.wait_for_timeout(200)  # Index › Effets (3.32)
+    pg.click('[data-view="imm"]:visible'); pg.wait_for_timeout(300)
     pg.click('#vimm [data-eff="Poison"]'); pg.wait_for_timeout(200); pg.click('#vimm [data-eff="Saignement"]'); pg.wait_for_timeout(300)
     ok('Poison + Saignement' in pg.evaluate("document.querySelector('#vimm .efhead').textContent"), 'cumul'); ok(not pg.errs, pg.errs)
 
@@ -197,6 +198,35 @@ def _(b):
     T(pg, "ros={};thCheck(true);setSkin('loki')"); ok(T(pg, "store.get('skin','neon')") == 'loki', 'déblocage perdu')
     ok(not T(pg, "STATS.f.includes('th:ff4')"), '4F débloqué sans les 4')
     ok(not pg.errs, pg.errs)
+
+@test('Notifications : réglages et évènements envoyés au relais')
+def _(b):
+    DB.clear(); DB['B'] = {'name': 'Bob', 'p': {'ros': {}, 'at': 1}}
+    pg = page(b); sent = []
+    def rl(r):
+        if r.request.method == 'POST': sent.append([r.request.url.split('/')[-1], json.loads(r.request.post_data or '{}')])
+        r.fulfill(body='{"ok":true,"n":1}', content_type='application/json', headers={'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*'})
+    pg.route('https://relais.test/**', rl)
+    login(pg, 'alice@x'); T(pg, "RELAY='https://relais.test';FB.token=async()=>'jeton'")
+    pg.click('.tophd [data-grp="set"]'); pg.wait_for_timeout(300)
+    ok(pg.evaluate("!document.querySelector('#vset details[data-sk=notif]').hidden"), 'rubrique masquée')
+    pg.click('#vset details[data-sk=notif] summary'); pg.wait_for_timeout(300)
+    ok(pg.evaluate("document.querySelectorAll('#setnotif [data-nsw]').length") == 8, 'interrupteurs')
+    pg.click('#setnotif [data-nsw="tro"]'); pg.click('#setnotif [data-nsw="q"]'); pg.wait_for_timeout(1500)
+    ok(DB['A'].get('np', {}).get('tro') == 1 and DB['A']['np'].get('q') == 1, f"préférences non enregistrées {DB['A'].get('np')}")
+    ok(pg.evaluate("!document.getElementById('nqbox').hidden"), 'heures calmes non affichées')
+    ok(any(u == 'me' and x.get('prefs', {}).get('tro') == 1 for u, x in sent), 'préférences non envoyées au relais')
+    sent.clear(); T(pg, "salSend('Salut Bob')"); pg.wait_for_timeout(1200)
+    ok(['ev', {'name': 'Testeur', 'ev': [{'t': 'salon', 'x': 'Salut Bob'}]}] in sent or any(u == 'ev' and x['ev'] == [{'t': 'salon', 'x': 'Salut Bob'}] for u, x in sent), f'Salon {sent}')
+    T(pg, "ros={'hulk':[3,0,30000]};savePrefs()"); pg.wait_for_timeout(1500); T(pg, 'notifFlush()'); pg.wait_for_timeout(500)
+    ok(any(u == 'ev' and {'t': 'ros7', 'L': [T(pg, "nameOf('hulk')")]} in x['ev'] for u, x in sent), f'premier 7★ {sent}')
+    sent.clear(); T(pg, "ros={'hulk':[4,1,40000],'thing':[1,0,9000]};savePrefs()"); pg.wait_for_timeout(1500); T(pg, 'notifFlush()'); pg.wait_for_timeout(500)
+    ev = [x['ev'] for u, x in sent if u == 'ev']; names = T(pg, "[nameOf('hulk'),nameOf('thing')]")
+    ok(ev and {'t': 'ros7', 'L': [names[1]]} in ev[0] and not any(e['t'] == 'ros7' and names[0] in e['L'] for e in ev[0]) and {'t': 'rang', 'L': [[names[0], 'rang 4'], [names[0], 'ascension 1']]} in ev[0], f'roster {ev}')
+    sent.clear(); T(pg, "store.set('nvV','0');notifBoot()"); pg.wait_for_timeout(300); T(pg, 'notifFlush()'); pg.wait_for_timeout(500)
+    ok(any(u == 'ev' and x['ev'][0]['t'] == 'ver' and x['ev'][0]['v'] == APPV for u, x in sent), f'version {sent}')
+    sent.clear(); T(pg, "viewPlayer('B')"); T(pg, "notifEv({t:'salon',x:'non'})"); pg.wait_for_timeout(800)
+    ok(not sent, 'envoi en regardant un autre joueur'); ok(not pg.errs, pg.errs)
 
 @test('Version amis : inscription avec la phrase, roster privé')
 def _(b):
