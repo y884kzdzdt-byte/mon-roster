@@ -276,6 +276,26 @@ def _(b):
     ok(T(pg, "verGt('3.10','3.9')&&!verGt('3.35','3.35')&&!verGt('3.34.2','3.35')"), 'ordre des versions')
     ok(not pg.errs, pg.errs)
 
+@test('Mode horizontal : toute l’appli, et onglets du Salon')
+def _(b):
+    DB.clear(); DB['B'] = {'name': 'Bob', 'p': {'ros': {}, 'at': 1}, 'salon': [{'i': f'm{i}', 't': 1798800000000 + i * 1000, 'x': f'Message {i}'} for i in range(40)]}
+    pg = page(b); login(pg, 'alice@x')
+    def tourne(h): pg.set_viewport_size({'width': 844, 'height': 390} if h else {'width': 390, 'height': 844}); pg.wait_for_timeout(500)
+    for v in ['ros', 'teams', 'rel', 'glo', 'list', 'set']:
+        T(pg, f"setView('{v}')"); tourne(True); ok(T(pg, 'view') == v, f'{v} : écran changé en tournant')
+        ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), f'{v} : déborde')
+        ok(pg.evaluate("getComputedStyle(document.body).overflowY") != 'hidden', f'{v} : défilement bloqué')
+        tourne(False); ok(T(pg, 'view') == v, f'{v} : écran changé au retour')
+    T(pg, "setView('map')"); tourne(True)
+    m = pg.evaluate("(()=>{const r=document.querySelector('#vmap').getBoundingClientRect(),t=document.querySelector('.tabs').getBoundingClientRect();return [r.top>=t.bottom,r.bottom<=innerHeight+1,document.querySelector('#vmap .wrap').clientHeight>200]})()")
+    ok(all(m), f'carte mal placée {m}')
+    pg.click('.tabs [data-grp="champ"]'); ok(T(pg, 'view') != 'map', 'impossible de quitter la carte')
+    for h in (True, False):
+        tourne(h); T(pg, 'salOpen()'); pg.wait_for_timeout(200)
+        z = pg.evaluate("[...document.querySelectorAll('.saltabs button')].map(x=>{const r=x.getBoundingClientRect(),p=x.parentNode.getBoundingClientRect();return x.scrollHeight<=x.clientHeight+1&&r.bottom<=p.bottom+1&&r.height>=32})")
+        ok(len(z) == 3 and all(z), f'onglets du Salon écrasés {z}'); T(pg, 'salClose()')
+    ok(not pg.errs, pg.errs)
+
 @test('Version amis : inscription avec la phrase, roster privé')
 def _(b):
     AMIS['on'] = True
