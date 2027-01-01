@@ -8972,8 +8972,9 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().normalize('NFD').replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* réglages */
-const APPV='3.33.1'
+const APPV='3.33.2'
 const VLOG=[
+['3.33.2','1er janv. 2027','Salon : il n’est plus dans le menu de ton rond, en haut à gauche. Il s’ouvre seulement avec son bouton, en haut à droite.'],
 ['3.33.1','1er janv. 2027','Notifications : le relais est en place. Dans Réglages › Notifications, touche « 🔔 Activer les notifications » sur chaque appareil, puis « Envoyer un essai ». Sur iPhone, ouvre d’abord l’appli depuis son icône sur l’écran d’accueil.'],
 ['3.33','1er janv. 2027','Notifications : une nouvelle rubrique dans les Réglages prépare les notifications appli fermée. Choisis ce que tu veux recevoir : messages du Salon, demandes d’avis, nouveaux 7★, rangs et ascensions, trophées et nouvelles versions, avec des heures calmes qui gardent tout pour un résumé au réveil. Elles s’activeront dès que le relais sera installé ; sur iPhone, il faudra ouvrir l’appli depuis l’écran d’accueil.'],
 ['3.32','31 déc. 2026','Index : l’onglet Effets devient Index, sur deux niveaux comme Explorer. Références réunit le Glossaire et les Tags, Effets les Débuffs et les Immunités. Salon : il a maintenant son bouton en haut, à la place du livre, avec la pastille des messages non lus. Sous tes messages, « ✓ Envoyé » devient « ✓✓ Vu » quand l’autre joueur les a lus. Glossaire : 10 nouvelles capacités venues de mcoc.gg (Riposte, Dobof de Shaignement, Critiques impossibles, Critiques sur le blocage, Précision des capacités accrue, Étourdissement éviscérant, Abysse vivant, Jauge de pouvoir persistante, Provoque les attaques spéciales, Bouclier de roche), avec « Qui l’a ? ». Équipes : sur une équipe complète, le bouton « Améliorer l’équipe » propose les meilleurs échanges d’un seul champion de ton roster (par exemple : remplace Gorr par Angela, +2 synergies uniques), avec ce que gagne l’équipe et un bouton « Remplacer ». « Autres échanges » en montre 3 de plus. Les tags et la case « Un seul champion par classe » sont pris en compte. Remplacer compte pour le badge Tacticien. Trophées : un badge secret s’est glissé quelque part…'],
@@ -9512,8 +9513,7 @@ async function salPinWrite(P){const me=salMe();me.salonPins=[...P].slice(-100);s
 async function salSend(x){x=String(x||'').trim().slice(0,600);if(!x&&!SAL.att)return;const m={i:Date.now().toString(36)+Math.random().toString(36).slice(2,6),t:Date.now(),x};if(SAL.att)m.a=SAL.att;if(SAL.reply)m.r=SAL.reply;
   SAL.att=null;SAL.reply=null;SAL.menu=null;await salWrite([...(salMe().salon||[]),m]);try{notifSalon(m)}catch(e){}store.set('salSeen',Date.now());const L=$('#salist');if(L)L.scrollTop=L.scrollHeight}
 function salBadge(){salSetBtn();const pb=$('#salb')||$('#pbtn');if(!pb||!salOn())return;{const ob=$('#pbtn .salbd');if(ob)ob.remove()}let b=pb.querySelector('.salbd');const n=salUnread();try{if(navigator.setAppBadge){n?navigator.setAppBadge(n):navigator.clearAppBadge()}}catch(e){}
-  if(!n){if(b)b.remove();return}if(!b){b=document.createElement('span');b.className='salbd';pb.appendChild(b)}b.textContent=n>9?'9+':n;
-  const o=document.querySelector('#pbtn option[value="__salon"]');if(o)o.textContent=`💬 Salon (${n} nouveau${n>1?'x':''})`}
+  if(!n){if(b)b.remove();return}if(!b){b=document.createElement('span');b.className='salbd';pb.appendChild(b)}b.textContent=n>9?'9+':n}
 function salAttHtml(a,m){if(!a)return'';const fac=ids=>`<span class="salfa">${(ids||[]).filter(id=>N.has(id)).slice(0,5).map(id=>mini(id)).join('')}</span>`;
   if(a.k==='team'||a.k==='ask')return `<button class="salatt" data-salteam="${m.u}|${a.ti}">${a.k==='ask'?'<b>👀 Avis demandé</b>':''}<span>🛡 Équipe « ${esc(a.n||'?')} »</span>${fac(a.m)}</button>`;
   if(a.k==='ch')return N.has(a.id)?`<button class="salatt" data-salch="${a.id}">${mini(a.id)}<span>${esc(nameOf(a.id))}</span></button>`:'';
@@ -9875,7 +9875,7 @@ function drawBar(){const pb=$('#pbtn'),b=$('#pbar');if(!pb)return;
   if(av&&av.t==='emoji'&&av.v)inner=`<span class="pem">${esc(av.v)}</span>`;
   else if(av&&av.t==='champ'){const best=bestChamp(rr),ph=best&&purl(best);if(ph){pb.style.backgroundImage=`url('${ph}')`;inner=''}const cc=CCOL[classOf(best)];if(cc){pb.style.borderColor=cc;pb.style.boxShadow=`0 0 10px ${cc}99`}}
   if(FB.amis){pb.innerHTML=inner;pb.setAttribute('role','button');pb.setAttribute('aria-label','Mon compte : '+FB.name);pb.dataset.pmenu='1';b.hidden=true;return}
-  pb.innerHTML=`${inner}<select id="psel" aria-label="Joueur"><option value="">${esc(FB.name)} (moi)</option>${others.map(x=>`<option value="${esc(x.uid)}"${FB.viewing===x.uid?' selected':''}>Voir ${esc(x.name)}${x.p?'':' (vide)'}</option>`).join('')}<option value="__salon">💬 Salon</option></select>`;try{salBadge()}catch(e){}
+  pb.innerHTML=`${inner}<select id="psel" aria-label="Joueur"><option value="">${esc(FB.name)} (moi)</option>${others.map(x=>`<option value="${esc(x.uid)}"${FB.viewing===x.uid?' selected':''}>Voir ${esc(x.name)}${x.p?'':' (vide)'}</option>`).join('')}</select>`;try{salBadge()}catch(e){}
   const show=FB.viewing&&['teams','ros','prio','stat','imm','deb','tag'].includes(view);b.hidden=!show;
   b.innerHTML=show?`<div class="pnote">Tu regardes le roster et les équipes de <b>${esc(cur)}</b> (lecture seule). Touche le rond <b>${esc(initials(cur))}</b> en haut à gauche pour revenir aux tiens.</div>`:''}
 
@@ -9893,7 +9893,7 @@ function viewPlayer(uid){if(uid&&!FB.viewing)try{statAdd('f','duo:'+locD())}catc
     ros=fillPi(cleanRos(p.ros||{}));teams=padTeams((p.teams||[]).slice(0,NTMAX).map(t=>({name:String(t.name||'').slice(0,40),g:t.g,m:(t.m||[]).filter(okId).slice(0,5)})));prio=normPrio(p.prio||[]);favs=new Set((p.favs||[]).filter(okId));curTeam=0}
   drawBar();render();if(typeof sheet==='function')sheet()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-fbout]')&&FB.logout)FB.logout();if(e.target.closest('[data-fbname]')&&FB.rename){const n=prompt(FB.amis?'Ton pseudo :':'Ton pseudo (visible par les autres joueurs) :',FB.name);if(n)FB.rename(n).then(()=>{drawBar();renderSet()})}});
-document.addEventListener('change',e=>{if(e.target.id!=='psel')return;if(e.target.value==='__salon'){e.target.value=FB.viewing||'';salOpen();return}viewPlayer(e.target.value||null)});
+document.addEventListener('change',e=>{if(e.target.id!=='psel')return;viewPlayer(e.target.value||null)});
 
 
 /* ---- thèmes : classiques, classes (Maître bronze), personnages (R4+) ---- */
