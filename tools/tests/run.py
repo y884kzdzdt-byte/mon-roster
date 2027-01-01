@@ -361,6 +361,33 @@ def _(b):
         ok('Phénix noir' in pg.evaluate("document.querySelector('#res').textContent"), f'recherche : {q}'); pg.fill('#q', '')
     ok(T(pg, "THX.jean[7].test(N.get('dark-phoenix').en)"), 'thème Jean Grey'); ok(not pg.errs, pg.errs)
 
+@test('Thèmes vivants : rang, filigrane et effet au toucher')
+def _(b):
+    pg = page(b, online=False); pg.add_style_tag(content='#thun,#trtoast{display:none!important}')
+    K = ['namor', 'gwen', 'iceman', 'moon', 'thanos', 'hulk']
+    ids = T(pg, "['Namor','Spider-Gwen','Iceman','Moon Knight','Thanos','Hulk'].map(x=>([...N.values()].find(n=>(n.en||n.name)===x)||{}).id)")
+    ok(all(ids), f'champions introuvables {ids}')
+    T(pg, "STATS.f=STATS.f.filter(x=>!x.startsWith('th:'));ros={};" + ''.join(f"ros['{i}']=[3,0,1];" for i in ids) + "thCheck(true)")
+    ok(not any(T(pg, f"thOpen('{k}')") for k in K), 'débloqué avant R4')
+    T(pg, ''.join(f"ros['{i}']=[4,2,40000];" for i in ids) + "ros.photon=[1,0,9000];savePrefs();thCheck(true);setView('ros')")
+    for k in K:
+        T(pg, f"setSkin('{k}')"); pg.wait_for_timeout(200)
+        ok(T(pg, "store.get('skin','neon')") == k, f'{k} non appliqué')
+        ok(pg.evaluate("document.querySelectorAll('#vros .rrow>.sigl').length") == 7, f'{k} : signature absente')
+        ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), f'{k} : déborde')
+        pg.mouse.click(200, 800); pg.wait_for_timeout(120); ok(pg.evaluate("!!document.querySelector('#sigfx svg')"), f'{k} : pas d’effet')
+        pg.wait_for_timeout(1100); ok(pg.evaluate("!document.querySelector('#sigfx svg')"), f'{k} : effet resté')
+    T(pg, "setSkin('thanos');rosGo('hulk')"); pg.wait_for_timeout(300); n = "document.querySelectorAll('#vros .rrow.open .s-thanos use').length"
+    a = pg.evaluate(n); pg.click('#vros [data-rr="5"]'); pg.wait_for_timeout(200); ok(pg.evaluate(n) == a + 1, 'pierre non allumée')
+    PX = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
+    for k, i in zip(K, ids):
+        T(pg, f"PH.set('{i}','{PX}');setSkin('{k}');wmApply()")
+        ok(pg.evaluate("(()=>{const w=document.getElementById('wm');return !w.hidden&&w.style.backgroundImage.includes('data:image')})()"), f'{k} : pas de filigrane')
+    T(pg, "setView('set')"); pg.evaluate("document.querySelectorAll('#vset details').forEach(d=>d.open=true)")
+    pg.click('#tapg [data-tapo="0"]'); pg.wait_for_timeout(1200); pg.mouse.click(200, 830); pg.wait_for_timeout(150)
+    ok(not pg.evaluate("!!document.querySelector('#sigfx svg')") and T(pg, "store.get('tapOn',true)") is False, 'effet non coupé')
+    T(pg, "setSkin('neon');setView('ros')"); ok(not pg.evaluate("document.querySelector('.sigl')||document.documentElement.classList.contains('sig')"), 'signature restée'); ok(not pg.errs, pg.errs)
+
 @test('Version amis : inscription avec la phrase, roster privé')
 def _(b):
     AMIS['on'] = True
