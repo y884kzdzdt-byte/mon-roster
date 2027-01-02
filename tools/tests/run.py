@@ -634,7 +634,7 @@ def _(b):
         ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), 'débordement')
     ok(not pg.errs, pg.errs)
 
-@test('Mon roster : 6★, bots 2★ et bouton Mettre à jour')
+@test('Mon roster : 6★, bots 2★ et fichier de mise à jour')
 def _(b):
     DB.clear(); DB['B'] = {'name': 'Bob', 'p': {'ros': {'storm': [3, 0, 1]}, 'r6': {'wolverine': [5, 1, 15000]}, 'b2': ['doombot-tech'], 'at': 1}}
     pg = page(b); login(pg, 'alice@x'); pg.wait_for_timeout(900); pg.add_style_tag(content='#thun,#trtoast{display:none!important}')
@@ -670,7 +670,9 @@ def _(b):
     import json as J
     maj = J.dumps({'type': 'roster-maj', 'r7': {'Hulk': [4, 1, 30000], 'Wolverine': [5, 0, None]}, 'r6': {'Storm': [5, 0, 1], 'Groot': [3, 4, 5000], 'Inconnu': [1, 0, 1]}, 'b2': {'Symbioid (Tech)': 9, 'Doombot (Tech)': 2}})
     av = T(pg, 'JSON.stringify([ros,ros6,[...bots]])')
-    pg.set_input_files('#rmaj', {'name': 'm.json', 'mimeType': 'application/json', 'buffer': maj.encode()}); pg.wait_for_timeout(400)
+    ok(not pg.query_selector('#rmaj'), 'bouton retiré')
+    T(pg, "setView('opt')") if pg.query_selector('#vopt') else None
+    pg.set_input_files('#rimp', {'name': 'm.json', 'mimeType': 'application/json', 'buffer': maj.encode()}); pg.wait_for_timeout(400)
     t = pg.inner_text('.rnote'); ok(T(pg, 'JSON.stringify([ros,ros6,[...bots]])') == av, 'appliqué sans accord'); ok('3 changements' in t and 'Inconnu' in t and '1 6★ ignoré' in t and 'R3 → R4 A1' in t, t)
     pg.click('[data-rmajok]'); pg.wait_for_timeout(300); ok(T(pg, 'ros.hulk') == [4, 1, 30000] and T(pg, 'ros6.groot') == [3, 1, 5000] and not T(pg, 'ros6.storm') and T(pg, "bots.get('symbioid-tech')") == 3 and T(pg, 'ros6.wolverine') == [5, 0, 16000], 'mise à jour')
     pg.click('[data-rundoall]'); pg.wait_for_timeout(300); ok(T(pg, 'JSON.stringify([ros,ros6,[...bots]])') == av, 'annulation')
@@ -680,6 +682,17 @@ def _(b):
     # visite : les siens, sans pouvoir y toucher, puis retour aux miens
     T(pg, "viewPlayer('B')"); pg.wait_for_timeout(300); star(2); pg.click('#vros [data-bot=doombot-skill]', force=True); ok(T(pg, '[...bots.keys()]') == ['doombot-tech'] and T(pg, "ros6.wolverine") == [5, 1, 15000], 'visite'); T(pg, 'viewPlayer(null)'); pg.wait_for_timeout(300); ok(T(pg, 'bots.size') == 7 and T(pg, 'ros6.wolverine') == [5, 0, 16000], 'retour')
     ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth") and not pg.errs, pg.errs)
+
+@test('Thèmes À gagner : le reflet des boutons défile sans raccord')
+def _(b):
+    pg = page(b, online=False); pg.add_style_tag(content='#thun,#trtoast{display:none!important}'); T(pg, "ros={hulk:[3,0,1]};savePrefs();setView('ros')"); pg.wait_for_timeout(300)
+    pos = lambda: pg.evaluate("[...document.querySelectorAll('.tabs button[aria-pressed=true],.subtabs button[aria-pressed=true],.chips button[aria-pressed=true]')].filter(x=>x.offsetParent).map(x=>getComputedStyle(x,'::after').transform)")
+    for k in ('fer', 'bronze', 'argent', 'or', 'platine', 'uru', 'titane', 'emeraude', 'rubis', 'diamant'):
+        pg.evaluate("k=>{document.documentElement.dataset.skin=k}", k); pg.wait_for_timeout(60); x = pos(); pg.wait_for_timeout(250); y = pos()
+        ok(len(x) >= 3 and all(p != q and p != 'none' for p, q in zip(x, y)), f'{k} figé {x[:2]}')
+        g = pg.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--mbd').match(/#[0-9a-f]{6}/g)"); ok(g[0] == g[-1], f'{k} raccord')
+    pg.evaluate("document.documentElement.dataset.rmo='1'"); x = pos(); pg.wait_for_timeout(200); ok(x == pos(), 'animations réduites')
+    ok(not pg.errs, pg.errs)
 
 if __name__ == '__main__':
     with sync_playwright() as p:
