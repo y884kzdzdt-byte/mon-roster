@@ -449,6 +449,7 @@ def _(b):
 @test('Goldpool Awards : secrets, hors paliers, remarques de Deadpool')
 def _(b):
     pg = page(b, online=False); pg.add_style_tag(content='#thun{display:none!important}')
+    pg.evaluate('Date.prototype.getHours=()=>12')
     T(pg, "STATS.f.push('th:deadpool','th:loki');ros={hulk:[2,0,1],goldpool:[2,0,1],platinumpool:[2,0,1],deadpool:[2,0,1]};savePrefs();1"); T(pg, "trophyCheck();setSkin('loki');setView('tro')"); pg.wait_for_timeout(600)
     txt = lambda: pg.evaluate("document.querySelector('#vtro').textContent")
     T(pg, "STATS.f=STATS.f.filter(x=>x!=='th:deadpool');ros.platinumpool=[3,0,1];thCheck(true)"); ok(not T(pg, "thOpen('deadpool')"), 'Deadpool débloqué en R3')
@@ -461,9 +462,12 @@ def _(b):
     ok('dévoilée' in pg.evaluate("document.querySelector('#trtoast').textContent"), 'annonce de la catégorie')
     ok('Goldpool Awards' in txt() and 'Mauvais goût' in txt(), 'catégorie non dévoilée')
     ok(not any(x in txt() for x in ['Insomniaque', 'Bande à part', 'Fidèle malgré', 'Doigt agité']) and pg.evaluate("document.querySelectorAll('.gpa .trb').length") == 1, 'autres secrets visibles')
-    ok(T(pg, 'troMax()') == mx and mx == 96 and T(pg, 'troCount()') <= cnt + 6, 'paliers Diamant modifiés')
+    ok(T(pg, 'troMax()') == mx and mx == 93 and T(pg, 'troCount()') <= cnt + 6, 'paliers Diamant modifiés')
     ok(pg.evaluate("document.querySelectorAll('#vtro .dpq').length") == 6, 'remarques sur les trophées')
-    T(pg, "ros['deadpool-x-force']=[1,0,1];store.set('dpN',99);store.set('dpDays',{d:locD(new Date(Date.now()-864e5)),n:6});dpTick()"); pg.wait_for_timeout(2300)
+    T(pg, "ros['deadpool-x-force']=[1,0,1];dpTick()"); ok(not T(pg, "STATS.f.includes('gpb')"), 'Bande à part sans Venompool')
+    ok('Persévérant' not in txt(), 'Persévérant visible'); T(pg, 'trophyCheck()'); c0 = T(pg, 'troCount()'); T(pg, "statAdd('f','dpegg');trophyCheck()"); pg.wait_for_timeout(300)
+    ok(T(pg, 'troCount()') == c0 and pg.evaluate("[...document.querySelectorAll('.gpa .trb')].some(x=>x.textContent.includes('Persévérant'))"), 'Persévérant dans Goldpool Awards')
+    T(pg, "ros.venompool=[1,0,1];store.set('dpN',99);store.set('dpDays',{d:locD(new Date(Date.now()-864e5)),n:6});dpTick()"); pg.wait_for_timeout(2300)
     ok(T(pg, "STATS.f.includes('gpb')&&STATS.f.includes('gpfi')"), 'Bande à part ou Fidèle')
     T(pg, "troFiche('gpb')"); pg.wait_for_timeout(200); ok(pg.evaluate("document.querySelectorAll('#trfi .trfr').length") == 1, 'fiche du badge'); pg.click('[data-trfx]')
     T(pg, f"ros['{F}']=[4,0,1];ros['{S}']=[1,0,1];rosGo('{F}')"); pg.wait_for_timeout(400); pg.click('#vros [data-rr="5"]'); pg.wait_for_timeout(250)
@@ -472,6 +476,64 @@ def _(b):
     ok(pg.evaluate("[...document.querySelectorAll('#vros .cap')].every(c=>c.scrollWidth<=c.clientWidth+1)"), 'remarque coupée')
     ok(all(T(pg, "(()=>{const s=SIG();return [...N.keys()].flatMap(i=>[1,2,3,4,5,6].map(r=>s.sig('deadpool',r,0,0,[nameOf(i),(tierInfo(i)||{}).t,r,r%5,i.length%2]))).every(h=>/class=.cap.>[^<]{5,42}</.test(h))})()") for _ in [0]), 'remarque vide ou trop longue')
     ok(not pg.errs, pg.errs)
+
+@test('Mini-jeu du bouclier : rebonds, record, badge secret')
+def _(b):
+    pg = page(b, online=False); pg.add_style_tag(content='#thun{display:none!important}')
+    T(pg, "STATS.f.push('th:capam','th:loki');ros={hulk:[2,0,1]};savePrefs();trophyCheck();setSkin('loki');setView('ros')"); pg.wait_for_timeout(300)
+    hid = lambda i: pg.evaluate("i=>document.getElementById(i).hidden", i)
+    ok(hid('bcl'), 'bouclier visible sans le thème'); T(pg, "setSkin('capam')"); pg.wait_for_timeout(200); ok(not hid('bcl'), 'bouclier absent')
+    T(pg, "setView('teams')"); pg.wait_for_timeout(150); ok(hid('bcl'), 'bouclier hors de Mon roster'); T(pg, "setView('tro')"); pg.wait_for_timeout(200)
+    ok('Mini-jeux' not in pg.evaluate("document.querySelector('#vtro').textContent"), 'catégorie visible trop tôt'); T(pg, "setView('ros')"); pg.wait_for_timeout(200)
+    pg.click('#bcl'); pg.wait_for_timeout(200); ok(not hid('bcg') and T(pg, 'BC.on'), 'partie non lancée')
+    T(pg, "BC.x=200;BC.y=300;BC.dx=0;BC.dy=1;bcHit(200,300)"); ok(T(pg, 'BC.n') == 0, 'renvoi en haut de l’écran')
+    T(pg, "for(let i=0;i<12;i++){BC.x=200;BC.y=innerHeight*.6;BC.dx=0;BC.dy=1;bcHit(200,BC.y)}"); ok(T(pg, 'BC.n') == 12 and T(pg, 'BC.dy') < 0, 'renvoi dans la moitié basse')
+    wear = "[...document.querySelectorAll('#bcj .bcw>g')].filter(g=>g.style.display!=='none').length"
+    ok(pg.evaluate("document.getElementById('bcj').dataset.m") == '1' and pg.evaluate(wear) == 1, 'métal ou usure à 12 renvois')
+    ok(T(pg, "(()=>{const r=[];for(const n of [0,9,10,24,25,49,50,86]){bcDress(n);r.push($('#bcj').dataset.m+':'+"+wear.replace('document.querySelectorAll','document.querySelectorAll')+")}bcDress(12);return r.join()})()") == '0:0,0:11,1:0,1:12,2:0,2:12,3:0,3:12', 'métaux et réparations')
+    pg.evaluate("document.querySelectorAll('#sigfx svg').forEach(x=>x.remove())"); pg.mouse.click(200, 250); pg.wait_for_timeout(120)
+    ok(not pg.evaluate("!!document.querySelector('#sigfx svg')"), 'effet de toucher pendant le jeu')
+    T(pg, "BC.x=200;BC.dx=0;BC.dy=1;BC.y=innerHeight+30"); pg.wait_for_timeout(400); ok(not hid('bce') and T(pg, "store.get('capRec',0)") == 12, 'fin de partie ou record')
+    pg.click('#bca'); pg.wait_for_timeout(150); ok(T(pg, 'BC.n') == 0 and T(pg, 'BC.on'), 'rejouer'); pg.click('#bcx'); pg.wait_for_timeout(150); ok(hid('bcg') and not hid('bcl') and pg.evaluate("document.getElementById('bcl').dataset.m") == '1', 'quitter')
+    import struct, zlib
+    ch = lambda t, d: struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d))
+    png = b'\x89PNG\r\n\x1a\n' + ch(b'IHDR', struct.pack('>IIBBBBB', 60, 40, 8, 2, 0, 0, 0)) + ch(b'IDAT', zlib.compress((b'\0' + b'\x20\xc0\x40' * 60) * 40)) + ch(b'IEND', b'')
+    ok(pg.evaluate("document.querySelectorAll('#bcl image,#bcj image').length") == 0, 'image par défaut')
+    pg.set_input_files('#bcimf', {'name': 'x.png', 'mimeType': 'image/png', 'buffer': png}); pg.wait_for_timeout(400)
+    ok(pg.evaluate("document.querySelectorAll('#bcl image,#bcj image').length") == 2 and not hid('bcimx') and not hid('bcimr'), 'image du joueur')
+    ok(pg.evaluate("[...document.querySelectorAll('#bcj [stroke^=url]')].every(e=>document.querySelector('#bcj '+e.getAttribute('stroke').slice(4,-1)))"), 'dégradés du bouclier')
+    pg.set_input_files('#bcimf', {'name': 'x.txt', 'mimeType': 'image/png', 'buffer': b'non'}); pg.wait_for_timeout(300); ok('ne passe pas' in pg.evaluate("document.querySelector('#bcimn').textContent"), 'fichier illisible')
+    pg.evaluate("document.getElementById('bcimx').click()"); ok(pg.evaluate("document.querySelectorAll('#bcl image').length") == 0 and hid('bcimx'), 'image retirée')
+    pg.wait_for_timeout(1200); ok('Mini-jeux' in pg.evaluate("document.querySelector('#trtoast').textContent"), 'annonce de la catégorie')
+    T(pg, "setView('tro')"); pg.wait_for_timeout(300); x = pg.evaluate("document.querySelector('#vtro').textContent")
+    ok('Toute la journée' in x and 'Goldpool' not in x and T(pg, 'troMax()') == 93, 'badge, autre secret ou paliers'); ok(not pg.errs, pg.errs)
+
+@test('Duel : deux affiches quand les meilleurs sont de la même classe')
+def _(b):
+    pg = page(b, online=False); pg.add_style_tag(content='#thun,#trtoast{display:none!important}')
+    T(pg, """(()=>{tagData();const g=(t,c)=>[...N.keys()].find(i=>classOf(i)===c&&tagsOf(i).includes(t)&&!tagsOf(i).includes(t==='Héros'?'Méchant':'Héros'));window.DQT=[g('Héros','Science'),g('Méchant','Science'),g('Héros','Techno'),g('Méchant','Virtuose')];
+      STATS.f.push('th:science','th:techno','th:virtuose');ros={};DQT.forEach((i,k)=>ros[i]=[3,0,[90000,80000,50000,70000][k]]);savePrefs();store.set('duelDiff',true);setSkin('duel');setView('set');setTab('vue');renderThg()})()"""); pg.wait_for_timeout(400)
+    pg.evaluate("document.querySelectorAll('#vset details').forEach(d=>d.open=true)"); q = pg.evaluate('DQT'); p = lambda: T(pg, '[...duelPick()]')
+    ok(p() == [q[0], q[3]], f'première affiche {p()} {q}'); ok(pg.query_selector('#dueln') and 'Retouche' in pg.evaluate("document.querySelector('#duelcfg').textContent"), 'affiche ou aide absente')
+    n = pg.inner_text('#dueln'); pg.click('#thg [data-skin=duel]'); pg.wait_for_timeout(200); ok(p() == [q[2], q[1]] and pg.inner_text('#dueln') != n, f'deuxième affiche {p()}')
+    pg.click('#thg [data-skin=duel]'); pg.wait_for_timeout(200); ok(p() == [q[0], q[3]], 'retour à la première')
+    T(pg, "store.set('duelDiff',false);duelCfg()"); ok(p() == [q[0], q[1]] and 'Retouche' not in pg.evaluate("document.querySelector('#duelcfg').textContent"), 'sans classes différentes')
+    ok(not pg.errs, pg.errs)
+
+@test('Pack : tout exporter dans un seul fichier, puis le relire')
+def _(b):
+    import json as J
+    px = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
+    pg = page(b, online=False); pg.add_style_tag(content='#thun,#trtoast{display:none!important}')
+    T(pg, f"setPhoto('hulk','{px}');setPhoto('namor','{px}');ABFR={{hulk:[['Titre','Texte']]}};store.set('bcImg','{px}');setView('set');setTab('cpt')"); pg.wait_for_timeout(300)
+    pg.evaluate("Object.defineProperty(navigator,'canShare',{value:undefined,configurable:true});document.querySelector('[data-sk=ph]').open=true")
+    with pg.expect_download() as d: pg.click('[data-pexp]')
+    raw = open(d.value.path()).read(); o = J.loads(raw); ok(d.value.suggested_filename.endswith('.json') and o['type'] == 'pack-mcoc' and {'hulk', 'namor'} <= set(o['photos']) and o['bouclier'] == px and o['abfr']['hulk'], 'contenu du pack')
+    p2 = page(b, online=False); ok(T(p2, "store.get('bcImg','')") == '', 'appareil neuf')
+    p2.set_input_files('#pack', {'name': 'p.json', 'mimeType': 'application/json', 'buffer': raw.encode()}); p2.wait_for_timeout(900)
+    ok(T(p2, "!!photo('hulk')&&!!photo('namor')&&!!ABFR.hulk") and T(p2, "store.get('bcImg','')") == px and p2.evaluate("document.querySelectorAll('#bcl image').length") == 1, 'pack relu')
+    o['bouclier'] = 'data:image/svg+xml,<svg onload=x>'; T(p2, "store.set('bcImg','')"); p2.set_input_files('#pack', {'name': 'p.json', 'mimeType': 'application/json', 'buffer': J.dumps(o).encode()}); p2.wait_for_timeout(600)
+    ok(T(p2, "store.get('bcImg','')") == '', 'image douteuse acceptée'); ok(not pg.errs and not p2.errs, pg.errs + p2.errs)
 
 if __name__ == '__main__':
     with sync_playwright() as p:
