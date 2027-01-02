@@ -365,9 +365,9 @@ def _(b):
 @test('Thèmes vivants : rang, filigrane et effet au toucher')
 def _(b):
     pg = page(b, online=False); pg.add_style_tag(content='#thun,#trtoast{display:none!important}')
-    K = ['namor', 'gwen', 'iceman', 'moon', 'thanos', 'hulk', 'groot', 'thor', 'ironman', 'gambit', 'wolverine', 'venom', 'spider', 'strange', 'starlord', 'doom', 'thing', 'cyclops', 'magneto', 'loki', 'deadpool', 'capam', 'panther', 'ghost']
+    K = ['namor', 'gwen', 'iceman', 'moon', 'thanos', 'hulk', 'groot', 'thor', 'ironman', 'gambit', 'wolverine', 'venom', 'spider', 'strange', 'starlord', 'doom', 'thing', 'cyclops', 'magneto', 'loki', 'deadpool', 'capam', 'panther', 'ghost', 'jean', 'surfer', 'scarlet', 'storm', 'carnage', 'ultron']
     WM = T(pg, "WMC")
-    ids = T(pg, "['Namor','Spider-Gwen','Iceman','Moon Knight','Thanos','Hulk','Groot','Thor','Iron Man','Gambit','Wolverine','Venom'].map(x=>([...N.values()].find(n=>(n.en||n.name)===x)||{}).id)") + ['spider-man-classic', 'doctor-strange', 'star-lord', 'doctor-doom', 'thing', 'cyclops-blue-team'] + [WM.get(k, k) for k in ['magneto', 'loki', 'deadpool', 'capam', 'panther', 'ghost']]
+    ids = T(pg, "['Namor','Spider-Gwen','Iceman','Moon Knight','Thanos','Hulk','Groot','Thor','Iron Man','Gambit','Wolverine','Venom'].map(x=>([...N.values()].find(n=>(n.en||n.name)===x)||{}).id)") + ['spider-man-classic', 'doctor-strange', 'star-lord', 'doctor-doom', 'thing', 'cyclops-blue-team'] + [WM.get(k, k) for k in ['magneto', 'loki', 'deadpool', 'capam', 'panther', 'ghost']] + ['phoenix', 'silver-surfer', 'scarlet-witch', 'storm', 'carnage', 'ultron-classic' if T(pg, "N.has('ultron-classic')") else 'ultron']
     ok(all(ids) and all(T(pg, f"N.has('{i}')") for i in ids), f'champions introuvables {ids}')
     T(pg, "STATS.f=STATS.f.filter(x=>!x.startsWith('th:'));ros={};" + ''.join(f"ros['{i}']=[3,0,1];" for i in ids) + "thCheck(true)")
     ok(not any(T(pg, f"thOpen('{k}')") for k in K), 'débloqué avant R4')
@@ -375,11 +375,11 @@ def _(b):
     for k in K:
         T(pg, f"setSkin('{k}')"); pg.wait_for_timeout(200)
         ok(T(pg, "store.get('skin','neon')") == k, f'{k} non appliqué')
-        ok(pg.evaluate("document.querySelectorAll('#vros .rrow>.sigl').length") == 25, f'{k} : signature absente')
+        ok(pg.evaluate("document.querySelectorAll('#vros .rrow>.sigl').length") == 31, f'{k} : signature absente')
         ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), f'{k} : déborde')
         pg.mouse.click(200, 800); pg.wait_for_timeout(120); ok(pg.evaluate("!!document.querySelector('#sigfx svg')"), f'{k} : pas d’effet')
         pg.wait_for_timeout(1100); ok(pg.evaluate("!document.querySelector('#sigfx svg')"), f'{k} : effet resté')
-    for k, c2, c1 in [('thanos', '6a3bb0', 'e6b83c'), ('moon', '3a4a6a', 'f4f6fa'), ('hulk', '6a3bb0', '7be03f'), ('groot', 'e07a22', 'a8e04a'), ('thor', 'b01c22', 'd8e4f2'), ('ironman', 'b01c17', 'f2c14e'), ('gambit', '6a3a1e', 'ff5ac8'), ('wolverine', '2a50b0', 'ffd23f'), ('venom', '3a3a42', 'f2f2f2'), ('spider', '2a4ad0', 'ff4545'), ('strange', '2a50c0', 'ff9a2e'), ('starlord', 'a8321a', 'f2c14e'), ('doom', '6f7a86', '8fd46a'), ('thing', '1e5bd6', 'ffb060'), ('cyclops', '200, 32, 42', 'ffd23f'), ('magneto', '7a2ab0', 'ff4a5a'), ('loki', '1f7a3a', 'e0bc4e'), ('deadpool', '8a0f14', 'ff4040'), ('capam', 'c8202f', 'f4f6ff'), ('panther', '5b2bbf', 'b48cff'), ('ghost', 'b0300a', 'ff8a1a')]:
+    for k, c2, c1 in [('thanos', '6a3bb0', 'e6b83c'), ('moon', '3a4a6a', 'f4f6fa'), ('hulk', '6a3bb0', '7be03f'), ('groot', 'e07a22', 'a8e04a'), ('thor', 'b01c22', 'd8e4f2'), ('ironman', 'b01c17', 'f2c14e'), ('gambit', '6a3a1e', 'ff5ac8'), ('wolverine', '2a50b0', 'ffd23f'), ('venom', '3a3a42', 'f2f2f2'), ('spider', '2a4ad0', 'ff4545'), ('strange', '2a50c0', 'ff9a2e'), ('starlord', 'a8321a', 'f2c14e'), ('doom', '6f7a86', '8fd46a'), ('thing', '1e5bd6', 'ffb060'), ('cyclops', '200, 32, 42', 'ffd23f'), ('magneto', '7a2ab0', 'ff4a5a'), ('loki', '1f7a3a', 'e0bc4e'), ('deadpool', '8a0f14', 'ff4040'), ('capam', 'c8202f', 'f4f6ff'), ('panther', '5b2bbf', 'b48cff'), ('ghost', 'b0300a', 'ff8a1a'), ('jean', 'c8301a', 'ffb02e'), ('surfer', '3f6f9e', '232, 244, 255'), ('scarlet', 'b0103a', 'ff5c9a'), ('storm', '4a6a9a', 'f2f6ff'), ('carnage', '5a0a0a', 'ff2a2a'), ('ultron', '6a7280', 'ff3a3a')]:
         T(pg, f"setSkin('{k}');rosGo('hulk')"); pg.wait_for_timeout(250)
         bg = lambda s: pg.evaluate("s=>getComputedStyle(document.querySelector(s)).backgroundImage", s)
         ok(c2 in bg('.tabs button[aria-pressed=true]') and c1 in bg('#vros .seg button[aria-pressed=true]') and c1 in bg('#vros .rk'), f'{k} : couleurs d’origine')
@@ -390,7 +390,7 @@ def _(b):
     ok(pg.evaluate(g).split(',') == [f'#sg-t{i}' for i in range(5)], 'ordre des pierres sur la carte')
     ok(T(pg, "new Set([...Array(12)].map(()=>(SIG().FX.thanos().match(/circle r=.17. fill=.(#\\w+)/g)||[]).join())).size") > 3, 'pierres du toucher toujours dans le même ordre')
     T(pg, "setSkin('deadpool');rosGo('hulk')"); pg.wait_for_timeout(300)
-    ok(pg.evaluate("[...document.querySelectorAll('#vros .cap')].every(c=>c.textContent&&c.scrollWidth<=c.clientWidth+1)") and pg.evaluate("document.querySelectorAll('#vros .cap').length") == 25, 'commentaires de Deadpool')
+    ok(pg.evaluate("[...document.querySelectorAll('#vros .cap')].every(c=>c.textContent&&c.scrollWidth<=c.clientWidth+1)") and pg.evaluate("document.querySelectorAll('#vros .cap').length") == 31, 'commentaires de Deadpool')
     n = T(pg, "+store.get('dpN',0)"); pg.mouse.click(200, 830); pg.wait_for_timeout(150); ok(T(pg, "+store.get('dpN',0)") == n + 1, 'touchers de Deadpool non gardés')
     g = T(pg, "[...Array(1000)].map(()=>SIG().FX.deadpool(200,400)).join('')")
     ok(all(x in g for x in ['200. J’appelle', '500 ! Va voir', '1000. OK']), 'paliers de Deadpool')
@@ -598,6 +598,29 @@ def _(b):
     pg.click('#vlist [data-lrev]'); ok(set(ids()[-2:]) == {'hulk', 'storm'} and heads()[0].startswith('Pas encore'), 'obtenu inversé')
     pg.click('#vlist [data-lsort=note]'); h = heads(); pg.click('#vlist [data-lrev]'); ok(heads() == h[::-1] and 'Catégorie S' in heads()[0], f'note inversée {h}')
     ok(pg.evaluate("(()=>{const b=document.querySelector('#vlist [data-lrev]').getBoundingClientRect();return b.right<=innerWidth&&b.width>=44})()"), 'flèches hors écran'); ok(not pg.errs, pg.errs)
+
+@test('Phénix : déblocage par Phénix ou Phénix noir, plus par Jean Grey')
+def _(b):
+    pg = page(b, online=False)
+    for i, w in (('jean-grey', False), ('madelyne-pryor', False), ('phoenix', True), ('dark-phoenix', True)):
+        T(pg, f"STATS.f=STATS.f.filter(x=>x!=='th:jean');ros={{'{i}':[4,0,1]}};thCheck(true)"); ok(T(pg, "thOpen('jean')") == w, f'{i} : {not w}')
+    ok(T(pg, "THX.jean[0]") == 'Phénix' and not pg.errs, pg.errs)
+
+@test('Thèmes vivants : les animations tournent vraiment')
+def _(b):
+    pg = page(b, online=False); T(pg, "STATS.f.push(...[...SIGK].map(x=>'th:'+x));ros={hulk:[5,0,1],thor:[3,0,1]};savePrefs();setView('ros')")
+    an = lambda: pg.evaluate("[...new Set(document.getAnimations({subtree:true}).map(a=>a.animationName||''))]")
+    for k, w in (('doom', 'sgfl'), ('ghost', 'sgfl'), ('jean', 'sgfl'), ('panther', 'sgpu'), ('surfer', 'sgpu'), ('scarlet', 'sgpu'), ('storm', 'sg5pl'), ('ultron', 'uh5_'), ('starlord', 'sgeq')):
+        T(pg, f"setSkin('{k}')"); pg.wait_for_timeout(250); ok(any(x.startswith(w) for x in an()), f'{k} figé')
+    T(pg, "setSkin('spider')"); pg.wait_for_timeout(250); ok(not any(x in an() for x in ('sgfl', 'sgpu')), 'animations inutiles')
+
+@test('Liste : pastille des champions absents en 7★')
+def _(b):
+    pg = page(b, online=False); pg.add_style_tag(content='#thun,#trtoast{display:none!important}'); T(pg, "setView('list')"); pg.wait_for_timeout(400)
+    g = lambda i: pg.evaluate("i=>{const e=document.querySelector(`#vlist .row[data-open=\"${i}\"] .stm`);return e?e.firstChild.textContent:''}", i)
+    ok([g(i) for i in ('wolverine', 'quake', 'doombot-tech', 'hulk')] == ['6★', '5★', '2★', ''], 'pastilles')
+    ok(T(pg, "[...N.keys()].filter(i=>starMax(i)===2).length") == 30, 'bots 2★')
+    ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth") and not pg.errs, pg.errs)
 
 if __name__ == '__main__':
     with sync_playwright() as p:
