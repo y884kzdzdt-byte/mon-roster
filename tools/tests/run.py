@@ -309,9 +309,9 @@ def _(b):
         pg.evaluate("document.querySelector('#sheet [data-rosgo]').click()"); pg.wait_for_timeout(600)
         ok(T(pg, 'view') == 'ros' and see() == [cible, True], f'depuis {depart} : {see()}')
         ok(not pg.evaluate("document.querySelector('#sheet').classList.contains('open')"), f'depuis {depart} : panneau resté ouvert')
-    neuf = T(pg, "[...N.keys()][200]"); T(pg, f"setView('list');select('{neuf}')"); pg.wait_for_timeout(400)
+    neuf = T(pg, "[...N.keys()].find(i=>starMax(i)===7&&!hasX(i))"); T(pg, f"setView('list');select('{neuf}')"); pg.wait_for_timeout(400)
     pg.evaluate("document.querySelector('#sheet [data-rosadd]').click()"); pg.wait_for_timeout(600)
-    ok(see() == [neuf, True], f'ajout : {see()}'); ok(not pg.errs, pg.errs)
+    pg.click('#addm [data-ad=r][data-v="4"]'); pg.click('#addm [data-addgo]'); pg.wait_for_timeout(300); ok(T(pg, f"ros['{neuf}']") == [4, 0, None] and T(pg, 'view') == 'list', 'ajout'); ok(not pg.errs, pg.errs)
 
 @test('Ascension 4 : choisie, comptée et gardée')
 def _(b):
@@ -371,7 +371,7 @@ def _(b):
     ok(all(ids) and all(T(pg, f"N.has('{i}')") for i in ids), f'champions introuvables {ids}')
     T(pg, "STATS.f=STATS.f.filter(x=>!x.startsWith('th:'));ros={};" + ''.join(f"ros['{i}']=[3,0,1];" for i in ids) + "thCheck(true)")
     ok(not any(T(pg, f"thOpen('{k}')") for k in K), 'débloqué avant R4')
-    T(pg, ''.join(f"ros['{i}']=[4,2,40000];" for i in ids) + "ros.photon=[1,0,9000];savePrefs();thCheck(true);setView('ros')")
+    T(pg, ''.join(f"ros['{i}']=[4,2,40000];" for i in ids) + "ros.photon=[1,0,9000];thCheck(true);savePrefs();setStar(0);setView('ros')")
     for k in K:
         T(pg, f"setSkin('{k}')"); pg.wait_for_timeout(200)
         ok(T(pg, "store.get('skin','neon')") == k, f'{k} non appliqué')
@@ -462,7 +462,7 @@ def _(b):
     ok('dévoilée' in pg.evaluate("document.querySelector('#trtoast').textContent"), 'annonce de la catégorie')
     ok('Goldpool Awards' in txt() and 'Mauvais goût' in txt(), 'catégorie non dévoilée')
     ok(not any(x in txt() for x in ['Insomniaque', 'Bande à part', 'Fidèle malgré', 'Doigt agité']) and pg.evaluate("document.querySelectorAll('.gpa .trb').length") == 1, 'autres secrets visibles')
-    ok(T(pg, 'troMax()') == mx and mx == 93 and T(pg, 'troCount()') <= cnt + 6, 'paliers Diamant modifiés')
+    ok(T(pg, 'troMax()') == mx and mx == 96 and T(pg, 'troCount()') <= cnt + 6, 'paliers Diamant modifiés')
     ok(pg.evaluate("document.querySelectorAll('#vtro .dpq').length") == 6, 'remarques sur les trophées')
     T(pg, "ros['deadpool-x-force']=[1,0,1];dpTick()"); ok(not T(pg, "STATS.f.includes('gpb')"), 'Bande à part sans Venompool')
     ok('Persévérant' not in txt(), 'Persévérant visible'); T(pg, 'trophyCheck()'); c0 = T(pg, 'troCount()'); T(pg, "statAdd('f','dpegg');trophyCheck()"); pg.wait_for_timeout(300)
@@ -510,12 +510,12 @@ def _(b):
     pg.wait_for_timeout(2600); ok(hid('bcimr') and pg.evaluate("document.querySelectorAll('#bcl image').length") == 1, 'réglage encore visible une fois l’image en place')
     pg.wait_for_timeout(1200); ok('Mini-jeux' in pg.evaluate("document.querySelector('#trtoast').textContent"), 'annonce de la catégorie')
     T(pg, "setView('tro')"); pg.wait_for_timeout(300); x = pg.evaluate("document.querySelector('#vtro').textContent")
-    ok('Toute la journée' in x and 'Goldpool' not in x and T(pg, 'troMax()') == 93, 'badge, autre secret ou paliers'); ok(not pg.errs, pg.errs)
+    ok('Toute la journée' in x and 'Goldpool' not in x and T(pg, 'troMax()') == 96, 'badge, autre secret ou paliers'); ok(not pg.errs, pg.errs)
 
 @test('Duel : deux affiches quand les meilleurs sont de la même classe')
 def _(b):
     pg = page(b, online=False); pg.add_style_tag(content='#thun,#trtoast{display:none!important}')
-    T(pg, """(()=>{tagData();const g=(t,c)=>[...N.keys()].find(i=>classOf(i)===c&&tagsOf(i).includes(t)&&!tagsOf(i).includes(t==='Héros'?'Méchant':'Héros'));window.DQT=[g('Héros','Science'),g('Méchant','Science'),g('Héros','Techno'),g('Méchant','Virtuose')];
+    T(pg, """(()=>{tagData();const g=(t,c)=>[...N.keys()].find(i=>starMax(i)===7&&classOf(i)===c&&tagsOf(i).includes(t)&&!tagsOf(i).includes(t==='Héros'?'Méchant':'Héros'));window.DQT=[g('Héros','Science'),g('Méchant','Science'),g('Héros','Techno'),g('Méchant','Virtuose')];
       STATS.f.push('th:science','th:techno','th:virtuose');ros={};DQT.forEach((i,k)=>ros[i]=[3,0,[90000,80000,50000,70000][k]]);savePrefs();store.set('duelDiff',true);setSkin('duel');setView('set');setTab('vue');renderThg()})()"""); pg.wait_for_timeout(400)
     pg.evaluate("document.querySelectorAll('#vset details').forEach(d=>d.open=true)"); q = pg.evaluate('DQT'); p = lambda: T(pg, '[...duelPick()]')
     ok(p() == [q[0], q[3]], f'première affiche {p()} {q}'); ok(pg.query_selector('#dueln') and 'Retouche' in pg.evaluate("document.querySelector('#duelcfg').textContent"), 'affiche ou aide absente')
@@ -620,6 +620,65 @@ def _(b):
     g = lambda i: pg.evaluate("i=>{const e=document.querySelector(`#vlist .row[data-open=\"${i}\"] .stm`);return e?e.firstChild.textContent:''}", i)
     ok([g(i) for i in ('wolverine', 'quake', 'doombot-tech', 'hulk')] == ['6★', '5★', '2★', ''], 'pastilles')
     ok(T(pg, "[...N.keys()].filter(i=>starMax(i)===2).length") == 30, 'bots 2★')
+    ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth") and not pg.errs, pg.errs)
+
+@test('Classes : logos en portrait, nom et logo en paysage')
+def _(b):
+    pg = page(b, online=False); pg.add_style_tag(content='#thun,#trtoast{display:none!important}'); T(pg, "ros={hulk:[3,0,1]};savePrefs();setView('ros')"); pg.wait_for_timeout(300)
+    def st(): return pg.evaluate("[...document.querySelectorAll('.ctabs,.clsr')].filter(x=>x.offsetParent).flatMap(x=>[...x.querySelectorAll('button')].filter(b=>b.querySelector('.cln')).map(b=>[!!b.querySelector('svg'),b.querySelector('.cln').offsetWidth>5,b.scrollWidth<=b.clientWidth+1,b.getBoundingClientRect().height>=38]))")
+    for land in (False, True):
+        pg.set_viewport_size({'width': 844, 'height': 390} if land else {'width': 390, 'height': 844}); pg.wait_for_timeout(400)
+        for v in ('ros', 'list', 'vimm'[1:], 'rel'):
+            T(pg, f"setView('{v}')"); pg.wait_for_timeout(250); L = st()
+            ok(all(x == [True, land, True, True] for x in L) and (len(L) == 6 or v in ('imm', 'rel')), f'{v} paysage={land} {L}')
+        ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth"), 'débordement')
+    ok(not pg.errs, pg.errs)
+
+@test('Mon roster : 6★, bots 2★ et bouton Mettre à jour')
+def _(b):
+    DB.clear(); DB['B'] = {'name': 'Bob', 'p': {'ros': {'storm': [3, 0, 1]}, 'r6': {'wolverine': [5, 1, 15000]}, 'b2': ['doombot-tech'], 'at': 1}}
+    pg = page(b); login(pg, 'alice@x'); pg.wait_for_timeout(900); pg.add_style_tag(content='#thun,#trtoast{display:none!important}')
+    T(pg, "ros={hulk:[3,0,1000],storm:[2,0,900]};savePrefs();setView('ros');renderRos()"); pg.wait_for_timeout(300)
+    star = lambda k: (pg.click(f'#vros [data-rstar="{k}"]'), pg.wait_for_timeout(120))
+    rows = lambda: pg.evaluate("[...document.querySelectorAll('#vros [data-red]')].map(x=>x.dataset.red)")
+    # ajout depuis la Liste : on y reste, et un champion absent en 7★ n'est proposé qu'en 6★
+    ok(pg.evaluate("[...document.querySelectorAll('#vros [data-rstar]')].map(x=>x.dataset.rstar).join()") == '0,7,6,2' and pg.evaluate("document.querySelector('#rf').getBoundingClientRect().bottom<=document.querySelector('#vros [data-rstar]').getBoundingClientRect().top"), 'Tous à gauche, sous la recherche')
+    pg.click('#vros [data-rlist]'); pg.wait_for_timeout(300); ok(T(pg, 'view') == 'list' and 'pas encore' in pg.inner_text('#vlist .pgrp').lower(), 'Liste sur les manquants')
+    pg.click('#vlist [data-rosadd=wolverine]'); ok(pg.evaluate("[...document.querySelectorAll('#addm [data-ad=s]')].map(x=>x.textContent).join()") == '6★', 'étoiles proposées')
+    pg.click('#addm [data-ad=r][data-v="3"]'); pg.click('#addm [data-addgo]'); pg.wait_for_timeout(200); ok(T(pg, 'view') == 'list' and T(pg, 'ros6.wolverine') == [3, 0, None] and not T(pg, 'ros.wolverine') and not pg.query_selector('#vlist [data-rosadd=wolverine]'), 'ajout 6★')
+    na = lambda q: pg.evaluate("q=>document.querySelectorAll(q).length", q)
+    pg.evaluate("document.querySelector('#vlist [data-rosadd=magneto],#vlist [data-rosadd=iron-man]').click()"); T(pg, "ADD={id:'iron-man',s:7,r:5,a:4};addDraw()"); ok(na('#addm [data-ad=a]') == 5, 'ascension 7★'); pg.click('#addm [data-ad=s][data-v="6"]'); ok(na('#addm [data-ad=a]') == 2 and T(pg, 'ADD.a') == 1, 'ascension 6★ limitée à 1'); pg.click('#addm [data-addx]')
+    pg.click('#vlist [data-rosadd=groot]'); pg.click('#addm [data-addx]'); ok(not T(pg, 'ros6.groot'), 'fermer ajoute')
+    pg.click('#vlist [data-bot=sentinelbot-tech]'); ok(T(pg, "bots.has('sentinelbot-tech')") and T(pg, 'fsId') is None, 'bot depuis la Liste'); T(pg, "bots.clear();1")
+    pg.click('#vlist [data-open=magneto]'); pg.wait_for_timeout(300); pg.click('#fs [data-fsfav]'); pg.click('#fs [data-rosadd]'); pg.click('#addm [data-addgo]'); pg.wait_for_timeout(200); ok('mon roster' in pg.inner_text('.fsacts') and T(pg, "favs.has('magneto')"), 'ajout depuis la fiche'); T(pg, "delete ros.magneto;delete ros6.magneto;closeFs()")
+    T(pg, "setView('ros');setStar(6);rosGo('wolverine')"); pg.wait_for_timeout(200)
+    ok(na('#vros button[data-ra]') == 2, 'ascension dans Mon roster')
+    pg.click('#vros [data-rr="5"]'); pg.fill('#rpi', '16000'); pg.dispatch_event('#rpi', 'change'); ok(T(pg, 'ros6.wolverine') == [5, 0, 16000], 'rang et IP 6★')
+    ok('6★' in pg.inner_text('#vros [data-red=wolverine]') and T(pg, "rk('wolverine')") == '6★ R5', 'pastille 6★')
+    ok(not T(pg, "thMeets('wolverine')") and T(pg, "(ros6.loki=[5,0,1],thMeets('loki'))") is False, 'un 6★ ne débloque pas un thème'); T(pg, "delete ros6.loki")
+    # le 7★ remplace le 6★
+    T(pg, "ros6.photon=[4,0,9000];savePrefs();rosGo('photon')"); pg.click('#vros [data-r7=photon]'); ok(T(pg, 'ros.photon') == [1, 0, None] and not T(pg, 'ros6.photon') and T(pg, 'rosStar') == 7, '7★ à la place du 6★')
+    # bots
+    star(2); pg.fill('#rf', 'symbio'); pg.wait_for_timeout(100); ok(pg.evaluate("document.querySelectorAll('#vros .botf').length") == 1, 'recherche de bots'); pg.fill('#rf', ''); pg.click('#vros [data-botall=doombot][data-v="2"]'); [pg.click('#vros [data-bot=henchpool-tech]') for _ in range(5)]; ok(T(pg, "[bots.get('doombot-tech'),bots.get('henchpool-tech')]") == [2, 1], 'rangs des bots'); ok(T(pg, 'bots.size') == 7 and T(pg, 'Object.keys(ros).length') == 3, 'bots')
+    star(0); ok(set(rows()) == {'hulk', 'storm', 'photon'} | set(T(pg, 'Object.keys(ros6)')), f'Tous {rows()}')
+    pg.wait_for_timeout(1500); p = DB['A']['p']; ok(p['r6']['wolverine'] == [5, 0, 16000] and p['b2']['doombot-tech'] == 2 and len(p['b2']) == 7 and 'wolverine' not in p['ros'], 'compte')
+    # trophée : or quand on a les 30
+    ok(T(pg, "(()=>{const t=TRO[0][1].find(x=>x[0]==='bots');const f=()=>tierOf(t[5](troData()),t[4]);const a=f(),b=bots;bots=new Map(botIds().map(i=>[i,1]));const c=f();bots=b;return [a,c]})()") == [-1, 2], 'trophée des bots')
+    # sauvegarde complète
+    full = T(pg, 'rosFile()'); ok('"r6"' in full and '"b2"' in full, 'sauvegarde')
+    # mise à jour par fichier : rien avant « Appliquer », et annulation
+    import json as J
+    maj = J.dumps({'type': 'roster-maj', 'r7': {'Hulk': [4, 1, 30000], 'Wolverine': [5, 0, None]}, 'r6': {'Storm': [5, 0, 1], 'Groot': [3, 4, 5000], 'Inconnu': [1, 0, 1]}, 'b2': {'Symbioid (Tech)': 9, 'Doombot (Tech)': 2}})
+    av = T(pg, 'JSON.stringify([ros,ros6,[...bots]])')
+    pg.set_input_files('#rmaj', {'name': 'm.json', 'mimeType': 'application/json', 'buffer': maj.encode()}); pg.wait_for_timeout(400)
+    t = pg.inner_text('.rnote'); ok(T(pg, 'JSON.stringify([ros,ros6,[...bots]])') == av, 'appliqué sans accord'); ok('3 changements' in t and 'Inconnu' in t and '1 6★ ignoré' in t and 'R3 → R4 A1' in t, t)
+    pg.click('[data-rmajok]'); pg.wait_for_timeout(300); ok(T(pg, 'ros.hulk') == [4, 1, 30000] and T(pg, 'ros6.groot') == [3, 1, 5000] and not T(pg, 'ros6.storm') and T(pg, "bots.get('symbioid-tech')") == 3 and T(pg, 'ros6.wolverine') == [5, 0, 16000], 'mise à jour')
+    pg.click('[data-rundoall]'); pg.wait_for_timeout(300); ok(T(pg, 'JSON.stringify([ros,ros6,[...bots]])') == av, 'annulation')
+    # relecture du compte, puis compte écrit par une version plus ancienne : on garde les 6★
+    pg.wait_for_timeout(1200); pg.reload(); pg.wait_for_timeout(3000); ok(T(pg, 'ros6.wolverine') == [5, 0, 16000] and T(pg, 'bots.size') == 7, 'relecture')
+    DB['A']['p'].pop('r6'); DB['A']['p'].pop('b2'); DB['A']['p']['at'] += 999999; T(pg, 'loadPrefs(true)'); pg.wait_for_timeout(500); ok(T(pg, 'ros6.wolverine') == [5, 0, 16000] and T(pg, 'bots.size') == 7, 'ancienne version')
+    # visite : les siens, sans pouvoir y toucher, puis retour aux miens
+    T(pg, "viewPlayer('B')"); pg.wait_for_timeout(300); star(2); pg.click('#vros [data-bot=doombot-skill]', force=True); ok(T(pg, '[...bots.keys()]') == ['doombot-tech'] and T(pg, "ros6.wolverine") == [5, 1, 15000], 'visite'); T(pg, 'viewPlayer(null)'); pg.wait_for_timeout(300); ok(T(pg, 'bots.size') == 7 and T(pg, 'ros6.wolverine') == [5, 0, 16000], 'retour')
     ok(pg.evaluate("document.documentElement.scrollWidth<=innerWidth") and not pg.errs, pg.errs)
 
 if __name__ == '__main__':
